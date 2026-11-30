@@ -24,10 +24,10 @@ The AEMA suite evaluates memory across 5 distinct ablation conditions:
 
 ### 1. MemoryAgentBench (2024 SOTA Agent Memory Benchmark)
 Evaluates 4 core competencies across 500 evaluations per model:
-* **Conflict Resolution (CR — 125 evals)**: Tests whether the agent can isolate obsolete memories when facts change over time.
-* **Accurate Retrieval (AR — 125 evals)**: Tests precise factual needle retrieval in dense distractor contexts (`ruler_qa1_197K`).
-* **Long-Range Understanding (LRU — 125 evals)**: Multi-chapter narrative reasoning across ~5,000-token novel sequences.
-* **Test-Time Learning (TTL — 125 evals)**: Sequential few-shot in-context adaptation from 50 demonstrations.
+* **Conflict Resolution (CR: 125 evals)**: Tests whether the agent can isolate obsolete memories when facts change over time.
+* **Accurate Retrieval (AR: 125 evals)**: Tests precise factual needle retrieval in dense distractor contexts (`ruler_qa1_197K`).
+* **Long-Range Understanding (LRU: 125 evals)**: Multi-chapter narrative reasoning across ~5,000-token novel sequences.
+* **Test-Time Learning (TTL: 125 evals)**: Sequential few-shot in-context adaptation from 50 demonstrations.
 
 **Key Empirical Results**:
 * On **`qwen2.5:14b`**: AEMA achieved **96.0% accuracy (24/25)** on Conflict Resolution with **0.9600 Token F1** vs 48.0% for Naive RAG (**2.0x Baseline Win**).

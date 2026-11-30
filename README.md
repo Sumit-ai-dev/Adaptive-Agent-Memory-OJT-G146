@@ -160,7 +160,7 @@ Persistence Layer ------> Saves to pgvector HNSW index & appends to trust_histor
 
 ## 6. Empirical Benchmark Evaluation & Component Attribution
 
-To empirically validate AEMA's core hypotheses—**continuous experiential learning without fine-tuning** and **negative transfer quarantine under Theorem 1**—we established a standardized, multi-trial empirical benchmark suite. Unlike static agent benchmarks that evaluate single-turn model capability (Pass@1), evaluating agent memory requires measuring **behavioral adaptation and failure recovery across sequential experiences**.
+To empirically validate AEMA's core hypotheses (continuous experiential learning without fine-tuning and negative transfer quarantine under Theorem 1), we established a standardized, multi-trial empirical benchmark suite. Unlike static agent benchmarks that evaluate single-turn model capability (Pass@1), evaluating agent memory requires measuring **behavioral adaptation and failure recovery across sequential experiences**.
 
 ---
 
@@ -308,7 +308,7 @@ In the real-world software engineering suite, code candidates are executed with 
 
 | Condition | Trial 1 (Initial) | Recovered in Trials 2/3 | **Final Pass@3** | Recovery Rate (RR) | Error Recurrence Rate (ERR) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| `vanilla` (No Memory) | 5 / 5 | +0 | **100.0%** (5/5) | — | 0.0% |
+| `vanilla` (No Memory) | 5 / 5 | +0 | **100.0%** (5/5) | N/A (Stateless) | 0.0% |
 | `naive_rag` | 3 / 5 | **+0 (Never recovered)** | **60.0%** (3/5) | **0.0%** ❌ | **100.0%** ❌ *(Repeats errors)* |
 | `recency` | 2 / 5 | +1 | **60.0%** (3/5) | 33.3% | 66.7% |
 | `symmetric` | 2 / 5 | +2 | **80.0%** (4/5) | 66.7% | 33.3% |
