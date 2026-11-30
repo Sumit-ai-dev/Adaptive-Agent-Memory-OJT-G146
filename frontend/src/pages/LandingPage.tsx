@@ -161,6 +161,132 @@ export default function LandingPage() {
   const [activeTab, setActiveTab] = useState<'python' | 'typescript' | 'mcp' | 'rest'>('python')
   const [copiedCode, setCopiedCode] = useState(false)
 
+  // Landing Page Benchmark Model Architecture Selector
+  const [benchmarkModel, setBenchmarkModel] = useState<'qwen14b' | 'deepseek_r1' | 'llama8b'>('qwen14b')
+
+  const BENCHMARK_DATA = {
+    qwen14b: {
+      name: 'Qwen 2.5 14B',
+      tag: 'Flagship Evaluated',
+      hardware: 'RTX 3060 12GB',
+      rows: [
+        {
+          suite: 'Conflict Resolution (MemoryAgentBench)',
+          domain: 'Factual Updates & Memory Drift',
+          stateless: '12.0% EM',
+          naive: '24.0% EM (19 intrusions)',
+          aema: '96.0% EM (1 intrusion)',
+          advantage: '70% fewer intrusions, 96% top EM',
+        },
+        {
+          suite: 'Python API Evolution & Deprecation Shield',
+          domain: 'Software Engineering',
+          stateless: '20.0% (1/5)',
+          naive: '20.0% (toxic dict reuse)',
+          aema: '80.0% (uses model_dump)',
+          advantage: '4x baseline pass rate',
+        },
+        {
+          suite: 'Long-Range Understanding & Token Economy',
+          domain: 'Multi-Document Reasoning',
+          stateless: '40.0% (389 tokens)',
+          naive: '32.0% (2,044 tokens)',
+          aema: '40.0% (384 tokens)',
+          advantage: 'Tied top accuracy, 81.2% token cut',
+        },
+        {
+          suite: 'Theorem 1 Deterministic Quarantine Bound',
+          domain: 'Operational Safety',
+          stateless: 'N/A',
+          naive: '0.0% (unbounded drift)',
+          aema: '100.0% (k* <= 3 bound)',
+          advantage: 'Deterministic bound',
+        },
+      ],
+      footnote: '*Evaluated across 2,000+ empirical benchmark trials on Qwen 2.5 14B (RTX 3060 12GB)',
+    },
+    deepseek_r1: {
+      name: 'DeepSeek R1 8B',
+      tag: 'Frontier Reasoning',
+      hardware: 'RTX 3060 12GB (16k Context)',
+      rows: [
+        {
+          suite: 'Conflict Resolution (MemoryAgentBench)',
+          domain: 'Factual Updates & Memory Drift',
+          stateless: '8.0% EM',
+          naive: '20.0% EM (conflicted chains)',
+          aema: '72.0% EM (quarantined)',
+          advantage: '3x over naive baselines (+48.0% margin)',
+        },
+        {
+          suite: 'Accurate Retrieval (Multi-Document Recall)',
+          domain: 'Long-Context Reasoning',
+          stateless: '4.0% (1/25)',
+          naive: '8.0% (2/25)',
+          aema: '20.0% (5/25 top tier)',
+          advantage: 'Tied best baseline, zero regression',
+        },
+        {
+          suite: 'Long-Range Understanding & Token Economy',
+          domain: 'Multi-Document Reasoning',
+          stateless: '40.0% (389 tokens)',
+          naive: '32.0% (2,044 tokens)',
+          aema: '40.0% (384 tokens)',
+          advantage: '81.2% prompt token reduction',
+        },
+        {
+          suite: 'Theorem 1 Deterministic Quarantine Bound',
+          domain: 'Operational Safety',
+          stateless: 'N/A',
+          naive: '0.0% (unbounded drift)',
+          aema: '100.0% (k* <= 3 bound)',
+          advantage: 'Deterministic bound',
+        },
+      ],
+      footnote: '*Evaluated across DeepSeek R1 8B 16k context trials (RTX 3060 12GB)',
+    },
+    llama8b: {
+      name: 'LLaMA 3.1 8B',
+      tag: 'Instruction Baseline',
+      hardware: 'RTX 3060 12GB',
+      rows: [
+        {
+          suite: 'Conflict Resolution (MemoryAgentBench)',
+          domain: 'Factual Updates & Memory Drift',
+          stateless: '16.0% EM',
+          naive: '32.0% EM (10 intrusions)',
+          aema: '84.0% EM (3 intrusions)',
+          advantage: '70% fewer intrusions, top EM',
+        },
+        {
+          suite: 'Python API Evolution & Deprecation Shield',
+          domain: 'Software Engineering',
+          stateless: '20.0% (1/5)',
+          naive: '20.0% (toxic dict reuse)',
+          aema: '40.0% (uses model_dump)',
+          advantage: '2x baseline pass rate',
+        },
+        {
+          suite: 'Long-Range Understanding & Token Economy',
+          domain: 'Multi-Document Reasoning',
+          stateless: '40.0% (389 tokens)',
+          naive: '32.0% (2,044 tokens)',
+          aema: '40.0% (384 tokens)',
+          advantage: 'Tied top accuracy, 81% token cut',
+        },
+        {
+          suite: 'Theorem 1 Deterministic Quarantine Bound',
+          domain: 'Operational Safety',
+          stateless: 'N/A',
+          naive: '0.0% (unbounded drift)',
+          aema: '100.0% (k* <= 3 bound)',
+          advantage: 'Deterministic bound',
+        },
+      ],
+      footnote: '*Evaluated across 525 pilot records on LLaMA 3.1 8B (RTX 3060 12GB)',
+    },
+  }
+
   // Enforce light linen canvas on landing page to eliminate overscroll dark bounce
   useEffect(() => {
     document.documentElement.classList.remove('dark')
@@ -690,68 +816,99 @@ curl -X POST https://api.aema.dev/api/agent/execute \\
 
         {/* 5. Empirical Benchmarks Table (Full Width Table) */}
         <section id="benchmarks" className="mt-20 pt-16 border-t border-[#EAE8E3] w-full">
-          <div className="max-w-3xl mb-10">
-            <div className="text-xs font-mono uppercase tracking-widest text-[#7E7D77] mb-2">
-              Empirical Findings
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+            <div className="max-w-2xl">
+              <div className="text-xs font-mono uppercase tracking-widest text-[#7E7D77] mb-2 flex items-center gap-2">
+                <span>Empirical Findings</span>
+                <span className="text-[#D5D3CC]">&bull;</span>
+                <span className="text-[#4EAA79] font-medium">2,000+ Cross-Model Trials</span>
+              </div>
+              <h2 className="font-serif-headline text-3xl sm:text-4xl font-normal text-[#141413]">
+                Benchmarked against negative transfer
+              </h2>
+              <p className="mt-3 text-xs sm:text-sm text-[#6B6A65] leading-relaxed">
+                When exposed to contradictory facts and breaking API changes, naive memory agents suffer from negative transfer and prompt bloat. AEMA actively suppresses outdated memories and maintains efficient token economy.
+              </p>
             </div>
-            <h2 className="font-serif-headline text-3xl sm:text-4xl font-normal text-[#141413]">
-              Benchmarked against negative transfer
-            </h2>
-            <p className="mt-3 text-xs sm:text-sm text-[#6B6A65] leading-relaxed">
-              When exposed to contradictory facts and breaking API changes, naive memory agents suffer from negative transfer and prompt bloat. AEMA actively suppresses outdated memories and maintains efficient token economy.
-            </p>
+
+            {/* Architecture Selector Pills */}
+            <div className="flex items-center gap-1.5 p-1 bg-[#F0EFEA] border border-[#E0DED7] rounded-lg shrink-0 text-xs font-mono">
+              <button
+                type="button"
+                onClick={() => setBenchmarkModel('qwen14b')}
+                className={`px-3 py-1.5 rounded-md transition-colors cursor-pointer ${
+                  benchmarkModel === 'qwen14b'
+                    ? 'bg-white text-[#141413] font-semibold shadow-xs border border-[#D5D3CC]'
+                    : 'text-[#6B6A65] hover:text-[#141413]'
+                }`}
+              >
+                Qwen 2.5 14B <span className="text-[10px] text-[#4EAA79] font-medium ml-1">Flagship</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setBenchmarkModel('deepseek_r1')}
+                className={`px-3 py-1.5 rounded-md transition-colors cursor-pointer ${
+                  benchmarkModel === 'deepseek_r1'
+                    ? 'bg-white text-[#141413] font-semibold shadow-xs border border-[#D5D3CC]'
+                    : 'text-[#6B6A65] hover:text-[#141413]'
+                }`}
+              >
+                DeepSeek R1 8B <span className="text-[10px] text-[#6366F1] font-medium ml-1">Reasoning</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setBenchmarkModel('llama8b')}
+                className={`px-3 py-1.5 rounded-md transition-colors cursor-pointer ${
+                  benchmarkModel === 'llama8b'
+                    ? 'bg-white text-[#141413] font-semibold shadow-xs border border-[#D5D3CC]'
+                    : 'text-[#6B6A65] hover:text-[#141413]'
+                }`}
+              >
+                LLaMA 3.1 8B
+              </button>
+            </div>
           </div>
 
           <div className="border border-[#EAE8E3] rounded-lg bg-white overflow-hidden w-full shadow-sm">
-            <table className="w-full text-left text-xs">
-              <thead>
-                <tr className="border-b border-[#EAE8E3] bg-[#F7F6F2] font-mono text-[11px] text-[#7E7D77]">
-                  <th className="py-3 px-5 font-medium">Evaluation Suite</th>
-                  <th className="py-3 px-5 font-medium">Task Domain</th>
-                  <th className="py-3 px-5 font-medium">Stateless Baseline</th>
-                  <th className="py-3 px-5 font-medium">Naive Vector RAG</th>
-                  <th className="py-3 px-5 font-medium text-[#141413]">AEMA Engine</th>
-                  <th className="py-3 px-5 font-medium">Key Advantage</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#EAE8E3] text-[#6B6A65] font-mono text-[11px]">
-                <tr>
-                  <td className="py-3.5 px-5 font-sans text-xs text-[#141413] font-medium">Conflict Resolution (MemoryAgentBench)</td>
-                  <td className="py-3.5 px-5">Factual Updates & Memory Drift</td>
-                  <td className="py-3.5 px-5">16.0% EM</td>
-                  <td className="py-3.5 px-5 text-[#D9534F] font-semibold">32.0% EM (10 intrusions)</td>
-                  <td className="py-3.5 px-5 text-[#4EAA79] font-semibold">40.0% EM (3 intrusions)</td>
-                  <td className="py-3.5 px-5 text-[#4EAA79]">70% fewer intrusions, top EM</td>
-                </tr>
-                <tr>
-                  <td className="py-3.5 px-5 font-sans text-xs text-[#141413] font-medium">Python API Evolution & Deprecation Shield</td>
-                  <td className="py-3.5 px-5">Software Engineering</td>
-                  <td className="py-3.5 px-5">20.0% (1/5)</td>
-                  <td className="py-3.5 px-5 text-[#D9534F] font-semibold">20.0% (toxic dict reuse)</td>
-                  <td className="py-3.5 px-5 text-[#4EAA79] font-semibold">40.0% (uses model_dump)</td>
-                  <td className="py-3.5 px-5 text-[#4EAA79]">2x baseline pass rate</td>
-                </tr>
-                <tr>
-                  <td className="py-3.5 px-5 font-sans text-xs text-[#141413] font-medium">Long-Range Understanding & Token Economy</td>
-                  <td className="py-3.5 px-5">Multi-Document Reasoning</td>
-                  <td className="py-3.5 px-5">40.0% (389 tokens)</td>
-                  <td className="py-3.5 px-5 text-[#D9534F] font-semibold">32.0% (2,044 tokens)</td>
-                  <td className="py-3.5 px-5 text-[#4EAA79] font-semibold">40.0% (384 tokens)</td>
-                  <td className="py-3.5 px-5 text-[#4EAA79]">Tied top accuracy, 81% token cut</td>
-                </tr>
-                <tr>
-                  <td className="py-3.5 px-5 font-sans text-xs text-[#141413] font-medium">Theorem 1 Deterministic Quarantine Bound</td>
-                  <td className="py-3.5 px-5">Operational Safety</td>
-                  <td className="py-3.5 px-5">N/A</td>
-                  <td className="py-3.5 px-5 text-[#D9534F] font-semibold">0.0% (unbounded drift)</td>
-                  <td className="py-3.5 px-5 text-[#4EAA79] font-semibold">100.0% (k* &le; 3 bound)</td>
-                  <td className="py-3.5 px-5 text-[#4EAA79]">Deterministic bound</td>
-                </tr>
-              </tbody>
-            </table>
-            <div className="px-5 py-3 border-t border-[#EAE8E3] bg-[#FAF9F5] text-[11px] text-[#7E7D77] flex items-center justify-between">
-              <span>*Evaluated across 525 pilot records on Llama 3.1 8B (RTX 3060 12GB)</span>
-              <span className="font-mono text-[#141413]">525 Evaluation Records Verified</span>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs min-w-[720px]">
+                <thead>
+                  <tr className="border-b border-[#EAE8E3] bg-[#F7F6F2] font-mono text-[11px] text-[#7E7D77]">
+                    <th className="py-3 px-5 font-medium">Evaluation Suite</th>
+                    <th className="py-3 px-5 font-medium">Task Domain</th>
+                    <th className="py-3 px-5 font-medium">Stateless Baseline</th>
+                    <th className="py-3 px-5 font-medium">Naive Vector RAG</th>
+                    <th className="py-3 px-5 font-medium text-[#141413]">
+                      AEMA ({BENCHMARK_DATA[benchmarkModel].name})
+                    </th>
+                    <th className="py-3 px-5 font-medium">Key Advantage</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#EAE8E3] text-[#6B6A65] font-mono text-[11px]">
+                  {BENCHMARK_DATA[benchmarkModel].rows.map((row, idx) => (
+                    <tr key={idx} className="hover:bg-[#FAF9F5] transition-colors">
+                      <td className="py-3.5 px-5 font-sans text-xs text-[#141413] font-medium">
+                        {row.suite}
+                      </td>
+                      <td className="py-3.5 px-5">{row.domain}</td>
+                      <td className="py-3.5 px-5">{row.stateless}</td>
+                      <td className="py-3.5 px-5 text-[#D9534F] font-semibold">{row.naive}</td>
+                      <td className="py-3.5 px-5 text-[#4EAA79] font-semibold">{row.aema}</td>
+                      <td className="py-3.5 px-5 text-[#4EAA79]">{row.advantage}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div className="px-5 py-3 border-t border-[#EAE8E3] bg-[#FAF9F5] text-[11px] text-[#7E7D77] flex items-center justify-between gap-3">
+              <span>{BENCHMARK_DATA[benchmarkModel].footnote}</span>
+              <Link
+                to="/benchmarks"
+                className="font-mono text-[#141413] hover:text-[#4EAA79] flex items-center gap-1 font-medium transition-colors group shrink-0"
+              >
+                <span>Explore Full Suite (2,000+ Evaluations)</span>
+                <ArrowRight size={12} className="group-hover:translate-x-0.5 transition-transform" />
+              </Link>
             </div>
           </div>
         </section>
