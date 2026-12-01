@@ -1255,7 +1255,7 @@ export default function DocumentationPage() {
     setActiveDocId(id)
     navigate(`/docs#${id}`, { replace: true })
     setMobileMenuOpen(false)
-    if (mainRef.current) {
+    if (mainRef.current && mainRef.current.scrollHeight > mainRef.current.clientHeight + 4) {
       mainRef.current.scrollTo({ top: 0, behavior: 'smooth' })
     } else {
       window.scrollTo({ top: 0, behavior: 'smooth' })

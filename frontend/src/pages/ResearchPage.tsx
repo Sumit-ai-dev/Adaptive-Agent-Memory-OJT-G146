@@ -132,29 +132,34 @@ export default function ResearchPage() {
     }, 1500)
 
     const element = document.getElementById(id)
-    if (element && mainRef.current) {
-      const mainRect = mainRef.current.getBoundingClientRect()
-      const elemRect = element.getBoundingClientRect()
-      const targetScroll = mainRef.current.scrollTop + (elemRect.top - mainRect.top) - 24
-      mainRef.current.scrollTo({ top: targetScroll, behavior: 'smooth' })
+    if (element) {
+      if (mainRef.current && mainRef.current.scrollHeight > mainRef.current.clientHeight + 4) {
+        const mainRect = mainRef.current.getBoundingClientRect()
+        const elemRect = element.getBoundingClientRect()
+        const targetScroll = mainRef.current.scrollTop + (elemRect.top - mainRect.top) - 24
+        mainRef.current.scrollTo({ top: targetScroll, behavior: 'smooth' })
+      } else {
+        const top = element.getBoundingClientRect().top + window.scrollY - 76
+        window.scrollTo({ top, behavior: 'smooth' })
+      }
     }
   }
 
   // Scroll watcher to update active section in both sidebars
   useEffect(() => {
     const mainEl = mainRef.current
-    if (!mainEl) return
 
     const handleScroll = () => {
       if (isManualScrolling.current) return
       const allIds = RESEARCH_SECTIONS.map((s) => s.id)
-      const mainTop = mainEl.getBoundingClientRect().top
+      const isMainScrollable = mainEl && mainEl.scrollHeight > mainEl.clientHeight + 4
+      const baseTop = isMainScrollable ? mainEl.getBoundingClientRect().top : 64
 
       let currentId = allIds[0]
       for (const id of allIds) {
         const el = document.getElementById(id)
         if (el) {
-          const elTop = el.getBoundingClientRect().top - mainTop
+          const elTop = el.getBoundingClientRect().top - baseTop
           if (elTop <= 120) {
             currentId = id
           }
@@ -164,8 +169,12 @@ export default function ResearchPage() {
       setActiveSectionId(currentId)
     }
 
-    mainEl.addEventListener('scroll', handleScroll, { passive: true })
-    return () => mainEl.removeEventListener('scroll', handleScroll)
+    mainEl?.addEventListener('scroll', handleScroll, { passive: true })
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => {
+      mainEl?.removeEventListener('scroll', handleScroll)
+      window.removeEventListener('scroll', handleScroll)
+    }
   }, [])
 
   const groups: ResearchSection['group'][] = [
@@ -862,8 +871,10 @@ export default function ResearchPage() {
               <button
                 type="button"
                 onClick={() => {
-                  if (mainRef.current) {
+                  if (mainRef.current && mainRef.current.scrollHeight > mainRef.current.clientHeight + 4) {
                     mainRef.current.scrollTo({ top: 0, behavior: 'smooth' })
+                  } else {
+                    window.scrollTo({ top: 0, behavior: 'smooth' })
                   }
                 }}
                 className={`transition-colors cursor-pointer ${
