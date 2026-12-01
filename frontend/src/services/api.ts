@@ -93,7 +93,7 @@ export const PROVIDER_UI_OPTIONS: ProviderUiOption[] = [
   { id: 'groq', name: 'Groq Cloud', subname: 'GPT-OSS 120B / Qwen 3.8', logo: '/images/models/groq.webp' },
   { id: 'gemini', name: 'Google Gemini', subname: 'Gemini 3.8 Flash / 3.5 Lite', logo: '/images/models/gemini.webp' },
   { id: 'openai', name: 'OpenAI', subname: 'GPT-6.2 Sol / Astra', logo: '/images/models/openai.webp' },
-  { id: 'anthropic', name: 'Anthropic Claude', subname: 'Sonnet 5.5 / Opus 5.5', isIcon: true },
+  { id: 'anthropic', name: 'Anthropic Claude', subname: 'Sonnet 5.5 / Opus 5.5', logo: '/images/models/anthropic.svg' },
   { id: 'ollama', name: 'Ollama Local', subname: 'Llama 3.2 / Qwen 2.5', logo: '/images/models/ollama.webp' },
   { id: 'mock', name: 'Deterministic Mock', subname: 'Offline · No key needed', isIcon: true },
 ]
@@ -670,6 +670,7 @@ export interface ExecuteTaskParams {
   isExplicitDemo?: boolean
   useStreaming?: boolean
   onToken?: (token: string) => void
+  onTokenReset?: () => void
   onStageChange?: (stage: 'retrieval' | 'execution' | 'evaluation' | 'reflection' | 'trust_update' | 'complete') => void
 }
 
@@ -687,6 +688,7 @@ export async function executeAgentTask({
   isExplicitDemo = false,
   useStreaming = true,
   onToken,
+  onTokenReset,
   onStageChange,
 }: ExecuteTaskParams): Promise<TaskExecution> {
   const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
@@ -771,6 +773,8 @@ export async function executeAgentTask({
                 const parsed = JSON.parse(dataStr)
                 if (eventType === 'token' && parsed.chunk) {
                   onToken?.(parsed.chunk)
+                } else if (eventType === 'token_reset') {
+                  onTokenReset?.()
                 } else if (eventType === 'node_complete') {
                   if (parsed.node === 'retrieve_node') onStageChange?.('execution')
                   else if (parsed.node === 'execute_node') onStageChange?.('evaluation')

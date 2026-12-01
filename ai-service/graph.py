@@ -845,6 +845,9 @@ async def execute_task_stream(
             if event_type == "token":
                 yield _format_sse("token", event[1])
 
+            elif event_type == "token_reset":
+                yield _format_sse("token_reset", event[1])
+
             elif event_type == "node_complete":
                 node_name = event[1]
                 node_update = event[2]

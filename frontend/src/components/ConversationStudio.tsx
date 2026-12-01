@@ -398,6 +398,9 @@ export default function ConversationStudio({ isDemo = false, onExecutionComplete
         onToken: (chunk) => {
           setRunningExecution((prev) => prev ? { ...prev, tokens: prev.tokens + chunk } : null)
         },
+        onTokenReset: () => {
+          setRunningExecution((prev) => prev ? { ...prev, tokens: '' } : null)
+        },
       })
 
       const asstMsg: ConversationMessage = {

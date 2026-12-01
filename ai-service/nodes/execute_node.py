@@ -276,6 +276,8 @@ async def execute_node(
             token_queue = cfg_inner.get("token_queue")
     try:
         if token_queue is not None:
+            if loop_count > 1:
+                await token_queue.put(("token_reset", {"attempt": loop_count}))
             accumulated_chunks: List[str] = []
             async for chunk in llm_gateway.generate_stream(
                 messages,
