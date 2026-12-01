@@ -57,15 +57,16 @@ export default function Sidebar({
         {/* Brand Icon & Expand Button with Immediate Tooltip */}
         <div className="flex flex-col items-center gap-2 pb-3 border-b border-[#242422] w-full">
           <div className="relative group/brand flex items-center justify-center">
-            <div
-              className="w-8 h-8 rounded-lg bg-[#20201D] border border-[#2E2E2A] flex items-center justify-center text-[#EDECE8] font-mono font-bold text-xs cursor-default"
-              aria-label="AEMA Engine"
+            <Link
+              to="/"
+              className="w-8 h-8 rounded-lg bg-[#20201D] border border-[#2E2E2A] hover:border-[#4EAA79]/60 flex items-center justify-center text-[#EDECE8] hover:text-white font-mono font-bold text-xs cursor-pointer transition-colors"
+              aria-label="Go to AEMA Landing Page"
             >
               Æ
-            </div>
+            </Link>
             <div className="pointer-events-none absolute left-[calc(100%+10px)] top-1/2 -translate-y-1/2 opacity-0 group-hover/brand:opacity-100 transition-opacity duration-100 z-50 whitespace-nowrap">
               <div className="bg-[#1C1C1A] text-[#EDECE8] border border-[#2E2E2A] px-2.5 py-1 rounded-md text-xs font-mono shadow-2xl">
-                AEMA Engine
+                AEMA Home
               </div>
             </div>
           </div>
@@ -245,8 +246,8 @@ export default function Sidebar({
     >
       {/* Brand Header (NO duplicate collapse button here) */}
       <div className="p-4 border-b border-[#242422] flex items-center justify-between">
-        <div className="flex items-center gap-2.5">
-          <div className="w-7 h-7 rounded bg-[#20201D] border border-[#2E2E2A] flex items-center justify-center text-[#EDECE8] font-mono font-bold text-xs">
+        <Link to="/" className="flex items-center gap-2.5 group cursor-pointer" title="Go to Landing Page">
+          <div className="w-7 h-7 rounded bg-[#20201D] border border-[#2E2E2A] group-hover:border-[#4EAA79]/60 flex items-center justify-center text-[#EDECE8] group-hover:text-white font-mono font-bold text-xs transition-colors">
             Æ
           </div>
           <div>
@@ -256,11 +257,11 @@ export default function Sidebar({
                 v0.1.0
               </span>
             </div>
-            <div className="text-[10px] text-[#7E7D77] font-mono">
+            <div className="text-[10px] text-[#7E7D77] font-mono group-hover:text-[#9E9D96] transition-colors">
               Experiential Agent Core
             </div>
           </div>
-        </div>
+        </Link>
       </div>
 
       {/* Workspace Selector */}
