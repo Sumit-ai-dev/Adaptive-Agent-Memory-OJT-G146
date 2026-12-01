@@ -197,10 +197,10 @@ export default function BenchmarksPage() {
             : 'border-[#242422] bg-[#141412]/95 text-[#EDECE8]'
         }`}
       >
-        <div className="max-w-[1600px] mx-auto px-4 sm:px-8 h-14 flex items-center justify-between gap-4">
+        <div className="max-w-[1600px] mx-auto px-3 sm:px-8 h-14 flex items-center justify-between gap-2 sm:gap-4">
           {/* Left: Brand & Portal Identifier */}
-          <div className="flex items-center gap-6">
-            <Link to="/" className="flex items-center gap-2 group">
+          <div className="flex items-center gap-2 sm:gap-6 min-w-0">
+            <Link to="/" className="flex items-center gap-2 group shrink-0">
               <span
                 className={`font-mono font-bold text-sm tracking-tight transition-colors ${
                   isLight ? 'text-[#141413] group-hover:text-black' : 'text-[#EDECE8] group-hover:text-white'
@@ -209,7 +209,7 @@ export default function BenchmarksPage() {
                 AEMA
               </span>
               <span
-                className={`text-[10px] font-mono px-1.5 py-0.5 rounded border ${
+                className={`hidden sm:inline-block text-[10px] font-mono px-1.5 py-0.5 rounded border whitespace-nowrap ${
                   isLight
                     ? 'bg-[#F0EFEA] border-[#E5E3DC] text-[#6B6A65]'
                     : 'bg-[#1E1E1B] border-[#2E2E2A] text-[#9E9D96]'

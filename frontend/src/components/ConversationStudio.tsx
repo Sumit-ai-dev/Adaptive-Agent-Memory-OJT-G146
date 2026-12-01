@@ -218,6 +218,7 @@ export default function ConversationStudio({ isDemo = false, onExecutionComplete
   const [selectedExecution, setSelectedExecution] = useState<TaskExecution | null>(null)
   const [runningExecution, setRunningExecution] = useState<RunningExecutionState | null>(null)
   const [showDevDrawer, setShowDevDrawer] = useState<boolean>(false)
+  const [mobileThreadsOpen, setMobileThreadsOpen] = useState<boolean>(false)
   const [expandedThoughtIds, setExpandedThoughtIds] = useState<Record<string, boolean>>({})
 
   // Configuration States
@@ -464,19 +465,40 @@ export default function ConversationStudio({ isDemo = false, onExecutionComplete
         isResizing ? 'select-none cursor-col-resize' : ''
       }`}
     >
-      {/* ─── 1. THREADS SIDEBAR (QUIET obsidian with draggable width) ────────── */}
+      {/* Mobile backdrop for Threads drawer */}
+      {mobileThreadsOpen && (
+        <div
+          className="fixed inset-0 z-40 bg-black/60 md:hidden"
+          onClick={() => setMobileThreadsOpen(false)}
+        />
+      )}
+
+      {/* ─── 1. THREADS SIDEBAR (Drawer on mobile, draggable on desktop) ───── */}
       <aside
-        className="shrink-0 bg-[#0C0C0B] border-r border-[#1C1C1A] flex flex-col overflow-hidden"
-        style={{ width: `${threadsWidth}px` }}
+        className={`${
+          mobileThreadsOpen
+            ? 'fixed inset-y-0 left-0 z-50 flex w-72 shadow-2xl'
+            : 'hidden'
+        } md:relative md:z-auto md:flex shrink-0 bg-[#0C0C0B] border-r border-[#1C1C1A] flex-col overflow-hidden`}
+        style={{ width: mobileThreadsOpen ? undefined : `${threadsWidth}px` }}
       >
         {/* Threads Header */}
         <div className="px-3 py-2 border-b border-[#1C1C1A] flex items-center justify-between">
           <span className="font-mono text-[10px] uppercase tracking-wider text-[#7E7D77]">
             Threads
           </span>
-          <span className="text-[10px] font-mono text-[#555550]">
-            {sessions.length} recorded
-          </span>
+          <div className="flex items-center gap-2">
+            <span className="text-[10px] font-mono text-[#555550]">
+              {sessions.length} recorded
+            </span>
+            <button
+              onClick={() => setMobileThreadsOpen(false)}
+              className="md:hidden p-1 text-[#7E7D77] hover:text-white rounded"
+              aria-label="Close threads"
+            >
+              <X size={14} />
+            </button>
+          </div>
         </div>
 
         {/* Action: + New Thread */}
@@ -575,21 +597,27 @@ export default function ConversationStudio({ isDemo = false, onExecutionComplete
         </div>
       </aside>
 
-      {/* Resizable Divider Handle: Threads */}
+      {/* Resizable Divider Handle: Threads (Desktop only) */}
       <div
         onMouseDown={handleStartResizeThreads}
-        className="w-1.5 shrink-0 bg-[#242422] hover:bg-[#4EAA79]/80 active:bg-[#4EAA79] cursor-col-resize transition-colors relative z-20 select-none group flex items-center justify-center"
+        className="hidden md:flex w-1.5 shrink-0 bg-[#242422] hover:bg-[#4EAA79]/80 active:bg-[#4EAA79] cursor-col-resize transition-colors relative z-20 select-none group items-center justify-center"
         title="Drag to resize Threads panel"
       >
         <div className="w-0.5 h-6 rounded-full bg-[#3E3E38] group-hover:bg-[#4EAA79] transition-colors" />
       </div>
 
       {/* ─── 2. MAIN CONVERSATION WORKSPACE ───────────────────────────────── */}
-      <div className="flex-1 flex flex-col h-full bg-[#0E0E0D] overflow-hidden">
+      <div className="flex-1 min-w-0 flex flex-col h-full bg-[#0E0E0D] overflow-hidden">
         {/* Workspace Top Toolbar: Slim & Minimalist (Antigravity Style) */}
-        <div className="px-4 py-2 border-b border-[#1C1C1A] flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 text-xs bg-[#0D0D0C] overflow-visible relative z-10">
+        <div className="px-3 sm:px-4 py-2 border-b border-[#1C1C1A] flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 text-xs bg-[#0D0D0C] overflow-visible relative z-10">
           {/* Thread Title Header */}
-          <div className="flex items-center gap-2 min-w-0 max-w-xs sm:max-w-sm">
+          <div className="flex items-center gap-2 min-w-0 max-w-full sm:max-w-sm">
+            <button
+              onClick={() => setMobileThreadsOpen(true)}
+              className="md:hidden px-2 py-1 rounded border border-[#2E2E2A] bg-[#161614] text-[#9E9D96] hover:text-white text-[10px] font-mono shrink-0"
+            >
+              Threads
+            </button>
             <span className="w-1.5 h-1.5 rounded-full bg-[#555550] shrink-0" />
             <span className="font-medium text-[#EDECE8] truncate text-xs">{sessionTitle}</span>
             <span className="text-[10px] font-mono text-[#555550] shrink-0">
