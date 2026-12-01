@@ -151,14 +151,28 @@ class UniversalLLMClient:
         return None, model, provider
 
     @staticmethod
-    def _token_limit_kwargs(provider: ModelProvider, model: str, token_limit: Optional[int]) -> Dict[str, Any]:
+    def _uses_modern_openai_params(provider: ModelProvider, model: str) -> bool:
+        """True for OpenAI reasoning/GPT-5+ models requiring max_completion_tokens and default temperature."""
+        m = (model or "").lower()
+        return provider == ModelProvider.OPENAI and m.startswith(("o1", "o3", "o4", "gpt-5", "gpt-6"))
+
+    @classmethod
+    def _token_limit_kwargs(cls, provider: ModelProvider, model: str, token_limit: Optional[int]) -> Dict[str, Any]:
         """Use max_completion_tokens for newer OpenAI reasoning/GPT-5+ models, max_tokens otherwise."""
         if token_limit is None:
             return {}
-        m = (model or "").lower()
-        if provider == ModelProvider.OPENAI and m.startswith(("o1", "o3", "o4", "gpt-5", "gpt-6")):
+        if cls._uses_modern_openai_params(provider, model):
             return {"max_completion_tokens": token_limit}
         return {"max_tokens": token_limit}
+
+    @classmethod
+    def _temperature_kwargs(cls, provider: ModelProvider, model: str, temperature: Optional[float]) -> Dict[str, Any]:
+        """Omit custom temperature for OpenAI reasoning/GPT-5+ models that only support default (1)."""
+        if temperature is None:
+            return {}
+        if cls._uses_modern_openai_params(provider, model) and float(temperature) != 1.0:
+            return {}
+        return {"temperature": temperature}
 
     async def generate(
         self,
@@ -224,12 +238,13 @@ class UniversalLLMClient:
                 )
 
                 token_kwargs = self._token_limit_kwargs(provider, litellm_model, max_tokens or cfg.max_tokens)
+                temp_kwargs = self._temperature_kwargs(provider, litellm_model, temperature if temperature is not None else cfg.temperature)
                 response = await litellm.acompletion(
                     model=litellm_model,
                     messages=messages,
                     api_key=resolved_key,
                     base_url=cfg.base_url,
-                    temperature=temperature if temperature is not None else cfg.temperature,
+                    **temp_kwargs,
                     **token_kwargs,
                     response_format={"type": "json_object"} if json_mode else None,
                 )
@@ -252,7 +267,7 @@ class UniversalLLMClient:
                 kwargs: Dict[str, Any] = {
                     "model": model,
                     "messages": messages,
-                    "temperature": temperature if temperature is not None else cfg.temperature,
+                    **self._temperature_kwargs(provider, model, temperature if temperature is not None else cfg.temperature),
                     **self._token_limit_kwargs(provider, model, max_tokens or cfg.max_tokens),
                 }
                 if json_mode:
@@ -402,12 +417,13 @@ class UniversalLLMClient:
                 )
 
                 token_kwargs = self._token_limit_kwargs(provider, litellm_model, max_tokens or cfg.max_tokens)
+                temp_kwargs = self._temperature_kwargs(provider, litellm_model, temperature if temperature is not None else cfg.temperature)
                 response = await litellm.acompletion(
                     model=litellm_model,
                     messages=messages,
                     api_key=resolved_key,
                     base_url=cfg.base_url,
-                    temperature=temperature if temperature is not None else cfg.temperature,
+                    **temp_kwargs,
                     **token_kwargs,
                     stream=True,
                 )
@@ -428,7 +444,7 @@ class UniversalLLMClient:
                 kwargs: Dict[str, Any] = {
                     "model": model,
                     "messages": messages,
-                    "temperature": temperature if temperature is not None else cfg.temperature,
+                    **self._temperature_kwargs(provider, model, temperature if temperature is not None else cfg.temperature),
                     **self._token_limit_kwargs(provider, model, max_tokens or cfg.max_tokens),
                     "stream": True,
                 }
