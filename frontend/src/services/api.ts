@@ -708,7 +708,7 @@ export async function executeAgentTask({
     apiKey: sanitizedApiKey,
     sessionId: sessionId || undefined,
     messages: messages && messages.length > 0 ? messages : undefined,
-    maxTokens: maxTokens || 800,
+    maxTokens: maxTokens || 8192,
   }
 
   // ── Explicit Demo Sandbox Isolation ─────────────────────────────────────────
