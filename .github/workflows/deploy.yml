@@ -67,7 +67,20 @@ jobs:
               -v aema_data:/data \
               aema:latest
 
-            echo "==> [AEMA CI/CD] Verifying local health endpoint..."
-            sleep 5
-            curl -fsS http://127.0.0.1:8080/api/health || curl -fsS http://127.0.0.1/api/health || exit 1
+            echo "==> [AEMA CI/CD] Verifying local health endpoint (waiting for neural embedder startup)..."
+            HEALTH_OK=false
+            for i in $(seq 1 20); do
+              if curl -fsS http://127.0.0.1:8080/api/health >/dev/null 2>&1 || curl -fsS http://127.0.0.1/api/health >/dev/null 2>&1; then
+                HEALTH_OK=true
+                break
+              fi
+              echo "    Waiting for container health endpoint ($i/20)..."
+              sleep 2
+            done
+
+            if [ "$HEALTH_OK" != "true" ]; then
+              echo "==> [AEMA CI/CD] Health check failed! Recent container logs:"
+              docker logs aema-app --tail 40 || true
+              exit 1
+            fi
             echo "==> [AEMA CI/CD] Deployment successfully verified and healthy!"
