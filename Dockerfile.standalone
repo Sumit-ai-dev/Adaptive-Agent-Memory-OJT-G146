@@ -37,31 +37,39 @@ RUN pip install --no-cache-dir --upgrade pip==24.3.1 setuptools==75.8.0 wheel==0
 
 COPY backend/requirements.txt ./backend/requirements.txt
 
-# Install lightweight dependencies (sentence-transformers hash fallback for CPU efficiency)
-RUN grep -v "^sentence-transformers" backend/requirements.txt > /tmp/reqs-light.txt && \
-    pip install --no-cache-dir -r /tmp/reqs-light.txt && \
-    rm -f /tmp/reqs-light.txt
+# Install CPU-only PyTorch first to avoid ~2GB CUDA libraries on CPU-only VPS,
+# then install full backend requirements including sentence-transformers.
+ENV HF_HOME=/opt/hf_cache
+RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu && \
+    pip install --no-cache-dir -r ./backend/requirements.txt && \
+    python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('sentence-transformers/all-MiniLM-L6-v2')"
 
 # --- Stage 3: Unified Production Runtime ---
 FROM python:3.11-slim AS runner
 
 WORKDIR /app
 
-# Install Nginx and curl for healthchecks
+# Install Nginx, curl for healthchecks, and libgomp1 for CPU PyTorch OpenMP runtime
 RUN apt-get update && apt-get install -y --no-install-recommends \
     nginx \
     curl \
+    libgomp1 \
     && rm -rf /var/lib/apt/lists/*
 
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
     PYTHONPATH=/app \
     PORT=8000 \
-    AEMA_DB_PATH=/data/adaptive_memory.db
+    AEMA_DB_PATH=/data/adaptive_memory.db \
+    HF_HOME=/opt/hf_cache
 
-# Copy Python dependencies from backend-builder
+# Copy Python dependencies and pre-cached embedding model from backend-builder
 COPY --from=backend-builder /usr/local/lib/python3.11/site-packages /usr/local/lib/python3.11/site-packages
 COPY --from=backend-builder /usr/local/bin /usr/local/bin
+COPY --from=backend-builder /opt/hf_cache /opt/hf_cache
+
+# Verify neural embedding model loads and encodes in final runner image (prevents silent hash fallback)
+RUN python -c "from sentence_transformers import SentenceTransformer; m = SentenceTransformer('sentence-transformers/all-MiniLM-L6-v2'); v = m.encode('smoke test'); assert len(v) == 384"
 
 # Copy compiled Frontend assets from frontend-builder into Nginx root
 RUN rm -rf /usr/share/nginx/html/*

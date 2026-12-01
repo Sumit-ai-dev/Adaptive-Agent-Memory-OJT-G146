@@ -121,6 +121,10 @@ class BaseMemoryStore(ABC):
         """
         pass
 
+    async def reembed_stale_hash_vectors(self) -> int:
+        """Re-embed stored memories that still carry offline hash vectors when neural model is active."""
+        return 0
+
     async def delete_experience(self, experience_id: str) -> bool:
         """Hard-delete an experience record (for GDPR/PII compliance)."""
         raise NotImplementedError("delete_experience is not implemented on this store.")
@@ -1009,6 +1013,53 @@ class SQLiteMemoryStore(BaseMemoryStore):
 
         scored.sort(key=lambda x: x[1], reverse=True)
         return scored[:top_k]
+
+    async def reembed_stale_hash_vectors(self) -> int:
+        """
+        Startup migration: if the neural embedding model is active, re-embed any persisted
+        experiences whose stored vector is missing or matches the offline hash fallback.
+        Ensures /api/memories/retrieve and /api/memories/search (which use list_experiences)
+        compare neural query vectors against neural stored vectors.
+        """
+        from ai_service.embedder import local_embedder
+
+        if local_embedder._model is None and not local_embedder._load_attempted:
+            local_embedder._load_model()
+
+        if local_embedder._model is None:
+            return 0
+
+        experiences = await self.list_experiences()
+        updates: List[Tuple[str, str]] = []
+        for exp in experiences:
+            if not exp.trigger_condition:
+                continue
+            needs_reembed = not exp.embedding
+            if not needs_reembed:
+                try:
+                    h_vec = np.array(
+                        local_embedder._deterministic_hash_vector(exp.trigger_condition),
+                        dtype=np.float32,
+                    )
+                    stored_vec = np.array(exp.embedding, dtype=np.float32)
+                    if stored_vec.shape != h_vec.shape or np.linalg.norm(stored_vec - h_vec) < 1e-4:
+                        needs_reembed = True
+                except Exception:
+                    needs_reembed = True
+            if needs_reembed:
+                try:
+                    new_emb = local_embedder.embed_text(exp.trigger_condition)
+                    updates.append((json.dumps(new_emb), exp.id))
+                except Exception as e:
+                    logger.warning(f"Failed to re-embed experience {exp.id}: {e}")
+
+        if updates:
+            with self._get_write_connection() as conn:
+                conn.executemany("UPDATE experiences SET embedding = ? WHERE id = ?", updates)
+                conn.commit()
+            logger.info(f"Re-embedded {len(updates)} persisted experiences with neural embeddings.")
+
+        return len(updates)
 
     async def delete_experience(self, experience_id: str) -> bool:
         with self._get_write_connection() as conn:

@@ -37,6 +37,12 @@ async def lifespan(app: FastAPI):
     logger.info(f"Groq Provider Key: {'CONFIGURED' if settings.GROQ_API_KEY else 'NOT SET (falls back to mock if empty)'}")
     logger.info(f"Gemini Provider Key: {'CONFIGURED' if settings.GEMINI_API_KEY else 'NOT SET (falls back to mock if empty)'}")
     logger.info(f"OpenAI Provider Key: {'CONFIGURED' if settings.OPENAI_API_KEY else 'NOT SET'}")
+    try:
+        reembedded = await shared_store.reembed_stale_hash_vectors()
+        if reembedded:
+            logger.info(f"Startup neural embedding migration updated {reembedded} stored memories.")
+    except Exception as e:
+        logger.warning(f"Startup neural embedding migration skipped: {e}")
     yield
     logger.info("Shutting down Adaptive Agent Memory Backend.")
 
