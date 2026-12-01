@@ -326,7 +326,7 @@ OPENAI_API_KEY=sk-...`,
 # Output:
 # [OK] SQLite store writable at .aema/store.sqlite
 # [OK] Vector index initialized (dim=384, cosine metric)
-# [OK] Theorem 1 calibration engine verified (alpha=0.15, beta=0.70, theta=0.35)
+# [OK] Theorem 1 calibration engine verified (alpha=0.85, beta=0.70, theta=0.35)
 # [OK] System healthy and ready for agent sessions.`,
           },
         },
@@ -415,11 +415,11 @@ OPENAI_API_KEY=sk-...`,
         {
           id: 'formal-statement',
           heading: 'Theorem 1 Formal Statement',
-          text: 'Let St in [0, 1] denote the reliability score of memory strategy m at trial t. Assume m starts with maximum trust S0 = 1.0. If m produces consecutive failures under test oracle O, its score evolves as St+1 = St * (1 - beta). For penalty parameter beta = 0.70 and quarantine threshold theta = 0.35, the strategy is guaranteed to be quarantined within at most k* <= 3 consecutive failures.',
+          text: 'Let St in [0, 1] denote the reliability score of memory strategy m at trial t. Assume m starts with maximum trust S0 = 1.0. If m produces consecutive failures under test oracle O, its score evolves as St+1 = beta * St. For decay multiplier beta = 0.70 and quarantine threshold theta = 0.35, the strategy is guaranteed to be quarantined within at most k* <= 3 consecutive failures.',
           callout: {
             type: 'theorem',
             title: 'Theorem 1 Inequality',
-            text: 'k* = ceil( ln(theta / S0) / ln(1 - beta) ). For S0 = 1.0, theta = 0.35, and beta = 0.70: k* = ceil( -1.0498 / -1.2039 ) = ceil(0.872) = 1. Even starting from maximum trust, 1 to 2 failures drop score below quarantine.',
+            text: 'k* = ceil( ln(theta / S0) / ln(beta) ). For S0 = 1.0, theta = 0.35, and beta = 0.70: k* = ceil( -1.0498 / -0.3567 ) = ceil(2.943) = 3. Starting from full trust, at most 3 consecutive failures quarantine the memory.',
           },
         },
         {
@@ -430,9 +430,9 @@ OPENAI_API_KEY=sk-...`,
             headers: ['Step t', 'Equation', 'Value (S0 = 1.0, beta = 0.70)', 'Status'],
             rows: [
               ['t = 0', 'S0', '1.000', 'Active (Verified)'],
-              ['t = 1', 'S1 = S0 * (1 - 0.70)', '0.300', 'Quarantined (0.300 < 0.35)'],
-              ['t = 2', 'S2 = S1 * (1 - 0.70)', '0.090', 'Quarantined (Isolated)'],
-              ['t = 3', 'S3 = S2 * (1 - 0.70)', '0.027', 'Quarantined (Purged)'],
+              ['t = 1', 'S1 = 0.70 * S0', '0.700', 'Active (Demoted)'],
+              ['t = 2', 'S2 = 0.70 * S1', '0.490', 'Active (Warning)'],
+              ['t = 3', 'S3 = 0.70 * S2', '0.343', 'Quarantined (0.343 < 0.35)'],
             ],
           },
         },
@@ -444,7 +444,7 @@ OPENAI_API_KEY=sk-...`,
         {
           id: 'production-bounds',
           heading: 'Hyperparameter Guarantees',
-          text: 'Production configurations enforce beta > alpha. This mathematical constraint ensures that trust is difficult to earn but quickly lost when production tests fail.',
+          text: 'Production configurations enforce asymmetric decay (beta = 0.70 penalty multiplier vs alpha = 0.85 success retention). This mathematical constraint ensures that trust is difficult to earn but quickly lost when production tests fail.',
         },
       ],
     },
@@ -455,7 +455,7 @@ OPENAI_API_KEY=sk-...`,
     title: 'Asymmetric Trust Calibration',
     navLabel: 'Trust Calibration',
     group: 'Core Concepts',
-    summary: 'Mathematical dynamics of dual learning rates (alpha=0.15 vs beta=0.70) in agent reliability calibration.',
+    summary: 'Mathematical dynamics of dual calibration factors (alpha=0.85 vs beta=0.70) in agent reliability calibration.',
     headings: [
       { id: 'dual-rate-formulation', label: 'Dual-Rate Formulation' },
       { id: 'mathematical-equations', label: 'Mathematical Calibration Laws' },
@@ -463,17 +463,17 @@ OPENAI_API_KEY=sk-...`,
       { id: 'recovery-trajectory', label: 'Verified Recovery Trajectory' },
     ],
     content: {
-      lead: 'In human engineering teams, trust is built slowly over multiple successful releases but revoked instantly after a critical production outage. AEMA models this exact dynamic with asymmetric dual parameters.',
+      lead: 'In human engineering teams, trust is built slowly over multiple successful releases but revoked quickly after repeated production outages. AEMA models this exact dynamic with asymmetric dual parameters.',
       subsections: [
         {
           id: 'dual-rate-formulation',
           heading: 'Dual-Rate Formulation',
-          text: 'Traditional reinforcement learning and moving averages use a single learning rate eta. Under a single rate, a single positive run can undo the memory of a severe system crash. AEMA decouples reward rate alpha from penalty rate beta:',
+          text: 'Traditional reinforcement learning and moving averages use a single symmetric smoothing factor. Under a symmetric rate, a positive run can mask recent system failures. AEMA decouples success smoothing alpha from failure decay multiplier beta:',
           table: {
             headers: ['Parameter', 'Role', 'Default Value', 'Behavioral Significance'],
             rows: [
-              ['alpha', 'Affirmative Reward Rate', '0.15', 'Requires 5+ consistent passes to achieve 90%+ trust'],
-              ['beta', 'Hazard Penalty Rate', '0.70', 'Immediately isolates breaking behaviors in 1-2 failures'],
+              ['alpha', 'Success Smoothing Factor', '0.85', 'Adds 15% of remaining gap per pass (requires 5+ passes to reach 90%+)'],
+              ['beta', 'Failure Decay Multiplier', '0.70', 'Slashes trust by 30% per failure; quarantines in k* <= 3 failures'],
               ['theta', 'Quarantine Threshold', '0.35', 'Critical boundary below which retrieval is mathematically blocked'],
             ],
           },
@@ -481,27 +481,27 @@ OPENAI_API_KEY=sk-...`,
         {
           id: 'mathematical-equations',
           heading: 'Mathematical Calibration Laws',
-          text: 'On Oracle Success (passed unit tests or assertions): St+1 = St + alpha * (1 - St). On Oracle Failure (exception, exit code != 0, test failure): St+1 = St - beta * St = St * (1 - beta).',
+          text: 'On Oracle Success (passed unit tests or assertions): St+1 = alpha * St + (1 - alpha). On Oracle Failure (exception, exit code != 0, test failure): St+1 = beta * St.',
           codeSnippet: {
             lang: 'python',
             title: 'aema/calibration.py - Trust Calculation',
-            code: `def update_trust(current_score: float, success: bool, alpha: float = 0.15, beta: float = 0.70) -> float:
+            code: `def update_trust(current_score: float, success: bool, alpha: float = 0.85, beta: float = 0.70) -> float:
     if success:
-        new_score = current_score + alpha * (1.0 - current_score)
+        new_score = alpha * current_score + (1.0 - alpha)
     else:
-        new_score = current_score * (1.0 - beta)
+        new_score = beta * current_score
     return round(max(0.0, min(1.0, new_score)), 4)`,
           },
         },
         {
           id: 'why-asymmetry-matters',
           heading: 'Why Asymmetry Matters',
-          text: 'Without asymmetry (e.g. alpha = beta = 0.50), an agent oscillating between success and failure stays at St = 0.50, continually executing risky tool patterns. With beta = 0.70 and alpha = 0.15, any failure pattern is decisively squashed.',
+          text: 'Without asymmetry (e.g. symmetric 0.80 updates), an agent oscillating between success and failure lingers above the quarantine cutoff, continually executing risky tool patterns. With beta = 0.70 and alpha = 0.85, any repeated failure pattern is decisively isolated within 3 runs.',
         },
         {
           id: 'recovery-trajectory',
           heading: 'Verified Recovery Trajectory',
-          text: 'If an engineer fixes an underlying API bug, a quarantined memory can recover only when explicitly re-validated in sandbox test environments. It takes 7 consecutive clean runs for a quarantined memory (0.30) to graduate back to high-trust status (0.80+).',
+          text: 'If an engineer fixes an underlying API bug, a quarantined memory can recover only when explicitly re-validated in sandbox test environments. It takes 8 consecutive clean runs for a quarantined memory (0.30) to graduate back to high-trust status (0.80+).',
         },
       ],
     },
@@ -538,7 +538,7 @@ OPENAI_API_KEY=sk-...`,
         {
           id: 'tri-state-model',
           heading: 'Three Operational States',
-          text: 'Every memory exists in one of three states: 1. Candidate (newly proposed rule, trust < 0.35, awaiting oracle verification), 2. Active (verified rule, trust >= 0.35, actively injected into agent prompts), 3. Quarantined (decayed rule, trust < 0.35, isolated from future retrieval).',
+          text: 'Every memory exists in one of three states: 1. Candidate (newly proposed rule, initial trust 0.75, awaiting probationary oracle verification), 2. Active (verified rule, trust >= 0.35, actively injected into agent prompts), 3. Quarantined (decayed rule, trust < 0.35, isolated from future retrieval).',
         },
         {
           id: 'state-transitions',
@@ -1105,7 +1105,7 @@ for memory in result.active_strategies:
         {
           id: 'aema-recovery-loop',
           heading: 'AEMA Autonomous Recovery Loop',
-          text: 'Under AEMA, when the v2.0 run fails, test assertions flag the TypeError. The trust score of the pool_size memory drops by beta = 0.70 (from 0.85 to 0.255). Because 0.255 < theta (0.35), the strategy is immediately quarantined.',
+          text: 'Under AEMA, when the v2.0 run fails, test assertions flag the TypeError. Each failure multiplies the trust score of the pool_size memory by beta = 0.70 (0.75 -> 0.525 -> 0.368 -> 0.257). Within at most 3 failures (0.257 < theta = 0.35), the strategy is deterministically quarantined.',
         },
         {
           id: 'timeline-inspection',

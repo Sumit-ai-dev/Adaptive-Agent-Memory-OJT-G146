@@ -150,6 +150,16 @@ class UniversalLLMClient:
 
         return None, model, provider
 
+    @staticmethod
+    def _token_limit_kwargs(provider: ModelProvider, model: str, token_limit: Optional[int]) -> Dict[str, Any]:
+        """Use max_completion_tokens for newer OpenAI reasoning/GPT-5+ models, max_tokens otherwise."""
+        if token_limit is None:
+            return {}
+        m = (model or "").lower()
+        if provider == ModelProvider.OPENAI and m.startswith(("o1", "o3", "o4", "gpt-5", "gpt-6")):
+            return {"max_completion_tokens": token_limit}
+        return {"max_tokens": token_limit}
+
     async def generate(
         self,
         messages: List[Dict[str, str]],
@@ -213,13 +223,14 @@ class UniversalLLMClient:
                     or ProviderConfig.default_for(provider).api_key
                 )
 
+                token_kwargs = self._token_limit_kwargs(provider, litellm_model, max_tokens or cfg.max_tokens)
                 response = await litellm.acompletion(
                     model=litellm_model,
                     messages=messages,
                     api_key=resolved_key,
                     base_url=cfg.base_url,
                     temperature=temperature if temperature is not None else cfg.temperature,
-                    max_tokens=max_tokens or cfg.max_tokens,
+                    **token_kwargs,
                     response_format={"type": "json_object"} if json_mode else None,
                 )
                 content = response.choices[0].message.content or ""
@@ -242,7 +253,7 @@ class UniversalLLMClient:
                     "model": model,
                     "messages": messages,
                     "temperature": temperature if temperature is not None else cfg.temperature,
-                    "max_tokens": max_tokens or cfg.max_tokens,
+                    **self._token_limit_kwargs(provider, model, max_tokens or cfg.max_tokens),
                 }
                 if json_mode:
                     kwargs["response_format"] = {"type": "json_object"}
@@ -256,6 +267,19 @@ class UniversalLLMClient:
                 return content, tokens
             except Exception as e:
                 err_msg = str(e)
+                # Retry if OpenAI-compatible model rejects max_tokens in favor of max_completion_tokens
+                if "max_completion_tokens" in err_msg and "max_tokens" in kwargs:
+                    try:
+                        retry_kwargs = dict(kwargs)
+                        retry_kwargs["max_completion_tokens"] = retry_kwargs.pop("max_tokens")
+                        response = await client.chat.completions.create(**retry_kwargs)
+                        choice = response.choices[0]
+                        content = choice.message.content or ""
+                        tokens = response.usage.total_tokens if response.usage else len(content.split()) * 2
+                        return content, tokens
+                    except Exception as retry_e:
+                        err_msg = str(retry_e)
+
                 # If custom BYOK key failed with 401, retry with backend environment key if configured
                 if ("401" in err_msg or "invalid_api_key" in err_msg) and cfg.api_key:
                     env_key = getattr(settings, f"{provider.value.upper()}_API_KEY", None)
@@ -377,13 +401,14 @@ class UniversalLLMClient:
                     or ProviderConfig.default_for(provider).api_key
                 )
 
+                token_kwargs = self._token_limit_kwargs(provider, litellm_model, max_tokens or cfg.max_tokens)
                 response = await litellm.acompletion(
                     model=litellm_model,
                     messages=messages,
                     api_key=resolved_key,
                     base_url=cfg.base_url,
                     temperature=temperature if temperature is not None else cfg.temperature,
-                    max_tokens=max_tokens or cfg.max_tokens,
+                    **token_kwargs,
                     stream=True,
                 )
                 async for chunk in response:
@@ -404,7 +429,7 @@ class UniversalLLMClient:
                     "model": model,
                     "messages": messages,
                     "temperature": temperature if temperature is not None else cfg.temperature,
-                    "max_tokens": max_tokens or cfg.max_tokens,
+                    **self._token_limit_kwargs(provider, model, max_tokens or cfg.max_tokens),
                     "stream": True,
                 }
                 if effective_seed is not None:
@@ -419,7 +444,22 @@ class UniversalLLMClient:
                         yield delta
                 return
             except Exception as e:
-                clean_msg = self._format_openai_compat_error(provider, model, str(e))
+                err_msg = str(e)
+                if "max_completion_tokens" in err_msg and "max_tokens" in kwargs:
+                    try:
+                        retry_kwargs = dict(kwargs)
+                        retry_kwargs["max_completion_tokens"] = retry_kwargs.pop("max_tokens")
+                        response = await client.chat.completions.create(**retry_kwargs)
+                        async for chunk in response:
+                            delta = ""
+                            if chunk.choices and hasattr(chunk.choices[0], "delta"):
+                                delta = getattr(chunk.choices[0].delta, "content", "") or ""
+                            if delta:
+                                yield delta
+                        return
+                    except Exception as retry_e:
+                        err_msg = str(retry_e)
+                clean_msg = self._format_openai_compat_error(provider, model, err_msg)
                 logger.error(f"AsyncOpenAI streaming failed: {clean_msg}")
                 raise RuntimeError(clean_msg) from e
         elif provider != ModelProvider.MOCK:
