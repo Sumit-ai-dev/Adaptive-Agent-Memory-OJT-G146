@@ -177,10 +177,14 @@ async def test_sqlite_session_aggregation_multi_turn(tmp_path):
 
 
 @pytest.mark.asyncio
-async def test_streaming_missing_api_key_raises():
+async def test_streaming_missing_api_key_raises(monkeypatch):
     """Verify that generate_stream raises ProviderConfigurationError when unconfigured provider has no API key."""
     from ai_service.llm_client import ProviderConfigurationError
+    from config import settings
     from models.provider import ModelProvider
+
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    monkeypatch.setattr(settings, "OPENAI_API_KEY", None)
 
     client = UniversalLLMClient()
     config = ProviderConfig(provider=ModelProvider.OPENAI, model="gpt-4o", api_key="")

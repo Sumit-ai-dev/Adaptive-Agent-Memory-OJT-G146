@@ -402,6 +402,19 @@ class UniversalLLMClient:
             return
 
         # 2. Try litellm with stream=True
+        if provider not in (ModelProvider.OLLAMA, ModelProvider.MOCK) and config is not None and (config.api_key is not None and not config.api_key.strip()):
+            raise ProviderConfigurationError(
+                f"No API key configured for provider '{provider.value}'."
+            )
+        resolved_key = (
+            (cfg.api_key or "").strip()
+            or getattr(settings, f"{provider.value.upper()}_API_KEY", None)
+        )
+        if provider not in (ModelProvider.OLLAMA, ModelProvider.MOCK) and not resolved_key:
+            raise ProviderConfigurationError(
+                f"No API key configured for provider '{provider.value}'."
+            )
+
         if litellm is not None:
             try:
                 litellm_model = cfg.model
@@ -409,12 +422,6 @@ class UniversalLLMClient:
                     litellm_model = f"groq/{litellm_model}"
                 elif provider == ModelProvider.OLLAMA and not litellm_model.startswith("ollama/"):
                     litellm_model = f"ollama/{litellm_model}"
-
-                resolved_key = (
-                    (cfg.api_key or "").strip()
-                    or getattr(settings, f"{provider.value.upper()}_API_KEY", None)
-                    or ProviderConfig.default_for(provider).api_key
-                )
 
                 token_kwargs = self._token_limit_kwargs(provider, litellm_model, max_tokens or cfg.max_tokens)
                 temp_kwargs = self._temperature_kwargs(provider, litellm_model, temperature if temperature is not None else cfg.temperature)
