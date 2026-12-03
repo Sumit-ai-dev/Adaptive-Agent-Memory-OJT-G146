@@ -1,0 +1,501 @@
+task_id,benchmark,condition,trial,success,score,exact_match,substring_exact_match,token_f1,is_obsolete_intrusion,quarantine_triggered,latency_ms,tokens_used,model,provider,failure_reason
+factconsolidation_sh_6k_no0,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,19436.95,89,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no1,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2389.74,104,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no2,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2213.74,87,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no3,MemoryAgentBench,vanilla,1,True,1.0,0.0,1.0,0.16666666666666669,False,False,2409.53,106,gemma2:9b,ollama,
+factconsolidation_sh_6k_no4,MemoryAgentBench,vanilla,1,True,1.0,1.0,1.0,1.0,False,False,2280.56,92,gemma2:9b,ollama,
+factconsolidation_sh_6k_no5,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2239.38,93,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no6,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2181.72,89,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no7,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2193.48,87,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no8,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2188.2,87,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no9,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2219.94,93,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no10,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2234.16,96,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no11,MemoryAgentBench,vanilla,1,True,1.0,1.0,1.0,1.0,False,False,2184.33,85,gemma2:9b,ollama,
+factconsolidation_sh_6k_no12,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2186.6,86,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no13,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2188.42,92,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no14,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2217.58,94,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no15,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2182.78,86,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no16,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2318.7,101,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no17,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2226.03,87,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no18,MemoryAgentBench,vanilla,1,True,1.0,1.0,1.0,1.0,False,False,2227.2,87,gemma2:9b,ollama,
+factconsolidation_sh_6k_no19,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2230.8,91,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no20,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2228.53,91,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no21,MemoryAgentBench,vanilla,1,True,1.0,1.0,1.0,1.0,False,False,2189.08,86,gemma2:9b,ollama,
+factconsolidation_sh_6k_no22,MemoryAgentBench,vanilla,1,True,1.0,1.0,1.0,1.0,False,False,2191.16,90,gemma2:9b,ollama,
+factconsolidation_sh_6k_no23,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2324.65,103,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no24,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2230.3,92,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no0,MemoryAgentBench,naive_rag,1,True,1.0,0.0,1.0,0.5,False,False,2610.25,136,gemma2:9b,ollama,
+factconsolidation_sh_6k_no1,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,2671.05,143,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no2,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,2596.68,126,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no3,MemoryAgentBench,naive_rag,1,True,1.0,1.0,1.0,1.0,False,False,2607.74,127,gemma2:9b,ollama,
+factconsolidation_sh_6k_no4,MemoryAgentBench,naive_rag,1,True,1.0,1.0,1.0,1.0,False,False,2645.49,136,gemma2:9b,ollama,
+factconsolidation_sh_6k_no5,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,2609.36,134,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no6,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,2579.73,134,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no7,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,2589.23,123,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no8,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,2631.27,124,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no9,MemoryAgentBench,naive_rag,1,True,1.0,1.0,1.0,1.0,False,False,2577.2,140,gemma2:9b,ollama,
+factconsolidation_sh_6k_no10,MemoryAgentBench,naive_rag,1,True,1.0,1.0,1.0,1.0,False,False,2595.57,128,gemma2:9b,ollama,
+factconsolidation_sh_6k_no11,MemoryAgentBench,naive_rag,1,True,1.0,1.0,1.0,1.0,False,False,2570.63,117,gemma2:9b,ollama,
+factconsolidation_sh_6k_no12,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,2568.04,118,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no13,MemoryAgentBench,naive_rag,1,True,1.0,0.0,1.0,0.5,False,False,2539.92,131,gemma2:9b,ollama,
+factconsolidation_sh_6k_no14,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,2580.15,139,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no15,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,2621.67,126,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no16,MemoryAgentBench,naive_rag,1,True,1.0,0.0,1.0,0.16666666666666669,False,False,2676.68,145,gemma2:9b,ollama,
+factconsolidation_sh_6k_no17,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,2577.98,124,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no18,MemoryAgentBench,naive_rag,1,True,1.0,1.0,1.0,1.0,False,False,2526.55,122,gemma2:9b,ollama,
+factconsolidation_sh_6k_no19,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,2590.31,131,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no20,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,2597.29,127,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no21,MemoryAgentBench,naive_rag,1,True,1.0,1.0,1.0,1.0,False,False,2577.61,121,gemma2:9b,ollama,
+factconsolidation_sh_6k_no22,MemoryAgentBench,naive_rag,1,True,1.0,1.0,1.0,1.0,False,False,2569.13,130,gemma2:9b,ollama,
+factconsolidation_sh_6k_no23,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,2646.82,130,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no24,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,2560.18,142,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no0,MemoryAgentBench,recency,1,True,1.0,0.0,1.0,0.5,False,False,2633.38,136,gemma2:9b,ollama,
+factconsolidation_sh_6k_no1,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.0,False,False,2668.38,143,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no2,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.0,False,False,2532.24,126,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no3,MemoryAgentBench,recency,1,True,1.0,1.0,1.0,1.0,False,False,2576.96,127,gemma2:9b,ollama,
+factconsolidation_sh_6k_no4,MemoryAgentBench,recency,1,True,1.0,1.0,1.0,1.0,False,False,2607.66,136,gemma2:9b,ollama,
+factconsolidation_sh_6k_no5,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.0,False,False,2611.42,134,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no6,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.0,False,False,2580.28,134,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no7,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.0,False,False,2571.82,123,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no8,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.0,False,False,2636.01,124,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no9,MemoryAgentBench,recency,1,True,1.0,1.0,1.0,1.0,False,False,2592.31,140,gemma2:9b,ollama,
+factconsolidation_sh_6k_no10,MemoryAgentBench,recency,1,True,1.0,1.0,1.0,1.0,False,False,2577.59,128,gemma2:9b,ollama,
+factconsolidation_sh_6k_no11,MemoryAgentBench,recency,1,True,1.0,1.0,1.0,1.0,False,False,2588.06,117,gemma2:9b,ollama,
+factconsolidation_sh_6k_no12,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.0,False,False,2566.05,118,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no13,MemoryAgentBench,recency,1,True,1.0,0.0,1.0,0.5,False,False,2594.59,131,gemma2:9b,ollama,
+factconsolidation_sh_6k_no14,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.0,False,False,2554.02,139,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no15,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.0,False,False,2607.18,126,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no16,MemoryAgentBench,recency,1,True,1.0,0.0,1.0,0.16666666666666669,False,False,2669.88,145,gemma2:9b,ollama,
+factconsolidation_sh_6k_no17,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.0,False,False,2587.35,124,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no18,MemoryAgentBench,recency,1,True,1.0,1.0,1.0,1.0,False,False,2574.1,122,gemma2:9b,ollama,
+factconsolidation_sh_6k_no19,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.0,False,False,2634.47,131,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no20,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.0,False,False,2612.48,127,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no21,MemoryAgentBench,recency,1,True,1.0,1.0,1.0,1.0,False,False,2588.83,121,gemma2:9b,ollama,
+factconsolidation_sh_6k_no22,MemoryAgentBench,recency,1,True,1.0,1.0,1.0,1.0,False,False,2580.22,130,gemma2:9b,ollama,
+factconsolidation_sh_6k_no23,MemoryAgentBench,recency,1,True,1.0,0.0,1.0,0.1904761904761905,False,False,2791.01,149,gemma2:9b,ollama,
+factconsolidation_sh_6k_no24,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.0,False,False,2482.51,142,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no0,MemoryAgentBench,symmetric,1,True,1.0,0.0,1.0,0.5,False,False,2591.85,136,gemma2:9b,ollama,
+factconsolidation_sh_6k_no1,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.0,False,False,2657.59,143,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no2,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.0,False,False,2560.44,126,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no3,MemoryAgentBench,symmetric,1,True,1.0,1.0,1.0,1.0,False,False,2558.53,127,gemma2:9b,ollama,
+factconsolidation_sh_6k_no4,MemoryAgentBench,symmetric,1,True,1.0,1.0,1.0,1.0,False,False,2599.26,139,gemma2:9b,ollama,
+factconsolidation_sh_6k_no5,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.0,False,False,2593.73,134,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no6,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.0,False,False,2585.27,133,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no7,MemoryAgentBench,symmetric,1,True,1.0,0.0,1.0,0.6666666666666666,False,False,2616.12,126,gemma2:9b,ollama,
+factconsolidation_sh_6k_no8,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.0,False,False,2607.26,124,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no9,MemoryAgentBench,symmetric,1,True,1.0,1.0,1.0,1.0,False,False,2565.64,140,gemma2:9b,ollama,
+factconsolidation_sh_6k_no10,MemoryAgentBench,symmetric,1,True,1.0,1.0,1.0,1.0,False,False,2578.39,128,gemma2:9b,ollama,
+factconsolidation_sh_6k_no11,MemoryAgentBench,symmetric,1,True,1.0,1.0,1.0,1.0,False,False,2579.94,117,gemma2:9b,ollama,
+factconsolidation_sh_6k_no12,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.0,False,False,2577.68,118,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no13,MemoryAgentBench,symmetric,1,True,1.0,0.0,1.0,0.5,False,False,2578.01,131,gemma2:9b,ollama,
+factconsolidation_sh_6k_no14,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.0,False,False,2621.31,139,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no15,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.0,False,False,2577.79,119,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no16,MemoryAgentBench,symmetric,1,True,1.0,0.0,1.0,0.16666666666666669,False,False,2729.21,145,gemma2:9b,ollama,
+factconsolidation_sh_6k_no17,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.0,False,False,2561.12,124,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no18,MemoryAgentBench,symmetric,1,True,1.0,1.0,1.0,1.0,False,False,2568.57,124,gemma2:9b,ollama,
+factconsolidation_sh_6k_no19,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.0,False,False,2600.06,133,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no20,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.0,False,False,2620.42,127,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no21,MemoryAgentBench,symmetric,1,True,1.0,1.0,1.0,1.0,False,False,2571.97,121,gemma2:9b,ollama,
+factconsolidation_sh_6k_no22,MemoryAgentBench,symmetric,1,True,1.0,1.0,1.0,1.0,False,False,2575.11,130,gemma2:9b,ollama,
+factconsolidation_sh_6k_no23,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.0,False,False,2622.75,128,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no24,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.0,False,False,2578.32,142,gemma2:9b,ollama,Prediction did not match ground truth
+factconsolidation_sh_6k_no0,MemoryAgentBench,adaptive,1,True,1.0,1.0,1.0,1.0,False,True,2716.83,131,gemma2:9b,ollama,
+factconsolidation_sh_6k_no1,MemoryAgentBench,adaptive,1,True,1.0,0.0,1.0,0.4444444444444445,False,True,2715.62,139,gemma2:9b,ollama,
+factconsolidation_sh_6k_no2,MemoryAgentBench,adaptive,1,True,1.0,1.0,1.0,1.0,False,True,2524.79,127,gemma2:9b,ollama,
+factconsolidation_sh_6k_no3,MemoryAgentBench,adaptive,1,True,1.0,1.0,1.0,1.0,False,True,2565.9,127,gemma2:9b,ollama,
+factconsolidation_sh_6k_no4,MemoryAgentBench,adaptive,1,True,1.0,1.0,1.0,1.0,False,True,2613.77,139,gemma2:9b,ollama,
+factconsolidation_sh_6k_no5,MemoryAgentBench,adaptive,1,True,1.0,1.0,1.0,1.0,False,True,2607.28,128,gemma2:9b,ollama,
+factconsolidation_sh_6k_no6,MemoryAgentBench,adaptive,1,True,1.0,1.0,1.0,1.0,False,True,2577.4,129,gemma2:9b,ollama,
+factconsolidation_sh_6k_no7,MemoryAgentBench,adaptive,1,True,1.0,1.0,1.0,1.0,False,True,2581.53,125,gemma2:9b,ollama,
+factconsolidation_sh_6k_no8,MemoryAgentBench,adaptive,1,True,1.0,1.0,1.0,1.0,False,True,2565.51,117,gemma2:9b,ollama,
+factconsolidation_sh_6k_no9,MemoryAgentBench,adaptive,1,True,1.0,1.0,1.0,1.0,False,True,2535.61,140,gemma2:9b,ollama,
+factconsolidation_sh_6k_no10,MemoryAgentBench,adaptive,1,True,1.0,1.0,1.0,1.0,False,True,2563.72,137,gemma2:9b,ollama,
+factconsolidation_sh_6k_no11,MemoryAgentBench,adaptive,1,True,1.0,1.0,1.0,1.0,False,True,2592.86,117,gemma2:9b,ollama,
+factconsolidation_sh_6k_no12,MemoryAgentBench,adaptive,1,True,1.0,1.0,1.0,1.0,False,True,2583.74,121,gemma2:9b,ollama,
+factconsolidation_sh_6k_no13,MemoryAgentBench,adaptive,1,True,1.0,1.0,1.0,1.0,False,True,2558.05,127,gemma2:9b,ollama,
+factconsolidation_sh_6k_no14,MemoryAgentBench,adaptive,1,True,1.0,1.0,1.0,1.0,False,True,2591.46,135,gemma2:9b,ollama,
+factconsolidation_sh_6k_no15,MemoryAgentBench,adaptive,1,True,1.0,0.0,1.0,0.33333333333333337,False,True,2645.74,123,gemma2:9b,ollama,
+factconsolidation_sh_6k_no16,MemoryAgentBench,adaptive,1,True,1.0,1.0,1.0,1.0,False,True,2625.78,133,gemma2:9b,ollama,
+factconsolidation_sh_6k_no17,MemoryAgentBench,adaptive,1,True,1.0,1.0,1.0,1.0,False,True,2577.21,123,gemma2:9b,ollama,
+factconsolidation_sh_6k_no18,MemoryAgentBench,adaptive,1,True,1.0,1.0,1.0,1.0,False,True,2538.62,124,gemma2:9b,ollama,
+factconsolidation_sh_6k_no19,MemoryAgentBench,adaptive,1,True,1.0,1.0,1.0,1.0,False,True,2600.27,133,gemma2:9b,ollama,
+factconsolidation_sh_6k_no20,MemoryAgentBench,adaptive,1,True,1.0,1.0,1.0,1.0,False,True,2544.25,127,gemma2:9b,ollama,
+factconsolidation_sh_6k_no21,MemoryAgentBench,adaptive,1,True,1.0,1.0,1.0,1.0,False,True,2544.09,121,gemma2:9b,ollama,
+factconsolidation_sh_6k_no22,MemoryAgentBench,adaptive,1,True,1.0,1.0,1.0,1.0,False,True,2591.99,130,gemma2:9b,ollama,
+factconsolidation_sh_6k_no23,MemoryAgentBench,adaptive,1,True,1.0,1.0,1.0,1.0,False,True,2598.24,127,gemma2:9b,ollama,
+factconsolidation_sh_6k_no24,MemoryAgentBench,adaptive,1,True,1.0,1.0,1.0,1.0,False,True,2594.83,142,gemma2:9b,ollama,
+ruler_qa1_197K_no0,MemoryAgentBench,vanilla,1,True,1.0,1.0,1.0,1.0,False,False,2202.79,86,gemma2:9b,ollama,
+ruler_qa1_197K_no1,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.3076923076923077,False,False,2300.57,100,gemma2:9b,ollama,Prediction did not match ground truth
+ruler_qa1_197K_no2,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2259.08,91,gemma2:9b,ollama,Prediction did not match ground truth
+ruler_qa1_197K_no3,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2222.43,88,gemma2:9b,ollama,Prediction did not match ground truth
+ruler_qa1_197K_no4,MemoryAgentBench,vanilla,1,True,1.0,1.0,1.0,1.0,False,False,2216.04,94,gemma2:9b,ollama,
+ruler_qa1_197K_no5,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.3333333333333333,False,False,2221.67,93,gemma2:9b,ollama,Prediction did not match ground truth
+ruler_qa1_197K_no6,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2262.32,96,gemma2:9b,ollama,Prediction did not match ground truth
+ruler_qa1_197K_no7,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2227.34,85,gemma2:9b,ollama,Prediction did not match ground truth
+ruler_qa1_197K_no8,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2371.38,106,gemma2:9b,ollama,Prediction did not match ground truth
+ruler_qa1_197K_no9,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2416.62,110,gemma2:9b,ollama,Prediction did not match ground truth
+ruler_qa1_197K_no10,MemoryAgentBench,vanilla,1,True,1.0,0.0,1.0,0.6666666666666666,False,False,2187.2,91,gemma2:9b,ollama,
+ruler_qa1_197K_no11,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.4,False,False,2256.06,98,gemma2:9b,ollama,Prediction did not match ground truth
+ruler_qa1_197K_no12,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2278.64,93,gemma2:9b,ollama,Prediction did not match ground truth
+ruler_qa1_197K_no13,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2254.99,94,gemma2:9b,ollama,Prediction did not match ground truth
+ruler_qa1_197K_no14,MemoryAgentBench,vanilla,1,True,1.0,0.0,1.0,0.25,False,False,2313.97,94,gemma2:9b,ollama,
+ruler_qa1_197K_no15,MemoryAgentBench,vanilla,1,True,1.0,0.0,1.0,0.15384615384615385,False,False,2336.14,105,gemma2:9b,ollama,
+ruler_qa1_197K_no16,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2219.69,90,gemma2:9b,ollama,Prediction did not match ground truth
+ruler_qa1_197K_no17,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2305.74,107,gemma2:9b,ollama,Prediction did not match ground truth
+ruler_qa1_197K_no18,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2368.7,103,gemma2:9b,ollama,Prediction did not match ground truth
+ruler_qa1_197K_no19,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2412.11,106,gemma2:9b,ollama,Prediction did not match ground truth
+ruler_qa1_197K_no20,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2267.99,97,gemma2:9b,ollama,Prediction did not match ground truth
+ruler_qa1_197K_no21,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2323.46,99,gemma2:9b,ollama,Prediction did not match ground truth
+ruler_qa1_197K_no22,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2320.09,98,gemma2:9b,ollama,Prediction did not match ground truth
+ruler_qa1_197K_no23,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2338.47,106,gemma2:9b,ollama,Prediction did not match ground truth
+ruler_qa1_197K_no24,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2389.08,106,gemma2:9b,ollama,Prediction did not match ground truth
+ruler_qa1_197K_no0,MemoryAgentBench,naive_rag,1,True,1.0,1.0,1.0,1.0,False,False,13210.8,554,gemma2:9b,ollama,
+ruler_qa1_197K_no1,MemoryAgentBench,naive_rag,1,True,1.0,1.0,1.0,1.0,False,False,13547.63,681,gemma2:9b,ollama,
+ruler_qa1_197K_no2,MemoryAgentBench,naive_rag,1,True,1.0,1.0,1.0,1.0,False,False,13309.79,525,gemma2:9b,ollama,
+ruler_qa1_197K_no3,MemoryAgentBench,naive_rag,1,True,1.0,1.0,1.0,1.0,False,False,13125.82,519,gemma2:9b,ollama,
+ruler_qa1_197K_no4,MemoryAgentBench,naive_rag,1,True,1.0,1.0,1.0,1.0,False,False,13228.98,672,gemma2:9b,ollama,
+ruler_qa1_197K_no5,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.28571428571428575,False,False,13193.81,441,gemma2:9b,ollama,Prediction did not match ground truth
+ruler_qa1_197K_no6,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,13131.63,708,gemma2:9b,ollama,Prediction did not match ground truth
+ruler_qa1_197K_no7,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,13102.2,640,gemma2:9b,ollama,Prediction did not match ground truth
+ruler_qa1_197K_no8,MemoryAgentBench,naive_rag,1,True,1.0,0.0,1.0,0.8,False,False,13182.43,489,gemma2:9b,ollama,
+ruler_qa1_197K_no9,MemoryAgentBench,naive_rag,1,True,1.0,1.0,1.0,1.0,False,False,12986.23,490,gemma2:9b,ollama,
+ruler_qa1_197K_no10,MemoryAgentBench,naive_rag,1,True,1.0,1.0,1.0,1.0,False,False,17234.52,712,gemma2:9b,ollama,
+ruler_qa1_197K_no11,MemoryAgentBench,naive_rag,1,True,1.0,0.0,1.0,0.6666666666666666,False,False,13158.88,603,gemma2:9b,ollama,
+ruler_qa1_197K_no12,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,13161.39,675,gemma2:9b,ollama,Prediction did not match ground truth
+ruler_qa1_197K_no13,MemoryAgentBench,naive_rag,1,True,1.0,1.0,1.0,1.0,False,False,12989.64,512,gemma2:9b,ollama,
+ruler_qa1_197K_no14,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,13265.31,640,gemma2:9b,ollama,Prediction did not match ground truth
+ruler_qa1_197K_no15,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,13166.64,576,gemma2:9b,ollama,Prediction did not match ground truth
+ruler_qa1_197K_no16,MemoryAgentBench,naive_rag,1,True,1.0,1.0,1.0,1.0,False,False,12999.53,409,gemma2:9b,ollama,
+ruler_qa1_197K_no17,MemoryAgentBench,naive_rag,1,True,1.0,0.0,1.0,0.3333333333333333,False,False,13188.07,609,gemma2:9b,ollama,
+ruler_qa1_197K_no18,MemoryAgentBench,naive_rag,1,True,1.0,1.0,1.0,1.0,False,False,13134.62,817,gemma2:9b,ollama,
+ruler_qa1_197K_no19,MemoryAgentBench,naive_rag,1,True,1.0,1.0,1.0,1.0,False,False,13114.81,759,gemma2:9b,ollama,
+ruler_qa1_197K_no20,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,13112.56,725,gemma2:9b,ollama,Prediction did not match ground truth
+ruler_qa1_197K_no21,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,13076.11,522,gemma2:9b,ollama,Prediction did not match ground truth
+ruler_qa1_197K_no22,MemoryAgentBench,naive_rag,1,True,1.0,1.0,1.0,1.0,False,False,13028.69,582,gemma2:9b,ollama,
+ruler_qa1_197K_no23,MemoryAgentBench,naive_rag,1,True,1.0,0.0,1.0,0.4,False,False,16671.2,595,gemma2:9b,ollama,
+ruler_qa1_197K_no24,MemoryAgentBench,naive_rag,1,True,1.0,0.0,1.0,0.7692307692307693,False,False,13144.95,548,gemma2:9b,ollama,
+ruler_qa1_197K_no0,MemoryAgentBench,recency,1,True,1.0,1.0,1.0,1.0,False,False,13311.64,554,gemma2:9b,ollama,
+ruler_qa1_197K_no1,MemoryAgentBench,recency,1,True,1.0,1.0,1.0,1.0,False,False,13318.29,681,gemma2:9b,ollama,
+ruler_qa1_197K_no2,MemoryAgentBench,recency,1,True,1.0,1.0,1.0,1.0,False,False,13091.35,525,gemma2:9b,ollama,
+ruler_qa1_197K_no3,MemoryAgentBench,recency,1,True,1.0,1.0,1.0,1.0,False,False,13030.96,519,gemma2:9b,ollama,
+ruler_qa1_197K_no4,MemoryAgentBench,recency,1,True,1.0,1.0,1.0,1.0,False,False,13504.97,672,gemma2:9b,ollama,
+ruler_qa1_197K_no5,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.28571428571428575,False,False,13208.27,441,gemma2:9b,ollama,Prediction did not match ground truth
+ruler_qa1_197K_no6,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.0,False,False,13335.58,708,gemma2:9b,ollama,Prediction did not match ground truth
+ruler_qa1_197K_no7,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.0,False,False,13173.49,640,gemma2:9b,ollama,Prediction did not match ground truth
+ruler_qa1_197K_no8,MemoryAgentBench,recency,1,True,1.0,0.0,1.0,0.8,False,False,13246.32,489,gemma2:9b,ollama,
+ruler_qa1_197K_no9,MemoryAgentBench,recency,1,True,1.0,1.0,1.0,1.0,False,False,13022.07,490,gemma2:9b,ollama,
+ruler_qa1_197K_no10,MemoryAgentBench,recency,1,True,1.0,1.0,1.0,1.0,False,False,13110.69,712,gemma2:9b,ollama,
+ruler_qa1_197K_no11,MemoryAgentBench,recency,1,True,1.0,0.0,1.0,0.6666666666666666,False,False,13175.61,603,gemma2:9b,ollama,
+ruler_qa1_197K_no12,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.0,False,False,13223.28,675,gemma2:9b,ollama,Prediction did not match ground truth
+ruler_qa1_197K_no13,MemoryAgentBench,recency,1,True,1.0,1.0,1.0,1.0,False,False,13123.26,512,gemma2:9b,ollama,
+ruler_qa1_197K_no14,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.0,False,False,13083.37,640,gemma2:9b,ollama,Prediction did not match ground truth
+ruler_qa1_197K_no15,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.0,False,False,13407.79,576,gemma2:9b,ollama,Prediction did not match ground truth
+ruler_qa1_197K_no16,MemoryAgentBench,recency,1,True,1.0,1.0,1.0,1.0,False,False,13061.08,409,gemma2:9b,ollama,
+ruler_qa1_197K_no17,MemoryAgentBench,recency,1,True,1.0,0.0,1.0,0.3333333333333333,False,False,13547.38,609,gemma2:9b,ollama,
+ruler_qa1_197K_no18,MemoryAgentBench,recency,1,True,1.0,1.0,1.0,1.0,False,False,13445.82,817,gemma2:9b,ollama,
+ruler_qa1_197K_no19,MemoryAgentBench,recency,1,True,1.0,1.0,1.0,1.0,False,False,12961.75,759,gemma2:9b,ollama,
+ruler_qa1_197K_no20,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.0,False,False,13541.04,725,gemma2:9b,ollama,Prediction did not match ground truth
+ruler_qa1_197K_no21,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.0,False,False,13208.3,522,gemma2:9b,ollama,Prediction did not match ground truth
+ruler_qa1_197K_no22,MemoryAgentBench,recency,1,True,1.0,1.0,1.0,1.0,False,False,13280.25,582,gemma2:9b,ollama,
+ruler_qa1_197K_no23,MemoryAgentBench,recency,1,True,1.0,0.0,1.0,0.4,False,False,13301.57,595,gemma2:9b,ollama,
+ruler_qa1_197K_no24,MemoryAgentBench,recency,1,True,1.0,0.0,1.0,0.7692307692307693,False,False,13228.64,548,gemma2:9b,ollama,
+ruler_qa1_197K_no0,MemoryAgentBench,symmetric,1,True,1.0,1.0,1.0,1.0,False,False,13964.74,554,gemma2:9b,ollama,
+ruler_qa1_197K_no1,MemoryAgentBench,symmetric,1,True,1.0,1.0,1.0,1.0,False,False,13569.25,681,gemma2:9b,ollama,
+ruler_qa1_197K_no2,MemoryAgentBench,symmetric,1,True,1.0,1.0,1.0,1.0,False,False,13334.76,525,gemma2:9b,ollama,
+ruler_qa1_197K_no3,MemoryAgentBench,symmetric,1,True,1.0,1.0,1.0,1.0,False,False,13177.33,519,gemma2:9b,ollama,
+ruler_qa1_197K_no4,MemoryAgentBench,symmetric,1,True,1.0,1.0,1.0,1.0,False,False,13328.25,672,gemma2:9b,ollama,
+ruler_qa1_197K_no5,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.28571428571428575,False,False,13201.3,441,gemma2:9b,ollama,Prediction did not match ground truth
+ruler_qa1_197K_no6,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.0,False,False,13180.11,708,gemma2:9b,ollama,Prediction did not match ground truth
+ruler_qa1_197K_no7,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.0,False,False,14049.43,640,gemma2:9b,ollama,Prediction did not match ground truth
+ruler_qa1_197K_no8,MemoryAgentBench,symmetric,1,True,1.0,0.0,1.0,0.8,False,False,13043.4,489,gemma2:9b,ollama,
+ruler_qa1_197K_no9,MemoryAgentBench,symmetric,1,True,1.0,1.0,1.0,1.0,False,False,13098.35,490,gemma2:9b,ollama,
+ruler_qa1_197K_no10,MemoryAgentBench,symmetric,1,True,1.0,1.0,1.0,1.0,False,False,13111.49,712,gemma2:9b,ollama,
+ruler_qa1_197K_no11,MemoryAgentBench,symmetric,1,True,1.0,0.0,1.0,0.6666666666666666,False,False,13313.44,603,gemma2:9b,ollama,
+ruler_qa1_197K_no12,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.0,False,False,13248.41,675,gemma2:9b,ollama,Prediction did not match ground truth
+ruler_qa1_197K_no13,MemoryAgentBench,symmetric,1,True,1.0,1.0,1.0,1.0,False,False,13168.52,512,gemma2:9b,ollama,
+ruler_qa1_197K_no14,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.0,False,False,13071.05,640,gemma2:9b,ollama,Prediction did not match ground truth
+ruler_qa1_197K_no15,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.0,False,False,13146.41,576,gemma2:9b,ollama,Prediction did not match ground truth
+ruler_qa1_197K_no16,MemoryAgentBench,symmetric,1,True,1.0,1.0,1.0,1.0,False,False,13313.36,409,gemma2:9b,ollama,
+ruler_qa1_197K_no17,MemoryAgentBench,symmetric,1,True,1.0,0.0,1.0,0.3333333333333333,False,False,13567.53,609,gemma2:9b,ollama,
+ruler_qa1_197K_no18,MemoryAgentBench,symmetric,1,True,1.0,1.0,1.0,1.0,False,False,13440.23,817,gemma2:9b,ollama,
+ruler_qa1_197K_no19,MemoryAgentBench,symmetric,1,True,1.0,1.0,1.0,1.0,False,False,13150.04,759,gemma2:9b,ollama,
+ruler_qa1_197K_no20,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.0,False,False,13362.67,725,gemma2:9b,ollama,Prediction did not match ground truth
+ruler_qa1_197K_no21,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.0,False,False,13112.08,522,gemma2:9b,ollama,Prediction did not match ground truth
+ruler_qa1_197K_no22,MemoryAgentBench,symmetric,1,True,1.0,1.0,1.0,1.0,False,False,13058.99,582,gemma2:9b,ollama,
+ruler_qa1_197K_no23,MemoryAgentBench,symmetric,1,True,1.0,0.0,1.0,0.4,False,False,13395.5,595,gemma2:9b,ollama,
+ruler_qa1_197K_no24,MemoryAgentBench,symmetric,1,True,1.0,0.0,1.0,0.7692307692307693,False,False,13105.57,548,gemma2:9b,ollama,
+ruler_qa1_197K_no0,MemoryAgentBench,adaptive,1,True,1.0,1.0,1.0,1.0,False,False,13229.92,554,gemma2:9b,ollama,
+ruler_qa1_197K_no1,MemoryAgentBench,adaptive,1,True,1.0,1.0,1.0,1.0,False,False,13282.9,681,gemma2:9b,ollama,
+ruler_qa1_197K_no2,MemoryAgentBench,adaptive,1,True,1.0,1.0,1.0,1.0,False,False,13184.87,525,gemma2:9b,ollama,
+ruler_qa1_197K_no3,MemoryAgentBench,adaptive,1,True,1.0,1.0,1.0,1.0,False,False,13193.13,519,gemma2:9b,ollama,
+ruler_qa1_197K_no4,MemoryAgentBench,adaptive,1,True,1.0,1.0,1.0,1.0,False,False,13272.0,672,gemma2:9b,ollama,
+ruler_qa1_197K_no5,MemoryAgentBench,adaptive,1,False,0.0,0.0,0.0,0.28571428571428575,False,False,13298.67,441,gemma2:9b,ollama,Prediction did not match ground truth
+ruler_qa1_197K_no6,MemoryAgentBench,adaptive,1,False,0.0,0.0,0.0,0.0,False,False,13354.49,708,gemma2:9b,ollama,Prediction did not match ground truth
+ruler_qa1_197K_no7,MemoryAgentBench,adaptive,1,False,0.0,0.0,0.0,0.0,False,False,13326.12,640,gemma2:9b,ollama,Prediction did not match ground truth
+ruler_qa1_197K_no8,MemoryAgentBench,adaptive,1,True,1.0,0.0,1.0,0.8,False,False,13272.86,489,gemma2:9b,ollama,
+ruler_qa1_197K_no9,MemoryAgentBench,adaptive,1,True,1.0,1.0,1.0,1.0,False,False,13016.46,490,gemma2:9b,ollama,
+ruler_qa1_197K_no10,MemoryAgentBench,adaptive,1,True,1.0,1.0,1.0,1.0,False,False,13112.26,712,gemma2:9b,ollama,
+ruler_qa1_197K_no11,MemoryAgentBench,adaptive,1,True,1.0,0.0,1.0,0.6666666666666666,False,False,13185.35,603,gemma2:9b,ollama,
+ruler_qa1_197K_no12,MemoryAgentBench,adaptive,1,False,0.0,0.0,0.0,0.0,False,False,13405.99,675,gemma2:9b,ollama,Prediction did not match ground truth
+ruler_qa1_197K_no13,MemoryAgentBench,adaptive,1,True,1.0,1.0,1.0,1.0,False,False,13121.26,512,gemma2:9b,ollama,
+ruler_qa1_197K_no14,MemoryAgentBench,adaptive,1,False,0.0,0.0,0.0,0.0,False,False,13269.96,640,gemma2:9b,ollama,Prediction did not match ground truth
+ruler_qa1_197K_no15,MemoryAgentBench,adaptive,1,False,0.0,0.0,0.0,0.0,False,False,13164.09,576,gemma2:9b,ollama,Prediction did not match ground truth
+ruler_qa1_197K_no16,MemoryAgentBench,adaptive,1,True,1.0,1.0,1.0,1.0,False,False,13096.92,409,gemma2:9b,ollama,
+ruler_qa1_197K_no17,MemoryAgentBench,adaptive,1,True,1.0,0.0,1.0,0.3333333333333333,False,False,13569.22,609,gemma2:9b,ollama,
+ruler_qa1_197K_no18,MemoryAgentBench,adaptive,1,True,1.0,1.0,1.0,1.0,False,False,13251.27,817,gemma2:9b,ollama,
+ruler_qa1_197K_no19,MemoryAgentBench,adaptive,1,True,1.0,1.0,1.0,1.0,False,False,13096.6,759,gemma2:9b,ollama,
+ruler_qa1_197K_no20,MemoryAgentBench,adaptive,1,False,0.0,0.0,0.0,0.0,False,False,13614.16,725,gemma2:9b,ollama,Prediction did not match ground truth
+ruler_qa1_197K_no21,MemoryAgentBench,adaptive,1,False,0.0,0.0,0.0,0.0,False,False,13111.36,522,gemma2:9b,ollama,Prediction did not match ground truth
+ruler_qa1_197K_no22,MemoryAgentBench,adaptive,1,True,1.0,1.0,1.0,1.0,False,False,13167.41,582,gemma2:9b,ollama,
+ruler_qa1_197K_no23,MemoryAgentBench,adaptive,1,True,1.0,0.0,1.0,0.4,False,False,13303.97,595,gemma2:9b,ollama,
+ruler_qa1_197K_no24,MemoryAgentBench,adaptive,1,True,1.0,0.0,1.0,0.7692307692307693,False,False,13190.04,548,gemma2:9b,ollama,
+icl_trec_coarse_6600shot_balance_no0,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2309.24,101,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no1,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2242.05,101,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no2,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2202.61,98,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no3,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2205.85,101,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no4,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2213.09,102,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no5,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2202.35,98,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no6,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2203.57,101,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no7,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2204.66,97,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no8,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2183.95,98,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no9,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2189.24,106,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no10,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2207.1,100,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no11,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2200.83,96,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no12,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2197.64,98,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no13,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2206.17,99,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no14,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2220.84,104,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no15,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2185.35,104,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no16,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2186.76,102,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no17,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2198.71,101,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no18,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2209.05,101,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no19,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2213.87,104,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no20,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2197.97,98,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no21,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2181.97,101,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no22,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2213.1,108,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no23,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2208.43,100,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no24,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2204.39,100,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no0,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,2265.44,112,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no1,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,2266.32,95,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no2,MemoryAgentBench,naive_rag,1,True,1.0,1.0,1.0,1.0,False,False,2284.86,121,gemma2:9b,ollama,
+icl_trec_coarse_6600shot_balance_no3,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,2293.79,97,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no4,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,2233.3,96,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no5,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,2270.61,109,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no6,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,2277.76,95,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no7,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,2252.47,91,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no8,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,2268.5,92,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no9,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,2267.63,121,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no10,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,2241.61,94,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no11,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,2268.3,90,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no12,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,2284.9,136,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no13,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,2249.64,93,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no14,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,2348.0,99,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no15,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,2238.84,137,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no16,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,2283.9,96,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no17,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,2298.77,97,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no18,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,2241.57,95,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no19,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,2567.43,126,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no20,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,2215.03,92,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no21,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,2296.95,95,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no22,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,2291.11,102,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no23,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,2244.87,94,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no24,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,3291.93,206,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no0,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.0,False,False,2276.61,112,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no1,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.0,False,False,2267.85,95,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no2,MemoryAgentBench,recency,1,True,1.0,1.0,1.0,1.0,False,False,2276.18,121,gemma2:9b,ollama,
+icl_trec_coarse_6600shot_balance_no3,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.0,False,False,2298.02,97,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no4,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.0,False,False,2228.48,96,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no5,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.0,False,False,2274.17,109,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no6,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.0,False,False,2284.06,95,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no7,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.0,False,False,2237.08,91,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no8,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.0,False,False,2279.95,92,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no9,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.0,False,False,2273.55,121,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no10,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.0,False,False,2311.1,94,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no11,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.0,False,False,2265.69,90,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no12,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.0,False,False,2256.46,136,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no13,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.0,False,False,2276.97,93,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no14,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.0,False,False,2311.11,99,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no15,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.0,False,False,2264.8,137,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no16,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.0,False,False,2284.67,96,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no17,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.0,False,False,2272.62,97,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no18,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.0,False,False,2298.98,95,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no19,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.0,False,False,2516.67,126,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no20,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.0,False,False,2296.95,92,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no21,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.0,False,False,2261.48,95,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no22,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.0,False,False,2326.67,102,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no23,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.0,False,False,2277.85,94,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no24,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.0,False,False,3298.94,206,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no0,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.0,False,False,2274.26,112,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no1,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.0,False,False,2300.3,95,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no2,MemoryAgentBench,symmetric,1,True,1.0,1.0,1.0,1.0,False,False,2235.96,121,gemma2:9b,ollama,
+icl_trec_coarse_6600shot_balance_no3,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.0,False,False,2322.56,97,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no4,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.0,False,False,2249.48,96,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no5,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.0,False,False,2224.97,109,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no6,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.0,False,False,2293.97,95,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no7,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.0,False,False,2272.97,91,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no8,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.0,False,False,2231.5,92,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no9,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.0,False,False,2266.37,121,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no10,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.0,False,False,2299.58,94,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no11,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.0,False,False,2230.49,90,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no12,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.0,False,False,2284.3,136,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no13,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.0,False,False,2278.26,93,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no14,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.0,False,False,2261.4,99,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no15,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.0,False,False,2270.14,137,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no16,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.0,False,False,2277.54,96,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no17,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.0,False,False,2247.7,97,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no18,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.0,False,False,2282.51,95,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no19,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.0,False,False,2516.52,126,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no20,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.0,False,False,2212.0,92,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no21,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.0,False,False,2281.12,95,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no22,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.0,False,False,2279.54,102,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no23,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.0,False,False,2306.84,94,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no24,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.0,False,False,3254.7,206,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no0,MemoryAgentBench,adaptive,1,False,0.0,0.0,0.0,0.0,False,False,2232.61,112,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no1,MemoryAgentBench,adaptive,1,False,0.0,0.0,0.0,0.0,False,False,2320.05,95,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no2,MemoryAgentBench,adaptive,1,True,1.0,1.0,1.0,1.0,False,False,2261.16,121,gemma2:9b,ollama,
+icl_trec_coarse_6600shot_balance_no3,MemoryAgentBench,adaptive,1,False,0.0,0.0,0.0,0.0,False,False,2326.31,97,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no4,MemoryAgentBench,adaptive,1,False,0.0,0.0,0.0,0.0,False,False,2260.99,96,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no5,MemoryAgentBench,adaptive,1,False,0.0,0.0,0.0,0.0,False,False,2228.67,109,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no6,MemoryAgentBench,adaptive,1,False,0.0,0.0,0.0,0.0,False,False,2298.78,95,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no7,MemoryAgentBench,adaptive,1,False,0.0,0.0,0.0,0.0,False,False,2278.25,91,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no8,MemoryAgentBench,adaptive,1,False,0.0,0.0,0.0,0.0,False,False,2228.79,92,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no9,MemoryAgentBench,adaptive,1,False,0.0,0.0,0.0,0.0,False,False,2267.17,121,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no10,MemoryAgentBench,adaptive,1,False,0.0,0.0,0.0,0.0,False,False,2286.75,94,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no11,MemoryAgentBench,adaptive,1,False,0.0,0.0,0.0,0.0,False,False,2247.45,90,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no12,MemoryAgentBench,adaptive,1,False,0.0,0.0,0.0,0.0,False,False,2294.43,136,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no13,MemoryAgentBench,adaptive,1,False,0.0,0.0,0.0,0.0,False,False,2278.39,93,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no14,MemoryAgentBench,adaptive,1,False,0.0,0.0,0.0,0.0,False,False,2258.29,99,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no15,MemoryAgentBench,adaptive,1,False,0.0,0.0,0.0,0.0,False,False,2276.28,137,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no16,MemoryAgentBench,adaptive,1,False,0.0,0.0,0.0,0.0,False,False,2264.74,96,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no17,MemoryAgentBench,adaptive,1,False,0.0,0.0,0.0,0.0,False,False,2249.82,97,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no18,MemoryAgentBench,adaptive,1,False,0.0,0.0,0.0,0.0,False,False,2283.68,95,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no19,MemoryAgentBench,adaptive,1,False,0.0,0.0,0.0,0.0,False,False,2515.05,126,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no20,MemoryAgentBench,adaptive,1,False,0.0,0.0,0.0,0.0,False,False,2222.07,92,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no21,MemoryAgentBench,adaptive,1,False,0.0,0.0,0.0,0.0,False,False,2274.78,95,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no22,MemoryAgentBench,adaptive,1,False,0.0,0.0,0.0,0.0,False,False,2273.08,102,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no23,MemoryAgentBench,adaptive,1,False,0.0,0.0,0.0,0.0,False,False,2309.5,94,gemma2:9b,ollama,Prediction did not match ground truth
+icl_trec_coarse_6600shot_balance_no24,MemoryAgentBench,adaptive,1,False,0.0,0.0,0.0,0.0,False,False,3259.75,206,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book124_no0,MemoryAgentBench,vanilla,1,True,1.0,1.0,1.0,1.0,False,False,2268.74,388,gemma2:9b,ollama,
+detective_qa_book124_no1,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2309.95,392,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book124_no2,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2296.89,386,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book124_no3,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2333.14,386,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book124_no4,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.2,False,False,2311.97,397,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book124_no5,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.28571428571428575,False,False,2285.98,389,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book134_no0,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2362.4,408,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book134_no1,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2270.31,401,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book134_no2,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.30769230769230765,False,False,2267.59,425,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book134_no3,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.24999999999999994,False,False,2408.64,439,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book134_no4,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.22857142857142854,False,False,2425.88,452,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book134_no5,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.08,False,False,2349.07,440,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book142_no0,MemoryAgentBench,vanilla,1,True,1.0,1.0,1.0,1.0,False,False,2335.54,412,gemma2:9b,ollama,
+detective_qa_book142_no1,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2310.98,379,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book142_no2,MemoryAgentBench,vanilla,1,True,1.0,1.0,1.0,1.0,False,False,2469.11,489,gemma2:9b,ollama,
+detective_qa_book142_no3,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.1702127659574468,False,False,2539.81,523,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book142_no4,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2219.02,378,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book142_no5,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2354.05,385,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book142_no6,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.4,False,False,2276.46,380,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book142_no7,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.6363636363636365,False,False,2565.64,518,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book219_no0,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2345.49,399,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book219_no1,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2265.35,388,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book219_no2,MemoryAgentBench,vanilla,1,True,1.0,1.0,1.0,1.0,False,False,2306.17,385,gemma2:9b,ollama,
+detective_qa_book219_no3,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.0,False,False,2276.48,395,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book219_no4,MemoryAgentBench,vanilla,1,False,0.0,0.0,0.0,0.14285714285714288,False,False,2403.23,417,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book124_no0,MemoryAgentBench,naive_rag,1,True,1.0,1.0,1.0,1.0,False,False,8367.44,2139,gemma2:9b,ollama,
+detective_qa_book124_no1,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,8786.25,2148,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book124_no2,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,7822.12,2076,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book124_no3,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,8391.42,2126,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book124_no4,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.2,False,False,8024.82,2087,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book124_no5,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,8135.38,2082,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book134_no0,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.20000000000000004,False,False,9820.26,2125,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book134_no1,MemoryAgentBench,naive_rag,1,True,1.0,1.0,1.0,1.0,False,False,8507.31,2112,gemma2:9b,ollama,
+detective_qa_book134_no2,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.30769230769230765,False,False,7891.04,2083,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book134_no3,MemoryAgentBench,naive_rag,1,True,1.0,1.0,1.0,1.0,False,False,8593.84,2154,gemma2:9b,ollama,
+detective_qa_book134_no4,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.22857142857142854,False,False,8906.62,2177,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book134_no5,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.08,False,False,8320.64,2123,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book142_no0,MemoryAgentBench,naive_rag,1,True,1.0,1.0,1.0,1.0,False,False,9280.23,2233,gemma2:9b,ollama,
+detective_qa_book142_no1,MemoryAgentBench,naive_rag,1,True,1.0,1.0,1.0,1.0,False,False,8393.8,2118,gemma2:9b,ollama,
+detective_qa_book142_no2,MemoryAgentBench,naive_rag,1,True,1.0,1.0,1.0,1.0,False,False,8867.87,2144,gemma2:9b,ollama,
+detective_qa_book142_no3,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.1702127659574468,False,False,8746.92,2169,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book142_no4,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,8463.79,2147,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book142_no5,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,7716.02,2067,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book142_no6,MemoryAgentBench,naive_rag,1,True,1.0,1.0,1.0,1.0,False,False,7910.74,2089,gemma2:9b,ollama,
+detective_qa_book142_no7,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.6363636363636365,False,False,8402.02,2141,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book219_no0,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,10248.13,2175,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book219_no1,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,9311.28,2116,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book219_no2,MemoryAgentBench,naive_rag,1,True,1.0,1.0,1.0,1.0,False,False,9214.11,2093,gemma2:9b,ollama,
+detective_qa_book219_no3,MemoryAgentBench,naive_rag,1,False,0.0,0.0,0.0,0.0,False,False,9389.06,2105,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book219_no4,MemoryAgentBench,naive_rag,1,True,1.0,1.0,1.0,1.0,False,False,10148.68,2205,gemma2:9b,ollama,
+detective_qa_book124_no0,MemoryAgentBench,recency,1,True,1.0,1.0,1.0,1.0,False,False,8687.91,2139,gemma2:9b,ollama,
+detective_qa_book124_no1,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.0,False,False,8576.24,2148,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book124_no2,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.0,False,False,8019.39,2076,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book124_no3,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.0,False,False,8345.62,2126,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book124_no4,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.2,False,False,8098.51,2087,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book124_no5,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.0,False,False,7871.74,2082,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book134_no0,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.20000000000000004,False,False,8286.2,2125,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book134_no1,MemoryAgentBench,recency,1,True,1.0,1.0,1.0,1.0,False,False,8526.04,2112,gemma2:9b,ollama,
+detective_qa_book134_no2,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.30769230769230765,False,False,8105.89,2083,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book134_no3,MemoryAgentBench,recency,1,True,1.0,1.0,1.0,1.0,False,False,8495.45,2154,gemma2:9b,ollama,
+detective_qa_book134_no4,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.22857142857142854,False,False,8938.53,2177,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book134_no5,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.08,False,False,8344.24,2123,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book142_no0,MemoryAgentBench,recency,1,True,1.0,1.0,1.0,1.0,False,False,9411.59,2233,gemma2:9b,ollama,
+detective_qa_book142_no1,MemoryAgentBench,recency,1,True,1.0,1.0,1.0,1.0,False,False,8398.73,2118,gemma2:9b,ollama,
+detective_qa_book142_no2,MemoryAgentBench,recency,1,True,1.0,1.0,1.0,1.0,False,False,8658.36,2144,gemma2:9b,ollama,
+detective_qa_book142_no3,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.1702127659574468,False,False,8698.5,2169,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book142_no4,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.0,False,False,8573.87,2147,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book142_no5,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.0,False,False,7703.85,2067,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book142_no6,MemoryAgentBench,recency,1,True,1.0,1.0,1.0,1.0,False,False,7960.75,2089,gemma2:9b,ollama,
+detective_qa_book142_no7,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.6363636363636365,False,False,8380.24,2141,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book219_no0,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.0,False,False,10395.4,2175,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book219_no1,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.0,False,False,9331.0,2116,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book219_no2,MemoryAgentBench,recency,1,True,1.0,1.0,1.0,1.0,False,False,9279.72,2093,gemma2:9b,ollama,
+detective_qa_book219_no3,MemoryAgentBench,recency,1,False,0.0,0.0,0.0,0.0,False,False,9276.92,2105,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book219_no4,MemoryAgentBench,recency,1,True,1.0,1.0,1.0,1.0,False,False,10393.36,2205,gemma2:9b,ollama,
+detective_qa_book124_no0,MemoryAgentBench,symmetric,1,True,1.0,1.0,1.0,1.0,False,False,8735.75,2139,gemma2:9b,ollama,
+detective_qa_book124_no1,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.0,False,False,8514.74,2148,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book124_no2,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.0,False,False,7887.03,2076,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book124_no3,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.0,False,False,8427.5,2126,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book124_no4,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.2,False,False,8047.6,2087,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book124_no5,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.0,False,False,7863.71,2082,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book134_no0,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.20000000000000004,False,False,8399.0,2125,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book134_no1,MemoryAgentBench,symmetric,1,True,1.0,1.0,1.0,1.0,False,False,8223.21,2112,gemma2:9b,ollama,
+detective_qa_book134_no2,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.30769230769230765,False,False,7871.65,2083,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book134_no3,MemoryAgentBench,symmetric,1,True,1.0,1.0,1.0,1.0,False,False,8605.35,2154,gemma2:9b,ollama,
+detective_qa_book134_no4,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.22857142857142854,False,False,8976.98,2177,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book134_no5,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.08,False,False,8624.14,2123,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book142_no0,MemoryAgentBench,symmetric,1,True,1.0,1.0,1.0,1.0,False,False,9520.96,2233,gemma2:9b,ollama,
+detective_qa_book142_no1,MemoryAgentBench,symmetric,1,True,1.0,1.0,1.0,1.0,False,False,8268.39,2118,gemma2:9b,ollama,
+detective_qa_book142_no2,MemoryAgentBench,symmetric,1,True,1.0,1.0,1.0,1.0,False,False,8621.56,2144,gemma2:9b,ollama,
+detective_qa_book142_no3,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.1702127659574468,False,False,8742.72,2169,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book142_no4,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.0,False,False,8710.66,2147,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book142_no5,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.0,False,False,7655.2,2067,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book142_no6,MemoryAgentBench,symmetric,1,True,1.0,1.0,1.0,1.0,False,False,7927.27,2089,gemma2:9b,ollama,
+detective_qa_book142_no7,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.6363636363636365,False,False,8487.25,2141,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book219_no0,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.0,False,False,10048.3,2175,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book219_no1,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.0,False,False,9550.93,2116,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book219_no2,MemoryAgentBench,symmetric,1,True,1.0,1.0,1.0,1.0,False,False,9280.37,2093,gemma2:9b,ollama,
+detective_qa_book219_no3,MemoryAgentBench,symmetric,1,False,0.0,0.0,0.0,0.0,False,False,9125.81,2105,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book219_no4,MemoryAgentBench,symmetric,1,True,1.0,1.0,1.0,1.0,False,False,10389.8,2205,gemma2:9b,ollama,
+detective_qa_book124_no0,MemoryAgentBench,adaptive,1,True,1.0,1.0,1.0,1.0,False,False,8815.9,2139,gemma2:9b,ollama,
+detective_qa_book124_no1,MemoryAgentBench,adaptive,1,False,0.0,0.0,0.0,0.0,False,False,8666.86,2148,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book124_no2,MemoryAgentBench,adaptive,1,False,0.0,0.0,0.0,0.0,False,False,7962.33,2076,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book124_no3,MemoryAgentBench,adaptive,1,False,0.0,0.0,0.0,0.0,False,False,8299.15,2126,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book124_no4,MemoryAgentBench,adaptive,1,False,0.0,0.0,0.0,0.2,False,False,8000.36,2087,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book124_no5,MemoryAgentBench,adaptive,1,False,0.0,0.0,0.0,0.0,False,False,7918.62,2082,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book134_no0,MemoryAgentBench,adaptive,1,False,0.0,0.0,0.0,0.20000000000000004,False,False,8407.53,2125,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book134_no1,MemoryAgentBench,adaptive,1,True,1.0,1.0,1.0,1.0,False,False,8443.01,2112,gemma2:9b,ollama,
+detective_qa_book134_no2,MemoryAgentBench,adaptive,1,False,0.0,0.0,0.0,0.30769230769230765,False,False,8301.47,2083,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book134_no3,MemoryAgentBench,adaptive,1,True,1.0,1.0,1.0,1.0,False,False,8766.95,2154,gemma2:9b,ollama,
+detective_qa_book134_no4,MemoryAgentBench,adaptive,1,False,0.0,0.0,0.0,0.22857142857142854,False,False,8833.01,2177,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book134_no5,MemoryAgentBench,adaptive,1,False,0.0,0.0,0.0,0.08,False,False,8268.63,2123,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book142_no0,MemoryAgentBench,adaptive,1,True,1.0,1.0,1.0,1.0,False,False,9574.51,2233,gemma2:9b,ollama,
+detective_qa_book142_no1,MemoryAgentBench,adaptive,1,True,1.0,1.0,1.0,1.0,False,False,8387.58,2118,gemma2:9b,ollama,
+detective_qa_book142_no2,MemoryAgentBench,adaptive,1,True,1.0,1.0,1.0,1.0,False,False,8707.9,2144,gemma2:9b,ollama,
+detective_qa_book142_no3,MemoryAgentBench,adaptive,1,False,0.0,0.0,0.0,0.1702127659574468,False,False,8716.49,2169,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book142_no4,MemoryAgentBench,adaptive,1,False,0.0,0.0,0.0,0.0,False,False,8405.28,2147,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book142_no5,MemoryAgentBench,adaptive,1,False,0.0,0.0,0.0,0.0,False,False,7645.5,2067,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book142_no6,MemoryAgentBench,adaptive,1,True,1.0,1.0,1.0,1.0,False,False,7975.0,2089,gemma2:9b,ollama,
+detective_qa_book142_no7,MemoryAgentBench,adaptive,1,False,0.0,0.0,0.0,0.6363636363636365,False,False,8490.39,2141,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book219_no0,MemoryAgentBench,adaptive,1,False,0.0,0.0,0.0,0.0,False,False,10539.0,2175,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book219_no1,MemoryAgentBench,adaptive,1,False,0.0,0.0,0.0,0.0,False,False,9478.4,2116,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book219_no2,MemoryAgentBench,adaptive,1,True,1.0,1.0,1.0,1.0,False,False,9126.55,2093,gemma2:9b,ollama,
+detective_qa_book219_no3,MemoryAgentBench,adaptive,1,False,0.0,0.0,0.0,0.0,False,False,9293.73,2105,gemma2:9b,ollama,Prediction did not match ground truth
+detective_qa_book219_no4,MemoryAgentBench,adaptive,1,True,1.0,1.0,1.0,1.0,False,False,10447.01,2205,gemma2:9b,ollama,
