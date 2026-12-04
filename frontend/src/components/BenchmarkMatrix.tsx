@@ -68,6 +68,63 @@ const DATASETS: Record<string, DatasetView> = {
     ],
     insight: 'On the frontier Qwen 2.5 14B model, AEMA v2 achieved an extraordinary 96.0% accuracy on Conflict Resolution (24/25 passed with 0.9600 Token F1), doubling standard RAG performance (48.0%) and taking 1st place overall (+12.0% lead across all 500 evaluations) while maintaining exact 100% retrieval parity (Zero-Tax Principle).',
   },
+  gemma9b: {
+    title: 'Gemma 2 9B Dense Instruction Benchmark (500 Full Evaluations)',
+    subtitle: 'RTX 5070 Ti, 4 competencies across all 5 conditions (summary_pilot_ollama_20261203_173412.csv).',
+    results: [
+      {
+        suite: 'MemoryAgentBench: Conflict Resolution (factconsolidation)',
+        baselineAccuracy: 24.0,
+        naiveMemoryAccuracy: 44.0,
+        aemaAccuracy: 100.0,
+        recoveryTrial: 1,
+        pValMcNemar: '25/25 passed (92% EM, F1: 0.951)',
+        datasetSize: 125,
+        status: 'Completed',
+      },
+      {
+        suite: 'MemoryAgentBench: Accurate Retrieval (ruler_qa1)',
+        baselineAccuracy: 20.0,
+        naiveMemoryAccuracy: 68.0,
+        aemaAccuracy: 68.0,
+        recoveryTrial: 1,
+        pValMcNemar: '100% RAG parity (Zero-Tax)',
+        datasetSize: 125,
+        status: 'Completed',
+      },
+      {
+        suite: 'MemoryAgentBench: Long-Range Understanding (detective_qa)',
+        baselineAccuracy: 16.0,
+        naiveMemoryAccuracy: 36.0,
+        aemaAccuracy: 36.0,
+        recoveryTrial: 1,
+        pValMcNemar: '+20.0% over vanilla, RAG parity',
+        datasetSize: 125,
+        status: 'Completed',
+      },
+      {
+        suite: 'MemoryAgentBench: Test-Time Learning (icl_trec_coarse)',
+        baselineAccuracy: 0.0,
+        naiveMemoryAccuracy: 4.0,
+        aemaAccuracy: 4.0,
+        recoveryTrial: 1,
+        pValMcNemar: 'Full RAG parity',
+        datasetSize: 125,
+        status: 'Completed',
+      },
+      {
+        suite: 'Grand Total: 500-Evaluation Overall Accuracy',
+        baselineAccuracy: 15.0,
+        naiveMemoryAccuracy: 38.0,
+        aemaAccuracy: 52.0,
+        recoveryTrial: 1,
+        pValMcNemar: '+14.0% overall lead over Naive RAG',
+        datasetSize: 500,
+        status: 'Completed',
+      },
+    ],
+    insight: 'On Gemma 2 9B, AEMA achieved a perfect 100.0% Conflict Resolution score (25/25 passed, 92.0% Exact Match, F1 0.951) compared to 44.0% for Naive RAG, while maintaining 100% Zero-Tax parity on Accurate Retrieval (68.0%) and Long-Range Understanding (36.0%) for a +14.0% overall lead.',
+  },
   deepseek_r1: {
     title: 'DeepSeek R1 8B Reasoning CoT Benchmark (Ollama 16k Context)',
     subtitle: 'Chain-of-thought internal reasoning trace analysis; active quarantine eliminates cognitive rationalization loops.',
@@ -319,6 +376,20 @@ export default function BenchmarkMatrix() {
           }`}
         >
           Qwen 2.5 14B (Frontier 500)
+        </button>
+        <button
+          onClick={() => setSelectedModel('gemma9b')}
+          className={`px-2.5 py-1 rounded text-xs font-mono transition-colors ${
+            selectedModel === 'gemma9b'
+              ? isLight
+                ? 'bg-[#141413] text-white font-semibold'
+                : 'bg-[#EDECE8] text-[#141413] font-semibold'
+              : isLight
+              ? 'border border-[#EAE8E3] text-[#6B7280] hover:text-[#141413] hover:bg-[#F5F4EF]'
+              : 'border border-[#2E2E2A] text-[#9E9D96] hover:text-[#EDECE8] hover:bg-[#1E1E1B]'
+          }`}
+        >
+          Gemma 2 9B (500 Evals)
         </button>
         <button
           onClick={() => setSelectedModel('deepseek_r1')}

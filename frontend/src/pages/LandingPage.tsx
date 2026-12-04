@@ -162,7 +162,7 @@ export default function LandingPage() {
   const [copiedCode, setCopiedCode] = useState(false)
 
   // Landing Page Benchmark Model Architecture Selector
-  const [benchmarkModel, setBenchmarkModel] = useState<'qwen14b' | 'deepseek_r1' | 'llama8b'>('qwen14b')
+  const [benchmarkModel, setBenchmarkModel] = useState<'qwen14b' | 'gemma9b' | 'deepseek_r1' | 'llama8b'>('qwen14b')
 
   const BENCHMARK_DATA = {
     qwen14b: {
@@ -204,6 +204,46 @@ export default function LandingPage() {
         },
       ],
       footnote: '*Evaluated across 500 Qwen 2.5 14B trials (part of 2,000+ cross-model evaluations, RTX 3060 12GB)',
+    },
+    gemma9b: {
+      name: 'Gemma 2 9B',
+      tag: '100% CR',
+      hardware: 'RTX 5070 Ti',
+      rows: [
+        {
+          suite: 'Conflict Resolution (MemoryAgentBench)',
+          domain: 'Factual Updates & Memory Drift',
+          stateless: '24.0% (20% EM)',
+          naive: '44.0%',
+          aema: '100.0% (25/25, 92% EM)',
+          advantage: '2.27x over Naive RAG (F1: 0.951)',
+        },
+        {
+          suite: 'Accurate Retrieval (ruler_qa1)',
+          domain: 'Multi-Document Recall',
+          stateless: '20.0%',
+          naive: '68.0%',
+          aema: '68.0%',
+          advantage: '100% RAG parity (Zero-Tax)',
+        },
+        {
+          suite: 'Long-Range Understanding (detective_qa)',
+          domain: 'Multi-Document Reasoning',
+          stateless: '16.0%',
+          naive: '36.0%',
+          aema: '36.0%',
+          advantage: '+20.0% over stateless, full RAG parity',
+        },
+        {
+          suite: 'Grand Total (500 Evaluations)',
+          domain: 'Overall Competency Suite',
+          stateless: '15.0% avg',
+          naive: '38.0% avg',
+          aema: '52.0% avg',
+          advantage: '+14.0% overall lead over Naive RAG',
+        },
+      ],
+      footnote: '*Evaluated across 500 Gemma 2 9B trials (summary_pilot_ollama_20261203_173412.csv, RTX 5070 Ti)',
     },
     deepseek_r1: {
       name: 'DeepSeek R1 8B',
@@ -843,6 +883,17 @@ curl -X POST https://api.aema.dev/api/agent/execute \\
                 }`}
               >
                 Qwen 2.5 14B <span className="text-[10px] text-[#4EAA79] font-medium ml-1">Flagship</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setBenchmarkModel('gemma9b')}
+                className={`px-3 py-1.5 rounded-md transition-colors cursor-pointer ${
+                  benchmarkModel === 'gemma9b'
+                    ? 'bg-white text-[#141413] font-semibold shadow-xs border border-[#D5D3CC]'
+                    : 'text-[#6B6A65] hover:text-[#141413]'
+                }`}
+              >
+                Gemma 2 9B <span className="text-[10px] text-[#4EAA79] font-medium ml-1">100% CR</span>
               </button>
               <button
                 type="button"
