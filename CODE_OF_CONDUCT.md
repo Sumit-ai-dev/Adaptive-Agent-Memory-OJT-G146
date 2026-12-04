@@ -34,7 +34,7 @@ This Code of Conduct applies within all project spaces, and also applies when an
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the project maintainers at **sumitds2005@gmail.com**. All complaints will be reviewed and investigated promptly and fairly.
+Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the project maintainers by opening a confidential security/moderation report or contacting the repository maintainers via GitHub. All complaints will be reviewed and investigated promptly and fairly.
 
 ## Attribution
 
