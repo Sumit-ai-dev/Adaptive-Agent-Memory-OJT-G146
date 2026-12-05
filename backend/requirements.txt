@@ -5,6 +5,7 @@
 
 # --- API gateway ---
 fastapi>=0.162.7
+opentelemetry-api>=1.40.0
 uvicorn>=0.30.0
 pydantic>=2.14.3
 pydantic-settings>=2.16.3          # ai_service/config.py
