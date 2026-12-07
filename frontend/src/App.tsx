@@ -1,12 +1,13 @@
-import { useEffect } from 'react'
+import { Suspense, lazy, useEffect } from 'react'
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { AuthProvider } from './context/AuthContext'
 import { ThemeProvider } from './context/ThemeContext'
 import LandingPage from './pages/LandingPage'
-import DashboardPage from './pages/DashboardPage'
-import DocumentationPage from './pages/DocumentationPage'
-import ResearchPage from './pages/ResearchPage'
-import BenchmarksPage from './pages/BenchmarksPage'
+
+const DashboardPage = lazy(() => import('./pages/DashboardPage'))
+const DocumentationPage = lazy(() => import('./pages/DocumentationPage'))
+const ResearchPage = lazy(() => import('./pages/ResearchPage'))
+const BenchmarksPage = lazy(() => import('./pages/BenchmarksPage'))
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
@@ -26,15 +27,17 @@ export default function App() {
       <AuthProvider>
         <BrowserRouter>
           <ScrollToTop />
-          <Routes>
-            <Route path="/" element={<LandingPage />} />
-            <Route path="/docs" element={<DocumentationPage />} />
-            <Route path="/documentation" element={<DocumentationPage />} />
-            <Route path="/research" element={<ResearchPage />} />
-            <Route path="/benchmarks" element={<BenchmarksPage />} />
-            <Route path="/dashboard" element={<DashboardPage />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
+          <Suspense fallback={null}>
+            <Routes>
+              <Route path="/" element={<LandingPage />} />
+              <Route path="/docs" element={<DocumentationPage />} />
+              <Route path="/documentation" element={<DocumentationPage />} />
+              <Route path="/research" element={<ResearchPage />} />
+              <Route path="/benchmarks" element={<BenchmarksPage />} />
+              <Route path="/dashboard" element={<DashboardPage />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </Suspense>
         </BrowserRouter>
       </AuthProvider>
     </ThemeProvider>

@@ -19,6 +19,7 @@ import { useAuth } from '../context/AuthContext'
 import { useTheme } from '../context/ThemeContext'
 import ThemeToggle from '../components/ThemeToggle'
 import BenchmarkMatrix from '../components/BenchmarkMatrix'
+import { usePageMeta } from '../hooks/usePageMeta'
 
 interface BenchmarkSection {
   id: string
@@ -90,6 +91,11 @@ const BENCHMARK_KEYWORDS: Record<string, string> = {
 }
 
 export default function BenchmarksPage() {
+  usePageMeta({
+    title: 'AEMA Benchmarks — MemoryAgentBench & Negative Transfer Results',
+    description: 'Empirical benchmark results for AEMA across MemoryAgentBench (qwen2.5:14b, llama3.1:8b, gemma2:9b) and Phase 8 confirmatory evaluation.',
+    path: '/benchmarks',
+  })
   const navigate = useNavigate()
   const { user } = useAuth()
   const { theme } = useTheme()

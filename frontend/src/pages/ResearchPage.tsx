@@ -17,6 +17,7 @@ import {
 import { useAuth } from '../context/AuthContext'
 import { useTheme } from '../context/ThemeContext'
 import ThemeToggle from '../components/ThemeToggle'
+import { usePageMeta } from '../hooks/usePageMeta'
 import TheoremSandbox from '../components/TheoremSandbox'
 
 interface ResearchSection {
@@ -81,6 +82,11 @@ const RESEARCH_KEYWORDS: Record<string, string> = {
 }
 
 export default function ResearchPage() {
+  usePageMeta({
+    title: 'AEMA Research — Asymmetric EMA & Theorem 1 Quarantine',
+    description: 'Mathematical formulation of Adaptive Experience Memory (A-EMA), 7-tuple representation, and analytical quarantine bounds for autonomous LLM agents.',
+    path: '/research',
+  })
   const navigate = useNavigate()
   const { user } = useAuth()
   const { theme } = useTheme()

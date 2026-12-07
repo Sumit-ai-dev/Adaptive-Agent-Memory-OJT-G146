@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { usePageMeta } from '../hooks/usePageMeta'
 import { useNavigate, Link } from 'react-router-dom'
 import {
   ArrowRight,
@@ -153,6 +154,11 @@ const FAQ_ITEMS = [
 ]
 
 export default function LandingPage() {
+  usePageMeta({
+    title: 'AEMA — Adaptive Experience Memory for AI Agents',
+    description: 'Eliminate negative transfer in autonomous LLM agents with Asymmetric EMA trust scoring, Theorem 1 deterministic quarantine, and LangGraph + pgvector persistence.',
+    path: '/',
+  })
   const navigate = useNavigate()
   const [authModalOpen, setAuthModalOpen] = useState(false)
   const [authModalMode, setAuthModalMode] = useState<'signin' | 'signup'>('signin')
