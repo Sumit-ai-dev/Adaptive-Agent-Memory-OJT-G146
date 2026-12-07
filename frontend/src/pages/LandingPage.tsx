@@ -174,7 +174,7 @@ export default function LandingPage() {
     qwen14b: {
       name: 'Qwen 2.5 14B',
       tag: 'Flagship Evaluated',
-      hardware: 'RTX 3060 12GB',
+      hardware: 'RTX 5070 Ti 16GB',
       rows: [
         {
           suite: 'Conflict Resolution (MemoryAgentBench)',
@@ -209,7 +209,7 @@ export default function LandingPage() {
           advantage: '+12.0% overall lead over Naive RAG',
         },
       ],
-      footnote: '*Evaluated across 500 Qwen 2.5 14B trials (part of 2,000+ cross-model evaluations, RTX 3060 12GB)',
+      footnote: '*Evaluated across 500 Qwen 2.5 14B trials (RTX 5070 Ti 16GB)',
     },
     gemma9b: {
       name: 'Gemma 2 9B',
@@ -254,7 +254,7 @@ export default function LandingPage() {
     deepseek_r1: {
       name: 'DeepSeek R1 8B',
       tag: 'Frontier Reasoning',
-      hardware: 'RTX 3060 12GB (16k Context)',
+      hardware: 'RTX 5070 Ti 16GB (16k Context)',
       rows: [
         {
           suite: 'Conflict Resolution (MemoryAgentBench)',
@@ -289,12 +289,12 @@ export default function LandingPage() {
           advantage: 'Zero rationalization traps',
         },
       ],
-      footnote: '*Evaluated across DeepSeek R1 8B 16k context trials (RTX 3060 12GB)',
+      footnote: '*Evaluated across DeepSeek R1 8B 16k context trials (RTX 5070 Ti 16GB)',
     },
     llama8b: {
       name: 'LLaMA 3.1 8B',
       tag: 'Instruction Baseline',
-      hardware: 'RTX 3060 12GB',
+      hardware: 'RTX 5070 Ti 16GB',
       rows: [
         {
           suite: 'Conflict Resolution (MemoryAgentBench)',
@@ -329,7 +329,7 @@ export default function LandingPage() {
           advantage: 'Deterministic bound',
         },
       ],
-      footnote: '*Evaluated across 525 pilot records on LLaMA 3.1 8B (RTX 3060 12GB)',
+      footnote: '*Evaluated across 500 pilot records on LLaMA 3.1 8B (RTX 5070 Ti 16GB)',
     },
   }
 

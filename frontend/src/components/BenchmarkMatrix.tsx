@@ -13,7 +13,7 @@ interface DatasetView {
 const DATASETS: Record<string, DatasetView> = {
   qwen14b: {
     title: 'Qwen 2.5 14B Frontier Benchmark (500 Full Evaluations)',
-    subtitle: 'NVIDIA RTX 3060 12GB (100% GPU offload), 8k context allocation, 4 competencies across all 5 conditions.',
+    subtitle: 'NVIDIA RTX 5070 Ti 16GB (100% GPU offload), 8k context allocation, 4 competencies across all 5 conditions.',
     results: [
       {
         suite: 'MemoryAgentBench: Conflict Resolution (factconsolidation)',
@@ -174,7 +174,7 @@ const DATASETS: Record<string, DatasetView> = {
   },
   llama8b: {
     title: 'LLaMA 3.1 8B Standard Pilot Benchmark (525 Evaluations)',
-    subtitle: 'NVIDIA RTX 3060 12GB, 105 distinct tasks x 5 conditions = 525 records, seed: 42, temperature: 0.',
+    subtitle: 'NVIDIA RTX 5070 Ti 16GB, 105 distinct tasks x 5 conditions = 525 records, seed: 42, temperature: 0.',
     results: [
       {
         suite: 'MemoryAgentBench: Conflict Resolution (factconsolidation)',

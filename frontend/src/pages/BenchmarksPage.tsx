@@ -614,7 +614,7 @@ export default function BenchmarksPage() {
                 </div>
                 <div className="flex items-center justify-between">
                   <span className={isLight ? 'text-[#6B7280]' : 'text-[#7E7D77]'}>Hardware Platform:</span>
-                  <span className="font-semibold">Windows 11 PC, NVIDIA RTX 3060 12GB, 16GB RAM</span>
+                  <span className="font-semibold">Windows 11 PC, NVIDIA RTX 5070 Ti 16GB, 16GB RAM</span>
                 </div>
                 <div className="flex items-center justify-between border-t pt-2 border-[#EAE8E3] dark:border-[#242422]">
                   <span className={isLight ? 'text-[#6B7280]' : 'text-[#7E7D77]'}>Pilot Evaluation Baseline:</span>
