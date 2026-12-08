@@ -6,7 +6,10 @@ import time
 import uuid
 from typing import Any, Dict, List, Optional, Tuple
 
-_DEFAULT_DB_PATH = os.environ.get("AEMA_API_KEYS_DB", "adaptive_memory.db")
+_DEFAULT_DB_PATH = os.environ.get(
+    "AEMA_API_KEYS_DB",
+    os.environ.get("AEMA_DB_PATH", "adaptive_memory.db"),
+)
 
 
 def _get_conn() -> sqlite3.Connection:

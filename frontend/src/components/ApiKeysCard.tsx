@@ -44,7 +44,28 @@ export default function ApiKeysCard() {
   }
 
   useEffect(() => {
-    fetchKeys()
+    let active = true
+    setCreatedKey(null)
+    setError(null)
+    const load = async () => {
+      const token = await getToken()
+      if (!token || !active) return
+      try {
+        const res = await fetch(`${API_BASE}/api/v1/auth/api-keys`, {
+          headers: { Authorization: `Bearer ${token}` },
+        })
+        if (res.ok && active) {
+          const data = await res.json()
+          setKeys(data.keys || [])
+        }
+      } catch {
+        // ignore initial fetch errors
+      }
+    }
+    load()
+    return () => {
+      active = false
+    }
   }, [user?.id])
 
   const handleCreate = async (e: React.FormEvent) => {

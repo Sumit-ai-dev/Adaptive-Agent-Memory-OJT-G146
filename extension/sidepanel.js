@@ -15,7 +15,7 @@
     gemini: ['gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-2.0-flash'],
     groq: ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant', 'deepseek-r1-distill-llama-70b'],
     openai: ['gpt-4o-mini', 'gpt-4o', 'o3-mini'],
-    anthropic: ['claude-sonnet-5-5', 'claude-haiku-5-5', 'claude-opus-5-5', 'claude-fable-5-2', 'claude-3-5-haiku-20241022'],
+    anthropic: ['claude-sonnet-5-5', 'claude-haiku-5-5', 'claude-opus-5-5', 'claude-fable-5-2'],
     ollama: ['qwen2.5:14b', 'llama3.1:8b', 'gemma2:9b', 'qwen2.5-coder:7b'],
   };
   let API_KEY = '';
@@ -844,7 +844,7 @@
         const fallbackRes = await fetch(`${API_BASE}/api/agent/execute`, {
           method: 'POST',
           headers,
-          body: JSON.stringify(payload),
+          body: JSON.stringify(reqBody),
         });
 
         if (fallbackRes.ok) {

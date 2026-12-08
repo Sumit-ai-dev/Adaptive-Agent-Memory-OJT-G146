@@ -569,7 +569,7 @@ class UniversalLLMClient:
         if system_parts:
             payload["system"] = "\n\n".join(system_parts)
         effective_temp = cfg.temperature if temperature is None else float(temperature)
-        if effective_temp is not None:
+        if effective_temp is not None and not model.startswith("claude-sonnet-5-5"):
             payload["temperature"] = min(1.0, max(0.0, float(effective_temp)))
         if stream:
             payload["stream"] = True
