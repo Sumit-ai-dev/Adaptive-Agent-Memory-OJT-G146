@@ -197,6 +197,21 @@ def get_auth_context(
         if bearer_token and secrets.compare_digest(bearer_token, agent_secret):
             return AuthContext(user_id="system:agent", email="agent@aema.internal", role="service", is_machine=True)
 
+    # 2b. Per-User AEMA API Key Authentication (aema_sk_...)
+    candidate_user_key = bearer_token if (bearer_token and bearer_token.startswith("aema_sk_")) else (api_key if (api_key and api_key.startswith("aema_sk_")) else None)
+    if candidate_user_key:
+        from backend.security.api_keys import resolve_user_api_key
+        resolved = resolve_user_api_key(candidate_user_key)
+        if resolved:
+            uid, email = resolved
+            return AuthContext(
+                user_id=uid,
+                email=email,
+                role="user",
+                is_machine=False,
+                raw_token=candidate_user_key,
+            )
+
     # 3. User Bearer JWT Authentication
     if bearer_token:
         # Check if the bearer token has JWT structure (header.payload.signature)

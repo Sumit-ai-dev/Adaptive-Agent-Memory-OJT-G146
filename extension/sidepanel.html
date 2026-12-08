@@ -1001,8 +1001,22 @@
         <span style="font-size:9.5px; font-family:var(--font-mono); color:var(--text-faint);">Vultr: http://&lt;vultr-ip&gt;:8000</span>
       </div>
       <div class="form-field">
-        <label>Admin API Key (Optional)</label>
-        <input type="password" id="apiKeyInput" placeholder="ci-smoke-admin-key">
+        <label>LLM Provider</label>
+        <select id="providerSelect" style="width:100%;padding:6px 8px;border-radius:6px;border:1px solid var(--border);background:var(--bg-elevated);color:var(--text-primary);font-size:12px;">
+          <option value="gemini">Google Gemini</option>
+          <option value="groq">Groq</option>
+          <option value="openai">OpenAI</option>
+          <option value="anthropic">Anthropic Claude</option>
+          <option value="ollama">Ollama (Local)</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Model</label>
+        <select id="modelSelect" style="width:100%;padding:6px 8px;border-radius:6px;border:1px solid var(--border);background:var(--bg-elevated);color:var(--text-primary);font-size:12px;"></select>
+      </div>
+      <div class="form-field">
+        <label>AEMA API Key (Optional)</label>
+        <input type="password" id="apiKeyInput" placeholder="aema_sk_...">
       </div>
       <div style="display:flex; justify-content:flex-end; gap:6px; margin-top:4px;">
         <button id="saveSettingsBtn" class="btn-save">Save</button>

@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect } from 'react'
+import ApiKeysCard from './ApiKeysCard'
 import {
   User,
   Key,
@@ -386,6 +387,8 @@ export default function SettingsView({
           </div>
         </form>
       </div>
+
+      <ApiKeysCard />
 
       {/* ─── MODULE 3: AEMA Hyperparameters & Tuning ─── */}
       <div className="rounded-lg border border-[#242422] bg-[#161614] p-6 space-y-5">

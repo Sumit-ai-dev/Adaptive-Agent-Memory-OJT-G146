@@ -8,6 +8,16 @@
 
 (() => {
   let API_BASE = 'https://aema.live';
+  let SELECTED_PROVIDER = 'gemini';
+  let SELECTED_MODEL = 'gemini-2.5-flash';
+
+  const PROVIDER_MODELS = {
+    gemini: ['gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-2.0-flash'],
+    groq: ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant', 'deepseek-r1-distill-llama-70b'],
+    openai: ['gpt-4o-mini', 'gpt-4o', 'o3-mini'],
+    anthropic: ['claude-sonnet-5-5', 'claude-haiku-5-5', 'claude-opus-5-5', 'claude-fable-5-2'],
+    ollama: ['qwen2.5:14b', 'llama3.1:8b', 'gemma2:9b', 'qwen2.5-coder:7b'],
+  };
   let API_KEY = '';
   let USER_NAME = 'Sakshi';
   let currentResponseMode = 'balanced';
@@ -80,7 +90,22 @@
   // --- Settings Persistence ---
   async function loadSettings() {
     try {
-      const data = await chrome.storage.local.get(['apiUrl', 'apiKey', 'userName', 'responseMode']);
+      const data = await chrome.storage.local.get(['apiUrl', 'apiKey', 'userName', 'responseMode', 'provider', 'model']);
+      if (data.provider && PROVIDER_MODELS[data.provider]) SELECTED_PROVIDER = data.provider;
+      if (data.model) SELECTED_MODEL = data.model;
+      const provEl = document.getElementById('providerSelect');
+      const modEl = document.getElementById('modelSelect');
+      const populateModels = (prov, chosen) => {
+        if (!modEl) return;
+        const list = PROVIDER_MODELS[prov] || PROVIDER_MODELS.gemini;
+        modEl.innerHTML = list.map((m) => `<option value="${m}">${m}</option>`).join('');
+        modEl.value = list.includes(chosen) ? chosen : list[0];
+      };
+      if (provEl) {
+        provEl.value = SELECTED_PROVIDER;
+        populateModels(SELECTED_PROVIDER, SELECTED_MODEL);
+        provEl.addEventListener('change', () => populateModels(provEl.value, ''));
+      }
       if (data.apiUrl) API_BASE = data.apiUrl.replace(/\/+$/, '');
       if (data.apiKey) API_KEY = data.apiKey;
       if (data.userName !== undefined) USER_NAME = data.userName;
@@ -115,7 +140,13 @@
     API_BASE = newUrl;
     API_KEY = newKey;
 
+    const provEl = document.getElementById('providerSelect');
+    const modEl = document.getElementById('modelSelect');
+    if (provEl) SELECTED_PROVIDER = provEl.value || 'gemini';
+    if (modEl) SELECTED_MODEL = modEl.value || PROVIDER_MODELS[SELECTED_PROVIDER][0];
     await chrome.storage.local.set({
+      provider: SELECTED_PROVIDER,
+      model: SELECTED_MODEL,
       userName: USER_NAME,
       apiUrl: API_BASE,
       apiKey: API_KEY,
@@ -250,14 +281,26 @@
       allSessions.unshift(currentSession);
     }
 
-    await chrome.storage.local.set({ aemaSessions: allSessions });
+    const provEl = document.getElementById('providerSelect');
+    const modEl = document.getElementById('modelSelect');
+    if (provEl) SELECTED_PROVIDER = provEl.value || 'gemini';
+    if (modEl) SELECTED_MODEL = modEl.value || PROVIDER_MODELS[SELECTED_PROVIDER][0];
+    await chrome.storage.local.set({
+      provider: SELECTED_PROVIDER,
+      model: SELECTED_MODEL, aemaSessions: allSessions });
     renderHistoryDrawer(els.historySearchInput ? els.historySearchInput.value : '');
   }
 
   async function deleteSession(sessionId, e) {
     if (e) e.stopPropagation();
     allSessions = allSessions.filter((s) => s.id !== sessionId);
-    await chrome.storage.local.set({ aemaSessions: allSessions });
+    const provEl = document.getElementById('providerSelect');
+    const modEl = document.getElementById('modelSelect');
+    if (provEl) SELECTED_PROVIDER = provEl.value || 'gemini';
+    if (modEl) SELECTED_MODEL = modEl.value || PROVIDER_MODELS[SELECTED_PROVIDER][0];
+    await chrome.storage.local.set({
+      provider: SELECTED_PROVIDER,
+      model: SELECTED_MODEL, aemaSessions: allSessions });
 
     if (currentSession && currentSession.id === sessionId) {
       startNewSession();
@@ -276,14 +319,26 @@
       if (currentSession && currentSession.id === sessionId) {
         currentSession.title = trimmed;
       }
-      await chrome.storage.local.set({ aemaSessions: allSessions });
+      const provEl = document.getElementById('providerSelect');
+    const modEl = document.getElementById('modelSelect');
+    if (provEl) SELECTED_PROVIDER = provEl.value || 'gemini';
+    if (modEl) SELECTED_MODEL = modEl.value || PROVIDER_MODELS[SELECTED_PROVIDER][0];
+    await chrome.storage.local.set({
+      provider: SELECTED_PROVIDER,
+      model: SELECTED_MODEL, aemaSessions: allSessions });
       renderHistoryDrawer(els.historySearchInput ? els.historySearchInput.value : '');
     }
   }
 
   async function clearAllSessions() {
     allSessions = [];
-    await chrome.storage.local.set({ aemaSessions: [] });
+    const provEl = document.getElementById('providerSelect');
+    const modEl = document.getElementById('modelSelect');
+    if (provEl) SELECTED_PROVIDER = provEl.value || 'gemini';
+    if (modEl) SELECTED_MODEL = modEl.value || PROVIDER_MODELS[SELECTED_PROVIDER][0];
+    await chrome.storage.local.set({
+      provider: SELECTED_PROVIDER,
+      model: SELECTED_MODEL, aemaSessions: [] });
     startNewSession();
     renderHistoryDrawer();
   }
@@ -680,10 +735,11 @@
       };
       if (API_KEY) headers['Authorization'] = `Bearer ${API_KEY}`;
 
+      const reqBody = Object.assign({ provider: SELECTED_PROVIDER, model: SELECTED_MODEL }, payload);
       const res = await fetch(`${API_BASE}/api/agent/execute/stream`, {
         method: 'POST',
         headers,
-        body: JSON.stringify(payload),
+        body: JSON.stringify(reqBody),
       });
 
       if (res.ok && res.body) {
@@ -788,7 +844,7 @@
         const fallbackRes = await fetch(`${API_BASE}/api/agent/execute`, {
           method: 'POST',
           headers,
-          body: JSON.stringify(payload),
+          body: JSON.stringify(reqBody),
         });
 
         if (fallbackRes.ok) {
