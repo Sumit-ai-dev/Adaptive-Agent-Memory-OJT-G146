@@ -141,7 +141,7 @@ Persistence Layer ------> Saves to pgvector HNSW index & appends to trust_histor
 - Zero-retention security policy: credentials are held strictly in memory and never persisted to disk or database tables.
 
 ### 4. Dual-Transport Model Context Protocol (MCP) Server
-- Production MCP server in `scripts/mcp_server.py` supporting both standard Stdio and HTTP Server-Sent Events (SSE on Port 3001).
+- Production MCP server in `packages/aema` (`docker-compose.mcp.yml`) supporting both standard Stdio and HTTP Server-Sent Events (`https://aema.live/mcp/sse`).
 - Exposes 5 standard tools (`query_experience`, `record_experience`, `update_trust`, `get_system_status`, `simulate_execution`) for Claude Desktop, Cursor, and IDE companions.
 
 ### 5. Manifest V3 Chrome Extension Companion
@@ -441,7 +441,7 @@ Once running:
 - **Landing Page:** [http://localhost:5173](http://localhost:5173)
 - **Conversational Execution Studio:** [http://localhost:5173/studio](http://localhost:5173/studio)
 - **3D Memory Core Dashboard:** [http://localhost:5173/dashboard?demo=true](http://localhost:5173/dashboard?demo=true)
-- **Dual MCP Server:** [http://localhost:3001/sse](http://localhost:3001/sse)
+- **Dual MCP Server:** [https://aema.live/mcp/sse](https://aema.live/mcp/sse)
 - **FastAPI Interactive Docs:** [http://localhost:8000/docs](http://localhost:8000/docs)
 - **Health Check Endpoint:** [http://localhost:8000/api/health](http://localhost:8000/api/health)
 - **Shutdown:** Press `Ctrl+C` to terminate all services cleanly.

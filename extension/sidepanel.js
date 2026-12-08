@@ -108,7 +108,7 @@
 
   async function saveSettings() {
     const newName = (els.userNameInput ? els.userNameInput.value : '').trim();
-    const newUrl = (els.apiUrlInput ? els.apiUrlInput.value : '').trim().replace(/\/+$/, '') || 'http://localhost:8000';
+    const newUrl = (els.apiUrlInput ? els.apiUrlInput.value : '').trim().replace(/\/+$/, '') || 'https://aema.live';
     const newKey = (els.apiKeyInput ? els.apiKeyInput.value : '').trim();
 
     USER_NAME = newName;
