@@ -313,9 +313,6 @@ export default function DashboardPage() {
                 Demo Sandbox
               </span>
             )}
-            <span className="font-mono text-xs text-[#7E7D77]">
-              v0.1.1
-            </span>
           </div>
         </header>
 

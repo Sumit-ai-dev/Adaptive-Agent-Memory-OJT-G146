@@ -230,7 +230,7 @@ export default function BenchmarksPage() {
                     : 'bg-[#1E1E1B] border-[#2E2E2A] text-[#9E9D96]'
                 }`}
               >
-                Benchmarks v0.1.1
+                Benchmarks
               </span>
             </Link>
 
@@ -480,7 +480,7 @@ export default function BenchmarksPage() {
                 <span>Research & Proofs</span>
               </Link>
               <Link
-                to="/dashboard?tab=studio"
+                to={user ? '/dashboard?tab=studio' : '/dashboard?demo=true&tab=studio'}
                 className={`w-full text-left px-2.5 py-1.5 rounded-md text-xs flex items-center gap-2 transition-colors ${
                   isLight
                     ? 'text-[#6B7280] hover:text-[#141413] hover:bg-[#EAE8E3]/60'

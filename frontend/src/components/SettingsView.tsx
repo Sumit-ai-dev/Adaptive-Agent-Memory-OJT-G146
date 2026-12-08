@@ -510,7 +510,7 @@ export default function SettingsView({
               <span className="w-2 h-2 rounded-full bg-[#4EAA79] animate-pulse" />
             </div>
             <div className="text-sm font-semibold text-[#EDECE8]">Supabase Cloud</div>
-            <div className="text-[10px] text-[#9E9D96]">kgbxowdxbpvphzomivkg</div>
+            <div className="text-[10px] text-[#9E9D96]">Managed Cloud</div>
             <div className="text-[10px] text-[#4EAA79] pt-1">pgvector v0.7.0 Enabled</div>
           </div>
 
@@ -530,13 +530,14 @@ export default function SettingsView({
               <span className="w-2 h-2 rounded-full bg-[#4EAA79]" />
             </div>
             <div className="text-sm font-semibold text-[#EDECE8]">Backend Server</div>
-            <div className="text-[10px] text-[#9E9D96]">http://localhost:8000</div>
+            <div className="text-[10px] text-[#9E9D96]">API Core</div>
             <div className="text-[10px] text-[#4EAA79] pt-1">HTTP 200 OK</div>
           </div>
         </div>
       </div>
 
       {/* ─── MODULE 5: Data Management & Danger Zone ─── */}
+      {!isDemo && (
       <div className="rounded-lg border border-[#4E2A2A] bg-[#1A1414] p-6 space-y-5">
         <div className="flex items-center gap-2 border-b border-[#4E2A2A] pb-3">
           <AlertTriangle size={16} className="text-[#D9534F]" />
@@ -603,6 +604,7 @@ export default function SettingsView({
           </div>
         </div>
       </div>
+      )}
     </div>
   )
 }

@@ -253,9 +253,6 @@ export default function Sidebar({
           <div>
             <div className="font-semibold text-xs tracking-tight text-white flex items-center gap-1.5">
               <span>AEMA</span>
-              <span className="text-[10px] font-mono px-1 rounded bg-[#20201D] text-[#9E9D96] border border-[#2E2E2A]">
-                v0.1.0
-              </span>
             </div>
             <div className="text-[10px] text-[#7E7D77] font-mono group-hover:text-[#9E9D96] transition-colors">
               Experiential Agent Core

@@ -233,7 +233,7 @@ export default function ResearchPage() {
                     : 'bg-[#1E1E1B] border-[#2E2E2A] text-[#9E9D96]'
                 }`}
               >
-                Research &amp; Proofs v0.1.1
+                Research &amp; Proofs
               </span>
             </Link>
 
@@ -483,7 +483,7 @@ export default function ResearchPage() {
                 <span>Benchmarks</span>
               </Link>
               <Link
-                to="/dashboard?tab=studio"
+                to={user ? '/dashboard?tab=studio' : '/dashboard?demo=true&tab=studio'}
                 className={`w-full text-left px-2.5 py-1.5 rounded-md text-xs flex items-center gap-2 transition-colors ${
                   isLight
                     ? 'text-[#6B6A65] hover:text-[#141413] hover:bg-[#EAE8E0]'

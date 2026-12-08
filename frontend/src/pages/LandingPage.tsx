@@ -567,7 +567,7 @@ curl -X POST https://api.aema.dev/api/agent/execute \\
                             : 'text-[#7E7D77] hover:text-[#EDECE8] border border-transparent'
                         }`}
                       >
-                        {idx === 0 ? 'Trial 1: Recovery' : 'Trial 2: Trap Trap (k*<=3)'}
+                        {idx === 0 ? 'Trial 1: Recovery' : 'Trial 2: Trap Quarantine (k*<=3)'}
                       </button>
                     ))}
                   </div>
