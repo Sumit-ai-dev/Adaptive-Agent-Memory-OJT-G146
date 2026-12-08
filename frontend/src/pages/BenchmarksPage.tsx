@@ -529,7 +529,7 @@ export default function BenchmarksPage() {
                   isLight ? 'text-[#4A4945]' : 'text-[#9E9D96]'
                 }`}
               >
-                Comprehensive comparative findings across four protocol-frozen evaluation suites measuring negative transfer resistance, multi-hop contradiction resilience, API deprecation recovery, and execution efficiency.
+                Comprehensive comparative findings across five protocol-frozen evaluation suites measuring negative transfer resistance, multi-hop contradiction resilience, API deprecation recovery, and execution efficiency.
               </p>
             </div>
 

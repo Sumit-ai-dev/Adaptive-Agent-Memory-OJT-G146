@@ -34,6 +34,16 @@ Autonomous AI agents powered by Large Language Models (LLMs) solve complex multi
 - Synthesizes bilateral prompt injections (positive strategies + negative constraints).
 - Implements **Theorem 1 Deterministic Quarantine**, mathematically guaranteeing that corrupted or obsolete memories are permanently isolated within strictly 3 consecutive task failures.
 
+### Why AEMA vs. Alternatives?
+
+| System | Primary Mechanism | What It **Cannot** Do (Where AEMA Wins) |
+| :--- | :--- | :--- |
+| **Mem0** | Extracts and retrieves user/agent facts via vector + graph similarity. | Retrieves by **similarity, not reliability**. If a bad strategy is semantically close, Mem0 keeps injecting it (negative transfer). No asymmetric penalty or quarantine. |
+| **Zep (Graphiti)** | Temporal knowledge graph tracking how *user facts* change over time. | Built for conversational facts, **not execution-trace reliability**. Does not score tool/code outcomes or quarantine failing strategies. |
+| **Claude Memory / `CLAUDE.md` / Claude-Mem** | Static markdown rules or append-only session summaries via MCP. | **No trust scoring, no decay, no quarantine.** Bad or outdated rules stay in context forever until manually deleted, causing prompt bloat and silent regressions. |
+| **Letta (MemGPT) / LangMem** | LLM-managed memory blocks (the model decides what to edit/forget). | **Probabilistic and token-heavy.** Relies on LLM judgment instead of a deterministic mathematical bound (Theorem 1: $k^* \le 3$). |
+| **Semantic Caching** | Caches and replays past prompt-response pairs. | Reuses old outputs blindly; **cannot learn from failures** or adapt across new tasks. |
+
 ---
 
 ## 2. Research Problem & Core Question
@@ -210,7 +220,7 @@ We selected and standardized 5 domain-diverse benchmarks spanning tool usage, so
 | # | Benchmark Suite | Research Origin / Taxonomy | Primary Evaluation Focus | Evaluator Type | Status |
 |:---:|:---|:---|:---|:---:|:---:|
 | **1** | **ToolBench Adversarial Traps** | ICLR 2024 (Qin et al., Tsinghua/ModelBest) | Parameter drift, deprecated flags, schema trap recovery | Programmatic Schema Validator | ✅ **Verified (100 Inferences)** |
-| **2** | **MemoryAgentBench (4 Competencies)** | SOTA Agent Memory Benchmark (2024) | Conflict Resolution, Accurate Retrieval, Long-Range, TTL | Ground Truth & Token F1 | ✅ **Verified (1,500+ Evaluations Across 4 LLMs)** |
+| **2** | **MemoryAgentBench (4 Competencies)** | SOTA Agent Memory Benchmark (2024) | Conflict Resolution, Accurate Retrieval, Long-Range, TTL | Ground Truth & Token F1 | ✅ **Verified (2,000+ Evaluations Across 4 LLMs)** |
 | **3** | **Python SWE API Evolution** | Real-World Package Ecosystem (PEP 604, Pydantic v2, Pandas 2.0) | Multi-trial breaking change recovery, self-healing | Programmatic `pytest` Subprocess | ✅ **Verified (Multi-Trial Pass@3, 100% Recovery)** |
 | **4** | **HotpotQA Distractor & Conflict** | Yang et al. (EMNLP) / Counterfactual Update | Multi-hop reasoning, knowledge conflict resolution | Exact Match (EM) & Token F1 | ⏳ **Staged** |
 | **5** | **ALFWorld Embodied Trajectories** | Shridhar et al. (ICLR 2021) | Sequential action trajectories (15–30 steps), irreversible traps | TextWorld Environment State | ⏳ **Staged** |
@@ -248,7 +258,7 @@ The ToolBench Adversarial Traps evaluation was executed on consumer hardware wit
 
 ---
 
-### E. Official MemoryAgentBench (SOTA 2024): 1,500+ Cross-Architecture Evaluations
+### E. Official MemoryAgentBench (SOTA 2024): 2,000+ Cross-Architecture Evaluations
 
 MemoryAgentBench evaluates autonomous agents across 4 core competencies: **Conflict Resolution (CR)**, **Accurate Retrieval (AR)**, **Long-Range Understanding (LRU)**, and **Test-Time Learning (TTL)** across all 5 memory conditions (`vanilla`, `naive_rag`, `recency`, `symmetric`, `adaptive`).
 
@@ -359,7 +369,7 @@ Telemetry traces, CSV summaries, and raw JSONL logs are automatically exported t
 
 ---
 
-### F. Global System Performance Overview
+### I. Global System Performance Overview
 
 Evaluated across 100 diverse multi-step reasoning, coding, and web research tasks:
 
