@@ -658,6 +658,20 @@ curl -X POST https://api.aema.dev/api/agent/execute \\
                   </div>
                 </div>
               </div>
+              <div className="mt-4 flex justify-center lg:justify-end">
+                <a
+                  href="https://www.producthunt.com/products/aema-2?embed=true&utm_source=embed&utm_medium=post_embed"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full border border-[#EAE8E3] bg-white/90 hover:bg-white hover:border-[#D5D2CA] shadow-sm transition-all text-xs font-medium text-[#141413]"
+                >
+                  <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#FF6154] text-white font-bold text-[11px] leading-none">
+                    P
+                  </span>
+                  <span>Live on Product Hunt</span>
+                  <span className="text-[#7E7D77]">&rarr;</span>
+                </a>
+              </div>
             </div>
           </div>
         </div>
