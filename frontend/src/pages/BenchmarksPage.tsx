@@ -14,6 +14,7 @@ import {
   Clock,
   Coins,
   Search,
+  KeyRound,
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { useTheme } from '../context/ThemeContext'
@@ -264,6 +265,15 @@ export default function BenchmarksPage() {
                 <Award size={12} className={isLight ? 'text-[#059669]' : 'text-[#4EAA79]'} />
                 <span>Benchmarks</span>
               </span>
+              <Link
+                to="/api-keys"
+                className={`pb-4 pt-4 flex items-center gap-1.5 transition-colors ${
+                  isLight ? 'text-[#6B6A65] hover:text-[#141413]' : 'text-[#7E7D77] hover:text-[#EDECE8]'
+                }`}
+              >
+                <KeyRound size={12} className={isLight ? 'text-[#6B6A65]' : 'text-[#7E7D77]'} />
+                <span>API Keys</span>
+              </Link>
               <a
                 href="https://github.com/Sumit-ai-dev/Adaptive-Agent-Memory-OJT-G146"
                 target="_blank"

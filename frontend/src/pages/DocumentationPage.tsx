@@ -21,6 +21,7 @@ import {
   FlaskConical,
   Database,
   Server,
+  KeyRound,
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 
@@ -930,6 +931,7 @@ for memory in result.active_strategies:
     headings: [
       { id: 'api-auth', label: 'Authentication & Headers' },
       { id: 'endpoint-agent-run', label: 'POST /api/v1/agent/run' },
+      { id: 'api-keys-auth', label: 'API Keys & Authentication' },
       { id: 'endpoint-memories-get', label: 'GET /api/v1/memories' },
       { id: 'endpoint-memories-post', label: 'POST /api/v1/memories' },
     ],
@@ -958,6 +960,19 @@ for memory in result.active_strategies:
     "use_aema": true,
     "trap_mode": false
   }'`,
+          },
+        },
+        {
+          id: 'api-keys-auth',
+          heading: 'API Keys & Authentication',
+          text: 'Generate scoped aema_sk_... keys at /api-keys to isolate your experiential memories and track per-key request usage across Python (pip), Node/TS (npm), MCP servers, and the Chrome Extension. Pass your key via Authorization: Bearer <AEMA_API_KEY> or X-API-Key: <AEMA_API_KEY>.',
+          codeSnippet: {
+            lang: 'bash',
+            title: 'Authenticate with AEMA API Key',
+            code: `curl -X POST https://aema.live/api/v1/memories/retrieve \\
+  -H "Authorization: Bearer <YOUR_AEMA_API_KEY>" \\
+  -H "Content-Type: application/json" \\
+  -d '{"query": "FastAPI async race condition", "limit": 5}'`,
           },
         },
         {
@@ -1360,6 +1375,15 @@ export default function DocumentationPage() {
               >
                 <Award size={12} className={isLight ? 'text-[#6B6A65]' : 'text-[#7E7D77]'} />
                 <span>Benchmarks</span>
+              </Link>
+              <Link
+                to="/api-keys"
+                className={`pb-4 pt-4 flex items-center gap-1.5 transition-colors ${
+                  isLight ? 'text-[#6B6A65] hover:text-[#141413]' : 'text-[#7E7D77] hover:text-[#EDECE8]'
+                }`}
+              >
+                <KeyRound size={12} className={isLight ? 'text-[#6B6A65]' : 'text-[#7E7D77]'} />
+                <span>API Keys</span>
               </Link>
               <a
                 href="https://github.com/Sumit-ai-dev/Adaptive-Agent-Memory-OJT-G146"

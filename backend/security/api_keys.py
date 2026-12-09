@@ -26,10 +26,15 @@ def _get_conn() -> sqlite3.Connection:
             key_hash TEXT NOT NULL UNIQUE,
             created_at REAL NOT NULL,
             last_used_at REAL,
-            revoked_at REAL
+            revoked_at REAL,
+            request_count INTEGER NOT NULL DEFAULT 0
         )
         """
     )
+    try:
+        conn.execute("ALTER TABLE user_api_keys ADD COLUMN request_count INTEGER NOT NULL DEFAULT 0")
+    except sqlite3.OperationalError:
+        pass
     conn.commit()
     return conn
 
@@ -65,7 +70,7 @@ def list_user_api_keys(user_id: str) -> List[Dict[str, Any]]:
     with _get_conn() as conn:
         rows = conn.execute(
             """
-            SELECT id, name, key_prefix, created_at, last_used_at
+            SELECT id, name, key_prefix, created_at, last_used_at, COALESCE(request_count, 0) AS request_count
             FROM user_api_keys
             WHERE user_id = ? AND revoked_at IS NULL
             ORDER BY created_at DESC
@@ -105,7 +110,7 @@ def resolve_user_api_key(raw_key: str) -> Optional[Tuple[str, Optional[str]]]:
         if not row:
             return None
         conn.execute(
-            "UPDATE user_api_keys SET last_used_at = ? WHERE id = ?",
+            "UPDATE user_api_keys SET last_used_at = ?, request_count = COALESCE(request_count, 0) + 1 WHERE id = ?",
             (time.time(), row["id"]),
         )
         conn.commit()
