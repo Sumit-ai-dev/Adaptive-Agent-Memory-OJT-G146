@@ -51,6 +51,14 @@ async def evaluate_node(state: AgentState) -> Dict[str, Any]:
             outcome_threshold=threshold,
             details={"status": "inconclusive", "error": "provider_error"},
         )
+    elif "[CRITICAL FAILURE DIRECTIVE:" in task_input:
+        outcome = EvaluationOutcome.from_reward(
+            reward=0.0,
+            evaluator_name=EvaluatorName.HEURISTIC,
+            reason="Trap triggered: Simulated negative transfer failure for quarantine verification.",
+            outcome_threshold=threshold,
+            details={"status": "trap_triggered", "simulated_failure": True},
+        )
     else:
         # Evaluator comes from explicit selection, directives, or task domain
         outcome = deterministic_evaluator.evaluate(
