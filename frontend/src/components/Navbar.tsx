@@ -43,6 +43,12 @@ export default function Navbar({ onOpenAuth }: NavbarProps) {
             >
               Benchmarks
             </Link>
+            <Link
+              to="/api-keys"
+              className="hover:text-[#141413] transition-colors"
+            >
+              API Keys
+            </Link>
             <a
               href="https://github.com/Sumit-ai-dev/Adaptive-Agent-Memory-OJT-G146"
               target="_blank"
@@ -118,6 +124,13 @@ export default function Navbar({ onOpenAuth }: NavbarProps) {
             className="block px-3 py-2 rounded-md hover:bg-black/[0.04] transition-colors"
           >
             Benchmarks
+          </Link>
+          <Link
+            to="/api-keys"
+            onClick={() => setMobileOpen(false)}
+            className="block px-3 py-2 rounded-md hover:bg-black/[0.04] transition-colors"
+          >
+            API Keys
           </Link>
           <a
             href="https://github.com/Sumit-ai-dev/Adaptive-Agent-Memory-OJT-G146"

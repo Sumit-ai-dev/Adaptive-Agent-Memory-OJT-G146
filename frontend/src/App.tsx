@@ -8,6 +8,7 @@ const DashboardPage = lazy(() => import('./pages/DashboardPage'))
 const DocumentationPage = lazy(() => import('./pages/DocumentationPage'))
 const ResearchPage = lazy(() => import('./pages/ResearchPage'))
 const BenchmarksPage = lazy(() => import('./pages/BenchmarksPage'))
+const ApiKeysPage = lazy(() => import('./pages/ApiKeysPage'))
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
@@ -34,6 +35,7 @@ export default function App() {
               <Route path="/documentation" element={<DocumentationPage />} />
               <Route path="/research" element={<ResearchPage />} />
               <Route path="/benchmarks" element={<BenchmarksPage />} />
+              <Route path="/api-keys" element={<ApiKeysPage />} />
               <Route path="/dashboard" element={<DashboardPage />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
