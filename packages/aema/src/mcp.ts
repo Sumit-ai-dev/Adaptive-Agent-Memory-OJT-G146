@@ -21,6 +21,7 @@ import {
 
 const client = new AEMAClient();
 
+function createMcpServer(): McpServer {
 const server = new McpServer({
   name: 'aema-memory',
   version: '2.0.1',
@@ -450,6 +451,8 @@ server.tool(
     };
   }
 );
+return server;
+}
 
 // ─── Dual-Transport Server Runner (Stdio + HTTP SSE) ──────────────────────────
 
@@ -495,7 +498,8 @@ async function main() {
           transports.delete(transport.sessionId);
         };
 
-        await server.connect(transport);
+        const connServer = createMcpServer();
+        await connServer.connect(transport);
         return;
       }
 
@@ -524,6 +528,7 @@ async function main() {
   } else {
     // Default Stdio JSON-RPC transport for Cursor, Claude Desktop, Antigravity
     const transport = new StdioServerTransport();
+    const server = createMcpServer();
     await server.connect(transport);
     console.error('[AEMA MCP Server] Running on stdio JSON-RPC protocol.');
   }
