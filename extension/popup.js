@@ -4,7 +4,16 @@
  * updates the 5-node cognitive stepper, and handles page clip queries.
  */
 
-const API_BASE = 'https://aema.live';
+let API_BASE = 'https://aema.live';
+let API_KEY = '';
+
+async function loadPopupSettings() {
+  try {
+    const data = await chrome.storage.local.get(['apiUrl', 'apiKey']);
+    if (data.apiUrl) API_BASE = data.apiUrl.replace(/\/+$/, '');
+    if (data.apiKey) API_KEY = data.apiKey;
+  } catch {}
+}
 
 const els = {
   statusDot: document.getElementById('statusDot'),
@@ -214,18 +223,20 @@ function handleNodeComplete(parsed) {
     els.nodeExecuteVal.textContent = 'Solving...';
   } else if (node === 'execute_node') {
     els.nodeExecute.className = 'stepper-node complete';
-    els.nodeExecuteVal.textContent = `${parsed.latency_ms || 250}ms`;
+    els.nodeExecuteVal.textContent = 'Done';
     els.nodeEvaluate.className = 'stepper-node active';
     els.nodeEvaluateVal.textContent = 'Verifying...';
   } else if (node === 'evaluate_node') {
-    const isSuccess = parsed.outcome === 'success' || parsed.outcome_score > 0.5;
+    const isSuccess = parsed.outcome === 'success' || (parsed.outcome_score ?? 0) >= 0.5;
     els.nodeEvaluate.className = `stepper-node ${isSuccess ? 'complete' : 'failed'}`;
     els.nodeEvaluateVal.textContent = isSuccess ? 'PASS' : 'FAIL';
     els.nodeReflect.className = 'stepper-node active';
     els.nodeReflectVal.textContent = 'Distilling...';
   } else if (node === 'reflect_node') {
+    const cand = parsed.candidate_experience || {};
+    const hasLesson = Boolean(parsed.has_lesson || cand.strategy_lesson || cand.strategyLesson);
     els.nodeReflect.className = 'stepper-node complete';
-    els.nodeReflectVal.textContent = parsed.has_lesson ? 'Lesson' : 'Skipped';
+    els.nodeReflectVal.textContent = hasLesson ? 'Lesson' : 'Skipped';
     els.nodeTrust.className = 'stepper-node active';
     els.nodeTrustVal.textContent = 'Calibrating...';
   } else if (node === 'trust_node' || node === 'trust_update_node') {
@@ -253,7 +264,8 @@ function handleExecutionComplete(result, startTime) {
 }
 
 // Event Listeners
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
+  await loadPopupSettings();
   checkBackendHealth();
   loadPendingClip();
 
