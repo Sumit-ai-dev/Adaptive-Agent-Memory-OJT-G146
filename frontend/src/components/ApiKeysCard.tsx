@@ -173,6 +173,37 @@ export default function ApiKeysCard() {
         </div>
       )}
 
+      <details className="rounded border border-[#242422] bg-[#141412] p-3 text-[11px] font-mono">
+        <summary className="cursor-pointer text-[#EDECE8] font-semibold">
+          Quick Connect Snippets (Cursor MCP · Python · TypeScript)
+        </summary>
+        <div className="mt-3 space-y-2.5 text-[#7E7D77]">
+          <div>
+            <div className="text-[#4EAA79] mb-1">Cursor MCP (~/.cursor/mcp.json)</div>
+            <pre className="p-2 rounded bg-[#0e0e0c] text-[#EDECE8] overflow-x-auto">{`{
+  "mcpServers": {
+    "aema-memory": {
+      "url": "https://aema.live/mcp/sse",
+      "headers": { "Authorization": "Bearer ${createdKey || 'aema_sk_YOUR_KEY'}" }
+    }
+  }
+}`}</pre>
+          </div>
+          <div>
+            <div className="text-[#4EAA79] mb-1">Python (pip install aema httpx)</div>
+            <pre className="p-2 rounded bg-[#0e0e0c] text-[#EDECE8] overflow-x-auto">{`import httpx
+r = httpx.get("https://aema.live/api/v1/auth/api-keys",
+              headers={"Authorization": "Bearer ${createdKey || 'aema_sk_YOUR_KEY'}"})
+print(r.json())`}</pre>
+          </div>
+          <div>
+            <div className="text-[#4EAA79] mb-1">TypeScript (npm i @sumitaidev/aema)</div>
+            <pre className="p-2 rounded bg-[#0e0e0c] text-[#EDECE8] overflow-x-auto">{`import { AEMAClient } from "@sumitaidev/aema";
+const client = new AEMAClient({ baseUrl: "https://aema.live", apiKey: "${createdKey || 'aema_sk_YOUR_KEY'}" });`}</pre>
+          </div>
+        </div>
+      </details>
+
       {keys.length > 0 && (
         <div className="divide-y divide-[#242422] border border-[#242422] rounded bg-[#141412]">
           {keys.map((k) => (
