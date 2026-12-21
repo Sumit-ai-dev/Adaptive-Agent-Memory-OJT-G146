@@ -30,9 +30,9 @@ updates:
       - "backend"
       - "security"
 
-  # TypeScript SDK & MCP Server (packages/aema/package.json)
+  # npm workspaces (root package-lock.json covers /frontend and /packages/*)
   - package-ecosystem: "npm"
-    directory: "/packages/aema"
+    directory: "/"
     schedule:
       interval: "weekly"
       day: "monday"
@@ -41,23 +41,13 @@ updates:
     open-pull-requests-limit: 10
     labels:
       - "dependencies"
-      - "sdk"
-      - "security"
-
-  # Frontend Dashboard (frontend/package.json)
-  - package-ecosystem: "npm"
-    directory: "/frontend"
-    schedule:
-      interval: "weekly"
-      day: "monday"
-      time: "06:00"
-      timezone: "UTC"
-    open-pull-requests-limit: 10
-    labels:
-      - "dependencies"
-      - "frontend"
+      - "javascript"
       - "security"
     ignore:
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
       - dependency-name: "vite"
         update-types: ["version-update:semver-major"]
       - dependency-name: "react-router-dom"
