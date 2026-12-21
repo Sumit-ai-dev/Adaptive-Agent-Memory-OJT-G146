@@ -76,8 +76,8 @@ services:
   # ─────────────────────────────────────────────────────────────────────────────
   frontend:
     build:
-      context: ./frontend
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: frontend/Dockerfile
     image: aema/frontend:0.1.1
     container_name: aema-frontend
     restart: unless-stopped
@@ -100,8 +100,8 @@ services:
   # ─────────────────────────────────────────────────────────────────────────────
   aema-mcp:
     build:
-      context: ./packages/aema
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: packages/aema/Dockerfile
     image: aema/mcp:0.1.1
     container_name: aema-mcp
     restart: unless-stopped
