@@ -6,28 +6,28 @@
   <title>AEMA Copilot</title>
   <style>
     :root {
-      /* Obsidian Theme Palette */
-      --canvas: #0E0E0D;
-      --surface-island: #131311;
-      --surface-elevated: #1A1A17;
-      --surface-pill: #1D1D1A;
-      --user-bubble: #20201E;
+      /* Eye-Comfort Twilight Sky Palette (ui_ux_pro_max) */
+      --canvas: #0F172A;
+      --surface-island: rgba(30, 41, 59, 0.84);
+      --surface-elevated: rgba(30, 41, 59, 0.96);
+      --surface-pill: rgba(51, 65, 85, 0.72);
+      --user-bubble: #1E293B;
 
-      --border-subtle: #1C1C1A;
-      --border-island: #20201E;
-      --border-muted: #262624;
-      --border-active: #2E2E2A;
+      --border-subtle: rgba(148, 163, 184, 0.12);
+      --border-island: rgba(148, 163, 184, 0.18);
+      --border-muted: rgba(148, 163, 184, 0.24);
+      --border-active: rgba(56, 189, 248, 0.45);
 
-      --text-primary: #EDECE8;
-      --text-secondary: #9E9D96;
-      --text-muted: #7E7D77;
-      --text-faint: #555550;
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --text-faint: #64748B;
 
-      --accent-emerald: #4EAA79;
-      --accent-emerald-subtle: rgba(78, 170, 121, 0.12);
-      --accent-crimson: #D9534F;
-      --accent-crimson-subtle: rgba(217, 83, 79, 0.12);
-      --accent-amber: #E6803C;
+      --accent-emerald: #22C55E;
+      --accent-emerald-subtle: rgba(34, 197, 94, 0.14);
+      --accent-crimson: #F87171;
+      --accent-crimson-subtle: rgba(248, 113, 113, 0.14);
+      --accent-amber: #FBBF24;
 
       --radius-sm: 6px;
       --radius-md: 10px;
@@ -56,6 +56,28 @@
       display: flex;
       flex-direction: column;
       position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image: url("icons/hero-sky-bg.jpg");
+      background-size: cover;
+      background-position: center bottom;
+      opacity: 0.45;
+      mix-blend-mode: lighten;
+      filter: brightness(0.62) contrast(1.55) saturate(1.5);
+      -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.72) 45%, transparent 85%);
+      mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.72) 45%, transparent 85%);
+    }
+
+    .chat-container,
+    .input-island-wrapper {
+      position: relative;
+      z-index: 1;
     }
 
     /* Scrollbars */
@@ -174,7 +196,8 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      background: #141412;
+      background: rgba(30, 41, 59, 0.78);
+      backdrop-filter: blur(8px);
       border: 1px solid var(--border-island);
       border-radius: var(--radius-pill);
       padding: 7px 12px;
@@ -213,7 +236,7 @@
       padding: 8px 12px;
       font-size: 12.5px;
       line-height: 1.45;
-      border: 1px solid rgba(42, 42, 38, 0.6);
+      border: 1px solid rgba(56, 189, 248, 0.22);
       word-break: break-word;
     }
 
@@ -295,7 +318,8 @@
 
     .code-wrap {
       margin: 8px 0;
-      background: #090908;
+      background: #0F172A;
+      color: #E2E8F0;
       border: 1px solid var(--border-island);
       border-radius: var(--radius-sm);
       overflow: hidden;
@@ -306,10 +330,10 @@
       align-items: center;
       justify-content: space-between;
       padding: 4px 8px;
-      background: #0E0E0D;
-      border-bottom: 1px solid var(--border-subtle);
+      background: #1E293B;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       font-size: 9.5px;
-      color: var(--text-faint);
+      color: #94A3B8;
       font-family: var(--font-mono);
     }
 
@@ -388,13 +412,14 @@
 
     .input-island {
       background: var(--surface-island);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border-island);
       border-radius: 18px;
       padding: 8px 10px 8px;
       display: flex;
       flex-direction: column;
       gap: 6px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 8px 24px rgba(2, 6, 23, 0.45);
       transition: border-color 0.15s ease;
     }
 
@@ -537,13 +562,13 @@
       display: none;
       position: absolute;
       bottom: calc(100% + 8px);
-      right: 32px;
-      background: #141412;
+      right: 0;
+      background: #1E293B;
       border: 1px solid var(--border-muted);
-      border-radius: var(--radius-md);
-      padding: 4px;
-      min-width: 140px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+      border-radius: 14px;
+      padding: 6px;
+      min-width: 210px;
+      box-shadow: 0 12px 32px rgba(2, 6, 23, 0.65);
       z-index: 50;
       flex-direction: column;
       gap: 2px;
@@ -557,35 +582,61 @@
       background: transparent;
       border: none;
       color: var(--text-secondary);
-      font-size: 11px;
+      font-size: 11.5px;
       font-family: var(--font-sans);
-      padding: 5px 8px;
-      border-radius: 4px;
+      padding: 7px 10px;
+      border-radius: 8px;
       text-align: left;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       transition: all 0.12s ease;
+    }
+
+    .popover-item-text {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .popover-item-title {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .popover-item-sub {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .popover-check {
+      font-size: 11px;
+      color: var(--accent-emerald);
+      opacity: 0;
+    }
+
+    .popover-item.active .popover-check {
+      opacity: 1;
     }
 
     .popover-item:hover {
       background: var(--surface-elevated);
-      color: var(--text-primary);
     }
 
-    .popover-item.active {
+    .popover-item.active .popover-item-title {
       color: var(--accent-emerald);
-      font-weight: 500;
     }
 
     .btn-send {
       width: 24px;
       height: 24px;
       border-radius: 50%;
-      background: #242422;
+      background: #334155;
       border: none;
-      color: var(--text-faint);
+      color: var(--text-muted);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -603,6 +654,377 @@
     .btn-send:disabled {
       cursor: not-allowed;
       opacity: 0.5;
+    }
+
+    /* ─── 5.5 AEMA 5-NODE STEPPER, MEMORY CHIPS & INPUT CONTROLS ─── */
+    .island-left {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .mem-toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-island);
+      color: var(--text-muted);
+      border-radius: var(--radius-pill);
+      padding: 2px 7px;
+      font-size: 10px;
+      font-family: var(--font-mono);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mem-toggle-pill.on {
+      border-color: rgba(78, 170, 121, 0.4);
+      background: var(--accent-emerald-subtle);
+      color: var(--accent-emerald);
+    }
+
+    .mem-toggle-pill .mem-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .domain-select {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-island);
+      color: var(--text-secondary);
+      border-radius: var(--radius-pill);
+      padding: 2px 6px;
+      font-size: 10px;
+      font-family: var(--font-mono);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .domain-select:hover {
+      border-color: var(--border-muted);
+      color: var(--text-primary);
+    }
+
+    .pipeline-stepper {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      margin-bottom: 8px;
+      padding: 6px;
+      background: var(--surface-island);
+      border: 1px solid var(--border-island);
+      border-radius: var(--radius-md);
+    }
+
+    .step-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 4px 2px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+    }
+
+    .step-node.active {
+      border-color: rgba(230, 128, 60, 0.55);
+      background: rgba(230, 128, 60, 0.1);
+      box-shadow: 0 0 10px rgba(230, 128, 60, 0.14);
+    }
+
+    .step-node.complete {
+      border-color: rgba(78, 170, 121, 0.35);
+      background: rgba(78, 170, 121, 0.08);
+    }
+
+    .step-node.failed {
+      border-color: rgba(217, 83, 79, 0.45);
+      background: rgba(217, 83, 79, 0.1);
+    }
+
+    .step-node-name {
+      font-size: 9px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+    }
+
+    .step-node.active .step-node-name { color: var(--accent-amber); }
+    .step-node.complete .step-node-name { color: var(--accent-emerald); }
+    .step-node.failed .step-node-name { color: var(--accent-crimson); }
+
+    .step-node-val {
+      font-size: 9px;
+      font-family: var(--font-mono);
+      color: var(--text-faint);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .step-node.active .step-node-val,
+    .step-node.complete .step-node-val { color: var(--text-secondary); }
+    .step-node.failed .step-node-val { color: var(--accent-crimson); }
+
+    .memory-attribution-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+    }
+
+    .mem-attr-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--surface-island);
+      border: 1px solid var(--border-island);
+      border-radius: var(--radius-pill);
+      padding: 2px 8px;
+      font-size: 10px;
+      font-family: var(--font-mono);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mem-attr-chip:hover {
+      border-color: var(--border-active);
+      color: var(--text-primary);
+    }
+
+    .mem-attr-chip.quarantined {
+      border-color: rgba(217, 83, 79, 0.45);
+      color: var(--accent-crimson);
+      background: var(--accent-crimson-subtle);
+    }
+
+    .mem-attr-detail {
+      margin-top: 6px;
+      padding: 8px 10px;
+      background: var(--surface-island);
+      border: 1px solid var(--border-island);
+      border-radius: var(--radius-sm);
+      font-size: 11px;
+      color: var(--text-secondary);
+      display: none;
+    }
+
+    .mem-attr-detail.open {
+      display: block;
+    }
+
+    /* ─── 5.6 FULL-WIDTH MEMORIES DRAWER ─── */
+    .telemetry-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      padding: 8px 14px;
+      background: var(--canvas);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .telemetry-stat {
+      background: var(--surface-island);
+      border: 1px solid var(--border-island);
+      border-radius: var(--radius-sm);
+      padding: 5px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+    }
+
+    .telemetry-stat-val {
+      font-size: 11.5px;
+      font-weight: 600;
+      font-family: var(--font-mono);
+      color: var(--text-primary);
+    }
+
+    .telemetry-stat-lbl {
+      font-size: 9px;
+      color: var(--text-faint);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 5px;
+      padding: 8px 14px 4px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      background: var(--surface-island);
+      border: 1px solid var(--border-island);
+      color: var(--text-muted);
+      border-radius: var(--radius-pill);
+      padding: 3px 9px;
+      font-size: 10.5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-pill.active {
+      background: var(--accent-emerald-subtle);
+      border-color: rgba(78, 170, 121, 0.4);
+      color: var(--accent-emerald);
+    }
+
+    .memory-card {
+      background: var(--surface-island);
+      border: 1px solid var(--border-island);
+      border-radius: var(--radius-md);
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .memory-card:hover {
+      background: var(--surface-elevated);
+      border-color: var(--border-active);
+    }
+
+    .tag-sigma {
+      display: inline-block;
+      font-size: 9.5px;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--accent-emerald);
+      background: var(--accent-emerald-subtle);
+      padding: 0 5px;
+      border-radius: 4px;
+      margin-right: 4px;
+    }
+
+    .tag-pi {
+      display: inline-block;
+      font-size: 9.5px;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--accent-amber);
+      background: rgba(230, 128, 60, 0.14);
+      padding: 0 5px;
+      border-radius: 4px;
+      margin-right: 4px;
+    }
+
+    .memory-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .status-badge {
+      font-size: 9px;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      padding: 1px 6px;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+    }
+
+    .status-badge.active { background: var(--accent-emerald-subtle); color: var(--accent-emerald); }
+    .status-badge.candidate { background: rgba(230, 128, 60, 0.15); color: var(--accent-amber); }
+    .status-badge.deprecated { background: var(--accent-crimson-subtle); color: var(--accent-crimson); }
+
+    .trust-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+    }
+
+    .trust-bar-track {
+      flex: 1;
+      height: 4px;
+      background: var(--border-island);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .trust-bar-fill {
+      height: 100%;
+      background: var(--accent-emerald);
+      transition: width 0.2s ease;
+    }
+
+    .memory-lesson {
+      font-size: 11.5px;
+      color: var(--text-primary);
+      line-height: 1.4;
+    }
+
+    .memory-pitfall {
+      font-size: 10.5px;
+      color: var(--accent-amber);
+      line-height: 1.35;
+    }
+
+    .memory-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--text-faint);
+      font-family: var(--font-mono);
+    }
+
+    .memory-card-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-mini {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-muted);
+      color: var(--text-secondary);
+      border-radius: var(--radius-sm);
+      padding: 2px 7px;
+      font-size: 10px;
+      cursor: pointer;
+    }
+
+    .btn-mini:hover { color: var(--text-primary); border-color: var(--border-active); }
+    .btn-mini.danger:hover { color: var(--accent-crimson); border-color: rgba(217, 83, 79, 0.45); }
+    .btn-mini.recover:hover { color: var(--accent-emerald); border-color: rgba(78, 170, 121, 0.45); }
+
+    .save-memory-form {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px 14px;
+      background: var(--surface-elevated);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .save-memory-form.open { display: flex; }
+
+    .save-memory-form input,
+    .save-memory-form textarea,
+    .save-memory-form select {
+      background: var(--surface-island);
+      border: 1px solid var(--border-island);
+      color: var(--text-primary);
+      font-size: 11px;
+      padding: 5px 8px;
+      border-radius: var(--radius-sm);
+      outline: none;
+      font-family: var(--font-sans);
     }
 
     /* ─── 6. FULL-WIDTH NATIVE HISTORY VIEW (100% width, no peeking) ─── */
@@ -798,14 +1220,14 @@
     .modal-box {
       width: 100%;
       max-width: 290px;
-      background: #121210;
+      background: #1E293B;
       border: 1px solid var(--border-island);
       border-radius: var(--radius-md);
       padding: 14px;
       display: flex;
       flex-direction: column;
       gap: 10px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 12px 30px rgba(2, 6, 23, 0.65);
     }
 
     .modal-box-head {
@@ -873,6 +1295,13 @@
       <span id="statusDot" class="status-dot" title="AEMA Core Online"></span>
     </div>
     <div class="top-right">
+      <button id="memoriesDrawerBtn" class="icon-link" title="Memory Bank">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+          <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+          <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+        </svg>
+      </button>
       <button id="newChatBtn" class="icon-link" title="New Session">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <line x1="12" y1="5" x2="12" y2="19"></line>
@@ -891,13 +1320,9 @@
   <!-- Main Viewport -->
   <main id="chatContainer" class="chat-container">
     <div id="emptyState" class="empty-state">
-      <!-- AEMA Proprietary Memory Nexus Symbol -->
-      <svg class="aema-nexus-symbol" viewBox="0 0 48 48" fill="none">
-        <polygon points="24,4 42,14 42,34 24,44 6,34 6,14" stroke="#4EAA79" stroke-width="1.8" stroke-opacity="0.5" fill="rgba(78, 170, 121, 0.05)"/>
-        <polygon points="24,12 34,18 34,30 24,36 14,30 14,18" stroke="#4EAA79" stroke-width="2" fill="rgba(78, 170, 121, 0.12)"/>
-        <circle cx="24" cy="24" r="3.5" fill="#4EAA79"/>
-      </svg>
-      <h2 id="greetingHeading" class="greeting-text">Ask away, Sakshi!</h2>
+      <!-- AEMA Official Logo -->
+      <img src="icons/icon128.png" alt="AEMA" class="aema-nexus-symbol" style="width:46px; height:46px; border-radius:12px; object-fit:contain;">
+      <h2 id="greetingHeading" class="greeting-text">Ask away!</h2>
 
       <!-- Subtle Bottom-Anchored Chips -->
       <div class="starter-chips-container">
@@ -938,6 +1363,16 @@
           <button id="quickClipBtn" class="btn-island-action" title="Clip highlighted text">
             <span>+</span>
           </button>
+          <button id="memoryToggleBtn" class="mem-toggle-pill on" type="button" title="Toggle AEMA Experiential Memory">
+            <span class="mem-dot"></span>
+            <span id="memoryToggleLabel">Mem ON</span>
+          </button>
+          <select id="domainSelect" class="domain-select" title="Task Domain">
+            <option value="general">general</option>
+            <option value="coding">coding</option>
+            <option value="math">math</option>
+            <option value="research">research</option>
+          </select>
         </div>
         <div class="island-right">
           <!-- Response Mode Pill & Popover -->
@@ -946,9 +1381,27 @@
             <span style="font-size:8px;">▾</span>
           </button>
           <div id="modePopover" class="mode-popover">
-            <button class="popover-item" data-mode="concise">Concise (&le;150t)</button>
-            <button class="popover-item active" data-mode="balanced">Balanced</button>
-            <button class="popover-item" data-mode="deep">Deep Trace</button>
+            <button class="popover-item" data-mode="concise">
+              <div class="popover-item-text">
+                <span class="popover-item-title">Quick answers</span>
+                <span class="popover-item-sub">Concise (&le;150 tokens)</span>
+              </div>
+              <span class="popover-check">✓</span>
+            </button>
+            <button class="popover-item active" data-mode="balanced">
+              <div class="popover-item-text">
+                <span class="popover-item-title">Everyday help</span>
+                <span class="popover-item-sub">Balanced AEMA reasoning</span>
+              </div>
+              <span class="popover-check">✓</span>
+            </button>
+            <button class="popover-item" data-mode="deep">
+              <div class="popover-item-text">
+                <span class="popover-item-title">Deeper analysis</span>
+                <span class="popover-item-sub">Full 5-node trace &amp; trust</span>
+              </div>
+              <span class="popover-check">✓</span>
+            </button>
           </div>
 
           <button id="sendBtn" class="btn-send" title="Send (Enter)">
@@ -984,6 +1437,57 @@
     </div>
   </div>
 
+  <!-- ─── 6.5 FULL-WIDTH MEMORIES DRAWER ─── -->
+  <div id="memoriesDrawer" class="history-drawer">
+    <div class="drawer-head">
+      <div class="drawer-title-group">
+        <button id="closeMemoriesBtn" class="icon-link" title="Back to Chat">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </button>
+        <span class="drawer-title">Memory Bank</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:6px;">
+        <button id="toggleSaveMemFormBtn" class="btn-mini">+ Save</button>
+        <button id="refreshMemoriesBtn" class="icon-link" title="Refresh Memories">↻</button>
+      </div>
+    </div>
+    <div id="telemetryStrip" class="telemetry-strip">
+      <span>Loading AEMA telemetry...</span>
+    </div>
+    <div id="saveMemoryForm" class="save-memory-form">
+      <input type="text" id="newMemTrigger" placeholder="Trigger / When to apply (e.g., Debugging async React hooks)">
+      <textarea id="newMemStrategy" rows="2" placeholder="+σ Positive strategy lesson..."></textarea>
+      <input type="text" id="newMemPitfall" placeholder="-π Negative pitfall to avoid (optional)">
+      <div style="display:flex; gap:6px; justify-content:space-between; align-items:center;">
+        <select id="newMemDomain">
+          <option value="general">general</option>
+          <option value="coding">coding</option>
+          <option value="math">math</option>
+          <option value="research">research</option>
+        </select>
+        <div style="display:flex; gap:6px;">
+          <button id="cancelSaveMemBtn" class="btn-mini" type="button">Cancel</button>
+          <button id="submitSaveMemBtn" class="btn-save" type="button">Save Memory</button>
+        </div>
+      </div>
+    </div>
+    <div class="drawer-search-wrap">
+      <input type="text" id="memoriesSearchInput" class="drawer-search" placeholder="Search memories by topic or keyword...">
+    </div>
+    <div class="filter-pills" id="memoryFilterPills">
+      <button class="filter-pill active" data-status="all">All</button>
+      <button class="filter-pill" data-status="active">Verified</button>
+      <button class="filter-pill" data-status="candidate">Candidate</button>
+      <button class="filter-pill" data-status="deprecated">Quarantined</button>
+    </div>
+    <div id="memoriesList" class="drawer-body">
+      <!-- Injected dynamically -->
+    </div>
+  </div>
+
   <!-- Settings Modal -->
   <div id="settingsModal" class="modal-backdrop">
     <div class="modal-box">
@@ -993,7 +1497,7 @@
       </div>
       <div class="form-field">
         <label>Your Name (Display Greeting)</label>
-        <input type="text" id="userNameInput" placeholder="Sakshi">
+        <input type="text" id="userNameInput" placeholder="Your name">
       </div>
       <div class="form-field">
         <label>Backend API URL</label>
@@ -1002,7 +1506,7 @@
       </div>
       <div class="form-field">
         <label>LLM Provider</label>
-        <select id="providerSelect" style="width:100%;padding:6px 8px;border-radius:6px;border:1px solid var(--border);background:var(--bg-elevated);color:var(--text-primary);font-size:12px;">
+        <select id="providerSelect" style="width:100%;padding:6px 8px;border-radius:6px;border:1px solid var(--border-island);background:var(--surface-island);color:var(--text-primary);font-size:12px;">
           <option value="gemini">Google Gemini</option>
           <option value="groq">Groq</option>
           <option value="openai">OpenAI</option>
@@ -1012,7 +1516,7 @@
       </div>
       <div class="form-field">
         <label>Model</label>
-        <select id="modelSelect" style="width:100%;padding:6px 8px;border-radius:6px;border:1px solid var(--border);background:var(--bg-elevated);color:var(--text-primary);font-size:12px;"></select>
+        <select id="modelSelect" style="width:100%;padding:6px 8px;border-radius:6px;border:1px solid var(--border-island);background:var(--surface-island);color:var(--text-primary);font-size:12px;"></select>
       </div>
       <div class="form-field">
         <label>AEMA API Key (Optional)</label>

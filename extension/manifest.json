@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "AEMA - Experiential Memory Copilot",
+  "name": "AEMA Copilot",
   "version": "2.1.0",
   "description": "Reliability-aware experiential memory and cognitive copilot side panel for AI agents.",
   "author": "Sakshi Kasat & Sumit Das",

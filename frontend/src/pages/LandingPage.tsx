@@ -12,6 +12,8 @@ import {
   Play,
   Pause,
   Cpu,
+  Download,
+  X,
 } from 'lucide-react'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
@@ -438,6 +440,23 @@ curl -X POST https://api.aema.dev/api/agent/execute \\
   }'`,
   }
 
+  const [showExtensionModal, setShowExtensionModal] = useState(false)
+  const [copiedChromeUrl, setCopiedChromeUrl] = useState(false)
+
+  const handleOpenExtensionModal = () => {
+    setShowExtensionModal(true)
+  }
+
+  const handleCopyChromeUrl = async () => {
+    try {
+      await navigator.clipboard.writeText('chrome://extensions')
+      setCopiedChromeUrl(true)
+      setTimeout(() => setCopiedChromeUrl(false), 2000)
+    } catch {
+      // ignore clipboard errors
+    }
+  }
+
   return (
     <div className="min-h-screen bg-[#FAFAF7] text-[#141413] flex flex-col selection:bg-[#EAE8E3]">
       {/* ── Top Atmospheric Hero Header (Atmospheric Sky Aesthetic) ── */}
@@ -500,6 +519,14 @@ curl -X POST https://api.aema.dev/api/agent/execute \\
                 >
                   Read Documentation
                 </Link>
+                <button
+                  onClick={handleOpenExtensionModal}
+                  className="px-5 py-2.5 rounded border border-[#D5D3CC] bg-white/90 backdrop-blur-sm text-[#141413] text-xs font-medium hover:bg-white transition-colors flex items-center gap-2 cursor-pointer"
+                >
+                  <Download size={14} className="text-[#4EAA79]" />
+                  <span>Download Extension</span>
+                  <span className="font-mono text-[10px] text-[#7E7D77]">v2.1</span>
+                </button>
               </div>
 
               {/* Four Trust Badges: Strict 2x2 Grid with Exact Vertical Alignment */}
@@ -1139,8 +1166,213 @@ curl -X POST https://api.aema.dev/api/agent/execute \\
         </section>
       </main>
 
+      {/* 7.5 Browser Copilot for Chrome Section */}
+      <section className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 py-16 border-t border-[#E6E4DD]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-7 space-y-5">
+            <div className="text-xs font-mono uppercase tracking-widest text-[#7E7D77]">
+              Browser Copilot · Manifest V3
+            </div>
+            <h2 className="font-serif-headline text-3xl sm:text-4xl font-normal tracking-tight text-[#141413] leading-tight">
+              Bring AEMA&apos;s 5-node memory to any webpage.
+            </h2>
+            <p className="text-sm sm:text-base text-[#5A5955] leading-relaxed max-w-xl">
+              Run the full Retrieve → Execute → Evaluate → Reflect → Trust loop directly from Chrome&apos;s side panel. Clip page context, inspect retrieved strategies, and sync memories with your AEMA account.
+            </p>
+            <div className="space-y-2 text-xs font-mono text-[#5A5955]">
+              <div className="flex items-center gap-2">
+                <CheckCircle2 size={13} className="text-[#4EAA79] shrink-0" />
+                <span>Live 5-node cognitive stepper &amp; real trace attribution</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle2 size={13} className="text-[#4EAA79] shrink-0" />
+                <span>Built-in Memory Bank drawer with quarantine &amp; recovery</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle2 size={13} className="text-[#4EAA79] shrink-0" />
+                <span>Account-isolated sync via your AEMA API Key</span>
+              </div>
+            </div>
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <button
+                onClick={handleOpenExtensionModal}
+                className="px-5 py-2.5 rounded bg-[#141413] text-[#FAFAF7] text-xs font-medium hover:bg-[#2B2B28] transition-colors flex items-center gap-2 cursor-pointer shadow-sm"
+              >
+                <Download size={14} />
+                <span>Download Extension (.zip)</span>
+              </button>
+              <button
+                onClick={() => setShowExtensionModal(true)}
+                className="px-4 py-2.5 rounded border border-[#D5D3CC] bg-white text-[#141413] text-xs font-medium hover:bg-[#FAFAF7] transition-colors cursor-pointer"
+              >
+                View Install Steps
+              </button>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <div className="rounded-2xl border border-[#1E293B] bg-[#0F172A] text-[#F8FAFC] shadow-2xl overflow-hidden select-none">
+              {/* Side Panel Top Bar */}
+              <div className="px-4 py-3 bg-[#0B1120] border-b border-white/10 flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <span className="w-5 h-5 rounded-md bg-black border border-white/25 flex items-center justify-center text-[10px] font-bold tracking-tighter text-white">
+                    Æ
+                  </span>
+                  <span className="text-xs font-medium tracking-tight">AEMA Copilot</span>
+                  <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-[#22C55E]/15 text-[#22C55E] text-[9px] font-mono">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E]" />
+                    Online
+                  </span>
+                </div>
+                <kbd className="px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[9.5px] font-mono text-[#94A3B8]">
+                  Cmd+Shift+E
+                </kbd>
+              </div>
+
+              {/* Side Panel Body */}
+              <div className="p-4 space-y-3">
+                {/* 5-Node Stepper */}
+                <div className="grid grid-cols-5 gap-1.5 text-center">
+                  {[
+                    { name: 'Retrieve', val: '2 hits' },
+                    { name: 'Execute', val: 'Done' },
+                    { name: 'Evaluate', val: '0.94' },
+                    { name: 'Reflect', val: 'Lesson' },
+                    { name: 'Trust', val: '0.81→.84' },
+                  ].map((step) => (
+                    <div
+                      key={step.name}
+                      className="rounded-lg bg-[#1E293B]/90 border border-[#22C55E]/25 py-2 px-1"
+                    >
+                      <div className="text-[8.5px] font-mono uppercase tracking-wide text-[#22C55E]">
+                        {step.name}
+                      </div>
+                      <div className="text-[9.5px] font-mono text-[#E2E8F0] mt-0.5">{step.val}</div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Assistant Response + Memory Attribution */}
+                <div className="rounded-xl bg-[#1E293B]/75 border border-white/10 p-3 space-y-2.5">
+                  <p className="text-xs text-[#CBD5E1] leading-relaxed">
+                    Use <code className="px-1 py-0.5 rounded bg-black/30 text-[#38BDF8] font-mono text-[10.5px]">pd.concat([df1, df2], ignore_index=True)</code> to stack DataFrames cleanly without index collisions.
+                  </p>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="px-2 py-0.5 rounded-full bg-[#0F172A] border border-white/10 text-[9.5px] font-mono text-[#94A3B8]">
+                      Mem #1717d6 · S=0.84
+                    </span>
+                    <span className="px-2 py-0.5 rounded-full bg-[#22C55E]/10 border border-[#22C55E]/25 text-[9.5px] font-mono text-[#22C55E]">
+                      +σ Verified Strategy
+                    </span>
+                  </div>
+                </div>
+
+                {/* Mini Floating Input Island */}
+                <div className="rounded-xl bg-[#1E293B]/90 border border-white/15 p-2.5 space-y-2">
+                  <div className="flex items-center justify-between text-[10px] font-mono text-[#94A3B8]">
+                    <span>🌐 Sharing active tab · github.com</span>
+                  </div>
+                  <div className="flex items-center justify-between pt-1 border-t border-white/5">
+                    <div className="flex items-center gap-1.5">
+                      <span className="px-2 py-0.5 rounded-full bg-[#22C55E]/15 border border-[#22C55E]/35 text-[#22C55E] text-[9.5px] font-mono">
+                        ● Mem ON
+                      </span>
+                      <span className="px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-[#CBD5E1] text-[9.5px] font-mono">
+                        coding
+                      </span>
+                    </div>
+                    <span className="px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-[#94A3B8] text-[9.5px] font-mono">
+                      Balanced ▾
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* 8. Minimal Footer */}
       <Footer />
+
+      {/* Chrome Extension 3-Step Install Modal */}
+      {showExtensionModal && (
+        <div
+          className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4"
+          onClick={() => setShowExtensionModal(false)}
+        >
+          <div
+            className="w-full max-w-md rounded-2xl bg-[#FAFAF7] border border-[#D5D3CC] shadow-2xl p-6 space-y-4 text-[#141413]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-[#E6E4DD] pb-3">
+              <div>
+                <div className="text-[10px] font-mono uppercase tracking-widest text-[#7E7D77]">
+                  AEMA Copilot v2.1.0
+                </div>
+                <h3 className="font-serif-headline text-xl font-normal">Install Chrome Extension</h3>
+              </div>
+              <button
+                onClick={() => setShowExtensionModal(false)}
+                className="p-1.5 rounded hover:bg-[#EAE8E1] text-[#5A5955] cursor-pointer"
+                aria-label="Close modal"
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            <ol className="space-y-3 text-xs text-[#5A5955] leading-relaxed">
+              <li className="flex gap-2.5">
+                <span className="font-mono font-semibold text-[#141413]">01.</span>
+                <span>
+                  Unzip <code className="px-1.5 py-0.5 rounded bg-[#EAE8E1] text-[#141413] font-mono">aema-copilot-extension-v2.1.0.zip</code>.
+                </span>
+              </li>
+              <li className="flex gap-2.5">
+                <span className="font-mono font-semibold text-[#141413]">02.</span>
+                <div className="space-y-1.5">
+                  <span>Open Chrome extensions and enable <strong>Developer mode</strong>:</span>
+                  <div className="flex items-center gap-2">
+                    <code className="px-2 py-1 rounded bg-[#EAE8E1] text-[#141413] font-mono text-[11px]">
+                      chrome://extensions
+                    </code>
+                    <button
+                      onClick={handleCopyChromeUrl}
+                      className="px-2 py-1 rounded border border-[#D5D3CC] bg-white text-[11px] font-mono hover:bg-[#F3F2EE] flex items-center gap-1 cursor-pointer"
+                    >
+                      {copiedChromeUrl ? <Check size={11} className="text-[#4EAA79]" /> : <Copy size={11} />}
+                      <span>{copiedChromeUrl ? 'Copied' : 'Copy'}</span>
+                    </button>
+                  </div>
+                </div>
+              </li>
+              <li className="flex gap-2.5">
+                <span className="font-mono font-semibold text-[#141413]">03.</span>
+                <span>
+                  Click <strong>Load unpacked</strong>, select the unzipped folder, and press <code className="px-1.5 py-0.5 rounded bg-[#EAE8E1] text-[#141413] font-mono">Cmd+Shift+E</code> (or <code className="px-1.5 py-0.5 rounded bg-[#EAE8E1] text-[#141413] font-mono">Ctrl+Shift+E</code>).
+                </span>
+              </li>
+            </ol>
+
+            <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#E6E4DD]">
+              <button
+                onClick={() => setShowExtensionModal(false)}
+                className="px-4 py-2 rounded border border-[#D5D3CC] bg-white text-[#141413] text-xs font-medium hover:bg-[#F3F2EE] cursor-pointer"
+              >
+                Close
+              </button>
+              <a
+                href="/downloads/aema-copilot-extension-v2.1.0.zip"
+                download="aema-copilot-extension-v2.1.0.zip"
+                className="px-4 py-2 rounded bg-[#141413] text-[#FAFAF7] text-xs font-medium hover:bg-[#2B2B28] flex items-center gap-1.5"
+              >
+                <Download size={13} />
+                <span>Download .zip</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* 9. Two-Column Auth Modal */}
       <AuthModal

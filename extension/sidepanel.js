@@ -19,13 +19,27 @@
     ollama: ['qwen2.5:14b', 'llama3.1:8b', 'gemma2:9b', 'qwen2.5-coder:7b'],
   };
   let API_KEY = '';
-  let USER_NAME = 'Sakshi';
+  let USER_NAME = '';
   let currentResponseMode = 'balanced';
+  let memoryEnabled = true;
+  let selectedDomain = 'general';
+  let activeMemoryFilter = 'all';
   let currentSession = null;
   let allSessions = [];
   let activeTabContext = null;
   let isTabAttached = true;
   let lastUserPrompt = '';
+
+  function buildAuthHeaders(extra = {}) {
+    const headers = { ...extra };
+    if (API_KEY) {
+      headers['Authorization'] = `Bearer ${API_KEY}`;
+      if (API_KEY.startsWith('aema_sk_')) {
+        headers['X-API-Key'] = API_KEY;
+      }
+    }
+    return headers;
+  }
 
   const els = {
     topBar: document.querySelector('.top-bar'),
@@ -50,6 +64,9 @@
     detachTabBtn: document.getElementById('detachTabBtn'),
     taskInput: document.getElementById('taskInput'),
     quickClipBtn: document.getElementById('quickClipBtn'),
+    memoryToggleBtn: document.getElementById('memoryToggleBtn'),
+    memoryToggleLabel: document.getElementById('memoryToggleLabel'),
+    domainSelect: document.getElementById('domainSelect'),
 
     // Mode Selector inside Island
     modeSelectBtn: document.getElementById('modeSelectBtn'),
@@ -64,6 +81,24 @@
     clearHistoryBtn: document.getElementById('clearHistoryBtn'),
     historySearchInput: document.getElementById('historySearchInput'),
     historyList: document.getElementById('historyList'),
+
+    // Memories Drawer
+    memoriesDrawerBtn: document.getElementById('memoriesDrawerBtn'),
+    memoriesDrawer: document.getElementById('memoriesDrawer'),
+    closeMemoriesBtn: document.getElementById('closeMemoriesBtn'),
+    refreshMemoriesBtn: document.getElementById('refreshMemoriesBtn'),
+    telemetryStrip: document.getElementById('telemetryStrip'),
+    toggleSaveMemFormBtn: document.getElementById('toggleSaveMemFormBtn'),
+    saveMemoryForm: document.getElementById('saveMemoryForm'),
+    newMemTrigger: document.getElementById('newMemTrigger'),
+    newMemStrategy: document.getElementById('newMemStrategy'),
+    newMemPitfall: document.getElementById('newMemPitfall'),
+    newMemDomain: document.getElementById('newMemDomain'),
+    cancelSaveMemBtn: document.getElementById('cancelSaveMemBtn'),
+    submitSaveMemBtn: document.getElementById('submitSaveMemBtn'),
+    memoriesSearchInput: document.getElementById('memoriesSearchInput'),
+    memoryFilterPills: document.getElementById('memoryFilterPills'),
+    memoriesList: document.getElementById('memoriesList'),
 
     // Settings Modal
     settingsModal: document.getElementById('settingsModal'),
@@ -90,7 +125,10 @@
   // --- Settings Persistence ---
   async function loadSettings() {
     try {
-      const data = await chrome.storage.local.get(['apiUrl', 'apiKey', 'userName', 'responseMode', 'provider', 'model']);
+      const data = await chrome.storage.local.get(['apiUrl', 'apiKey', 'userName', 'responseMode', 'provider', 'model', 'memoryEnabled', 'selectedDomain']);
+      if (data.memoryEnabled !== undefined) memoryEnabled = Boolean(data.memoryEnabled);
+      if (data.selectedDomain) selectedDomain = data.selectedDomain;
+      syncMemoryAndDomainUI();
       if (data.provider && PROVIDER_MODELS[data.provider]) SELECTED_PROVIDER = data.provider;
       if (data.model) SELECTED_MODEL = data.model;
       const provEl = document.getElementById('providerSelect');
@@ -474,38 +512,38 @@
       const assistantDiv = document.createElement('div');
       assistantDiv.className = 'msg-assistant';
 
-      const latencySec = ((msg.latencyMs || 800) / 1000).toFixed(1);
+      const latencySec = ((msg.latencyMs || 0) / 1000).toFixed(1);
+      const trace = msg.trace || null;
+      const traceItemsHtml = trace
+        ? buildTraceItemsHtml(trace, msg.quarantined)
+        : `<div class="thinking-item"><span class="dot"></span><span>No 5-node trace recorded for this message.</span></div>`;
+
+      const mems = Array.isArray(msg.retrievedMemories) ? msg.retrievedMemories : [];
+      const attrChipsHtml = mems.length > 0
+        ? `<div class="memory-attribution-row">
+            ${mems.map((m, idx) => {
+              const trust = typeof m.trustScore === 'number' ? m.trustScore : (typeof m.trust_score === 'number' ? m.trust_score : 0.5);
+              const shortId = escapeHtml(String(m.id || '').slice(0, 6) || `m${idx + 1}`);
+              const isQuar = m.status === 'deprecated' || trust < 0.35;
+              return `<button type="button" class="mem-attr-chip ${isQuar ? 'quarantined' : ''}" data-mem-idx="${idx}" title="Click to inspect memory">Mem #${shortId} · S=${trust.toFixed(2)}</button>`;
+            }).join('')}
+          </div>
+          <div class="mem-attr-detail"></div>`
+        : '';
+
       const thinkingHtml = `
         <div class="thinking-wrap">
-          <button type="button" class="thinking-toggle" title="Click to inspect trace">
-            <span style="font-family:var(--font-sans);">Thinking</span>
+          <button type="button" class="thinking-toggle" title="Click to inspect 5-node trace">
+            <span style="font-family:var(--font-sans);">5-Node Trace</span>
             <span class="thinking-time">${latencySec}s</span>
             <span class="thinking-chevron">▸</span>
           </button>
           <div class="thinking-body" style="display:none;">
-            <div class="thinking-item">
-              <span class="dot"></span>
-              <span>Retrieved verified procedural memory (+σ strategy, -π pitfall)</span>
-            </div>
-            <div class="thinking-item">
-              <span class="dot"></span>
-              <span>Executed solution via AEMA Engine</span>
-            </div>
-            <div class="thinking-item">
-              <span class="dot"></span>
-              <span>Evaluated outcome: positive</span>
-            </div>
-            <div class="thinking-item">
-              <span class="dot"></span>
-              <span>Distilled procedural reflection</span>
-            </div>
-            <div class="thinking-item">
-              <span class="dot"></span>
-              <span>${msg.quarantined ? '<span style="color:var(--accent-crimson);">Quarantine triggered: trust dropped &lt; 0.35 (Theorem 1)</span>' : 'A-EMA reliability calibrated (Theorem 1)'}</span>
-            </div>
+            ${traceItemsHtml}
           </div>
         </div>
         <div class="prose">${formatMarkdown(msg.content)}</div>
+        ${attrChipsHtml}
         <div class="answer-toolbar">
           <button class="action-btn copy-btn" title="Copy answer">
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -533,6 +571,34 @@
       `;
 
       assistantDiv.innerHTML = thinkingHtml;
+
+      // Memory attribution chip click handler
+      const attrDetailEl = assistantDiv.querySelector('.mem-attr-detail');
+      if (attrDetailEl && mems.length > 0) {
+        assistantDiv.querySelectorAll('.mem-attr-chip').forEach((chip) => {
+          chip.addEventListener('click', () => {
+            const idx = Number(chip.getAttribute('data-mem-idx'));
+            const m = mems[idx];
+            if (!m) return;
+            const strat = m.strategyLesson || m.strategy_lesson || 'N/A';
+            const pit = m.negativePitfall || m.negative_pitfall || '';
+            const trig = m.triggerCondition || m.trigger_condition || '';
+            const wasOpen = attrDetailEl.classList.contains('open') && attrDetailEl.getAttribute('data-active-idx') === String(idx);
+            if (wasOpen) {
+              attrDetailEl.classList.remove('open');
+              attrDetailEl.removeAttribute('data-active-idx');
+              return;
+            }
+            attrDetailEl.setAttribute('data-active-idx', String(idx));
+            attrDetailEl.innerHTML = `
+              ${trig ? `<div><strong>Trigger:</strong> ${escapeHtml(trig)}</div>` : ''}
+              <div><strong style="color:var(--accent-emerald);">+σ Strategy:</strong> ${escapeHtml(strat)}</div>
+              ${pit ? `<div><strong style="color:var(--accent-amber);">-π Pitfall:</strong> ${escapeHtml(pit)}</div>` : ''}
+            `;
+            attrDetailEl.classList.add('open');
+          });
+        });
+      }
 
       // Thinking toggle (collapsed by default)
       const toggleBtn = assistantDiv.querySelector('.thinking-toggle');
@@ -603,23 +669,52 @@
     }, 2800);
   }
 
+  function buildTraceItemsHtml(trace, quarantined) {
+    const retCount = trace.retrievedCount ?? 0;
+    const evalScore = typeof trace.outcomeScore === 'number' ? trace.outcomeScore.toFixed(2) : 'N/A';
+    const evalLabel = typeof trace.outcomeScore === 'number'
+      ? (trace.outcomeScore >= 0.5 ? `PASS (${evalScore})` : `FAIL (${evalScore})`)
+      : 'Completed';
+    const evalBy = trace.evaluatorName ? ` via ${escapeHtml(trace.evaluatorName)}` : '';
+    const reflectText = trace.distilledLesson
+      ? `Distilled new lesson: "${escapeHtml(trace.distilledLesson.slice(0, 90))}${trace.distilledLesson.length > 90 ? '...' : ''}"`
+      : 'Reflection skipped (no new lesson distilled)';
+    const updCount = Array.isArray(trace.trustUpdates) ? trace.trustUpdates.length : 0;
+    const trustText = quarantined
+      ? '<span style="color:var(--accent-crimson);">Quarantine triggered: trust dropped &lt; 0.35 (Theorem 1)</span>'
+      : (updCount > 0
+        ? `Calibrated ${updCount} memor${updCount === 1 ? 'y' : 'ies'} via Asymmetric EMA`
+        : 'Trust calibration complete (no memories updated)');
+
+    return `
+      <div class="thinking-item"><span class="dot"></span><span><strong>1. Retrieve:</strong> ${trace.memoryEnabled === false ? 'Memory disabled' : `${retCount} memor${retCount === 1 ? 'y' : 'ies'} retrieved`}</span></div>
+      <div class="thinking-item"><span class="dot"></span><span><strong>2. Execute:</strong> Solved via ${escapeHtml(trace.provider || SELECTED_PROVIDER)} (${escapeHtml(trace.model || SELECTED_MODEL)})</span></div>
+      <div class="thinking-item"><span class="dot"></span><span><strong>3. Evaluate:</strong> ${evalLabel}${evalBy}</span></div>
+      <div class="thinking-item"><span class="dot"></span><span><strong>4. Reflect:</strong> ${reflectText}</span></div>
+      <div class="thinking-item"><span class="dot"></span><span><strong>5. Trust:</strong> ${trustText}</span></div>
+    `;
+  }
+
   async function sendFeedbackToBackend(msg, outcomeScore) {
     try {
-      const memoryId = (msg.retrievedMemories && msg.retrievedMemories[0]) ? msg.retrievedMemories[0].id : null;
-      if (memoryId) {
-        await fetch(`${API_BASE}/api/v1/memories/trust-update`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            ...(API_KEY ? { Authorization: `Bearer ${API_KEY}` } : {}),
-          },
-          body: JSON.stringify({
-            experience_id: memoryId,
-            outcome_score: outcomeScore,
-            execution_id: msg.executionId || null,
-          }),
-        });
-      }
+      const mems = Array.isArray(msg.retrievedMemories) ? msg.retrievedMemories : [];
+      if (mems.length === 0) return;
+      const headers = buildAuthHeaders({ 'Content-Type': 'application/json' });
+      await Promise.all(
+        mems
+          .filter((m) => m && m.id)
+          .map((m) =>
+            fetch(`${API_BASE}/api/v1/memories/trust-update`, {
+              method: 'POST',
+              headers,
+              body: JSON.stringify({
+                experience_id: m.id,
+                outcome_score: outcomeScore,
+                execution_id: msg.executionId || null,
+              }),
+            })
+          )
+      );
     } catch (e) {
       console.warn('[AEMA Copilot] Feedback sync warning:', e);
     }
@@ -646,6 +741,26 @@
     }
   }
 
+  async function extractActiveTabContext(tabId) {
+    if (!tabId) return null;
+    return new Promise((resolve) => {
+      const timer = setTimeout(() => resolve(null), 500);
+      try {
+        chrome.tabs.sendMessage(tabId, { type: 'EXTRACT_PAGE_CONTEXT' }, (res) => {
+          clearTimeout(timer);
+          if (chrome.runtime.lastError || !res) {
+            resolve(null);
+          } else {
+            resolve(res);
+          }
+        });
+      } catch {
+        clearTimeout(timer);
+        resolve(null);
+      }
+    });
+  }
+
   // --- Task Execution ---
   async function executeTask() {
     if (!els.taskInput) return;
@@ -657,7 +772,15 @@
     // Build payload including attached page context if active
     let task = rawInput;
     if (activeTabContext && isTabAttached) {
-      task = `[Context: Active Tab "${activeTabContext.title}" (${activeTabContext.url})]\n\n${rawInput}`;
+      const extracted = await extractActiveTabContext(activeTabContext.id);
+      let tabCtx = `[Context: Active Tab "${activeTabContext.title}" (${activeTabContext.url})`;
+      if (extracted?.selection) {
+        tabCtx += `\nSelected Text: "${extracted.selection.slice(0, 1200)}"`;
+      } else if (extracted?.pageText) {
+        tabCtx += `\nPage Excerpt: ${extracted.pageText.slice(0, 1200)}`;
+      }
+      tabCtx += `]\n\n`;
+      task = `${tabCtx}${rawInput}`;
     }
 
     if (currentResponseMode === 'concise') {
@@ -682,6 +805,18 @@
       els.sendBtn.classList.remove('active');
     }
 
+    const traceData = {
+      memoryEnabled,
+      domain: selectedDomain,
+      provider: SELECTED_PROVIDER,
+      model: SELECTED_MODEL,
+      retrievedCount: 0,
+      outcomeScore: null,
+      evaluatorName: null,
+      distilledLesson: null,
+      trustUpdates: [],
+    };
+
     const assistantMessage = {
       role: 'assistant',
       content: '',
@@ -692,6 +827,7 @@
       latencyMs: 0,
       executionId: null,
       retrievedMemories: [],
+      trace: traceData,
       feedback: null,
     };
 
@@ -700,22 +836,41 @@
     const assistantDiv = document.createElement('div');
     assistantDiv.className = 'msg-assistant';
     assistantDiv.innerHTML = `
-      <div class="thinking-wrap">
-        <button type="button" class="thinking-toggle">
-          <span>Thinking</span>
-          <span class="thinking-time">running...</span>
-          <span class="thinking-chevron">▾</span>
-        </button>
-        <div class="thinking-body">
-          <div class="thinking-item"><span class="dot"></span><span>Retrieving verified procedural memory...</span></div>
-          <div class="thinking-item"><span class="dot"></span><span>Generating cognitive stream...</span></div>
+      <div class="pipeline-stepper">
+        <div class="step-node active" data-step="retrieve">
+          <span class="step-node-name">Retrieve</span>
+          <span class="step-node-val">${memoryEnabled ? 'Query...' : 'Off'}</span>
+        </div>
+        <div class="step-node" data-step="execute">
+          <span class="step-node-name">Execute</span>
+          <span class="step-node-val">-</span>
+        </div>
+        <div class="step-node" data-step="evaluate">
+          <span class="step-node-name">Evaluate</span>
+          <span class="step-node-val">-</span>
+        </div>
+        <div class="step-node" data-step="reflect">
+          <span class="step-node-name">Reflect</span>
+          <span class="step-node-val">-</span>
+        </div>
+        <div class="step-node" data-step="trust">
+          <span class="step-node-name">Trust</span>
+          <span class="step-node-val">-</span>
         </div>
       </div>
-      <div id="streamingProse" class="prose"><span style="color:var(--text-faint);">Thinking...</span></div>
+      <div id="streamingProse" class="prose"><span style="color:var(--text-faint);">Running 5-node AEMA pipeline...</span></div>
     `;
     group.appendChild(assistantDiv);
     els.chatContainer.appendChild(group);
     scrollToBottom();
+
+    const setStepState = (stepName, state, val) => {
+      const el = assistantDiv.querySelector(`.step-node[data-step="${stepName}"]`);
+      if (!el) return;
+      el.className = `step-node ${state}`;
+      const valEl = el.querySelector('.step-node-val');
+      if (valEl && val !== undefined) valEl.textContent = val;
+    };
 
     const proseEl = assistantDiv.querySelector('#streamingProse');
     const startTime = Date.now();
@@ -723,17 +878,16 @@
 
     const payload = {
       taskInput: task,
-      taskDomain: 'general',
-      memoryEnabled: true,
+      taskDomain: selectedDomain || 'general',
+      memoryEnabled,
       simulateFailure: false,
     };
 
     try {
-      const headers = {
+      const headers = buildAuthHeaders({
         'Content-Type': 'application/json',
         Accept: 'text/event-stream',
-      };
-      if (API_KEY) headers['Authorization'] = `Bearer ${API_KEY}`;
+      });
 
       const reqBody = Object.assign({ provider: SELECTED_PROVIDER, model: SELECTED_MODEL }, payload);
       const res = await fetch(`${API_BASE}/api/agent/execute/stream`, {
@@ -782,29 +936,47 @@
 
               // 2. Node complete events
               else if (eventType === 'node_complete') {
-                if (data.node === 'execute_node') {
+                if (data.node === 'retrieve_node') {
+                  const mems = Array.isArray(data.retrieved_memories) ? data.retrieved_memories : [];
+                  assistantMessage.retrievedMemories = mems;
+                  traceData.retrievedCount = data.retrieved_count ?? mems.length;
+                  setStepState('retrieve', 'complete', `${traceData.retrievedCount} hit${traceData.retrievedCount === 1 ? '' : 's'}`);
+                  setStepState('execute', 'active', 'Solving...');
+                } else if (data.node === 'execute_node') {
                   const execAnswer = data.final_answer || data.solution || '';
-                  if (execAnswer && (!accumulatedText || accumulatedText.trim() === 'Thinking...')) {
+                  if (execAnswer && (!accumulatedText || accumulatedText.trim().startsWith('Running 5-node'))) {
                     accumulatedText = execAnswer;
                     proseEl.innerHTML = formatMarkdown(accumulatedText);
                     scrollToBottom();
                   }
-                } else if (data.node === 'retrieve_node') {
-                  if (Array.isArray(data.retrieved_memories)) {
-                    assistantMessage.retrievedMemories = data.retrieved_memories;
-                  }
+                  setStepState('execute', 'complete', 'Done');
+                  setStepState('evaluate', 'active', 'Verify...');
                 } else if (data.node === 'evaluate_node') {
                   if (data.outcome_score !== undefined) {
                     assistantMessage.trustScore = data.outcome_score;
+                    traceData.outcomeScore = data.outcome_score;
                   }
-                } else if (data.node === 'trust_node') {
-                  if (Array.isArray(data.trust_updates)) {
-                    data.trust_updates.forEach((u) => {
-                      if (u.quarantined || (u.new_trust !== undefined && u.new_trust < 0.35)) {
-                        assistantMessage.quarantined = true;
-                      }
-                    });
-                  }
+                  traceData.evaluatorName = data.evaluator_name || null;
+                  const pass = (data.outcome_score ?? 0) >= 0.5;
+                  setStepState('evaluate', pass ? 'complete' : 'failed', pass ? 'PASS' : 'FAIL');
+                  setStepState('reflect', 'active', 'Reflect...');
+                } else if (data.node === 'reflect_node') {
+                  const cand = data.candidate_experience || {};
+                  const lesson = cand.strategy_lesson || cand.strategyLesson || null;
+                  traceData.distilledLesson = lesson;
+                  setStepState('reflect', 'complete', lesson ? 'Lesson' : 'Skipped');
+                  setStepState('trust', 'active', 'EMA...');
+                } else if (data.node === 'trust_node' || data.node === 'trust_update_node') {
+                  const updates = Array.isArray(data.trust_updates) ? data.trust_updates : [];
+                  traceData.trustUpdates = updates;
+                  let anyQuarantined = false;
+                  updates.forEach((u) => {
+                    if (u.quarantined || (u.new_trust !== undefined && u.new_trust < 0.35)) {
+                      assistantMessage.quarantined = true;
+                      anyQuarantined = true;
+                    }
+                  });
+                  setStepState('trust', anyQuarantined ? 'failed' : 'complete', anyQuarantined ? 'Quarantined' : `${updates.length} upd`);
                 }
               }
 
@@ -947,8 +1119,286 @@
     });
   }
 
+  // --- Memory ON/OFF, Domain & Memories Drawer ---
+  function syncMemoryAndDomainUI() {
+    if (els.memoryToggleBtn && els.memoryToggleLabel) {
+      els.memoryToggleBtn.classList.toggle('on', memoryEnabled);
+      els.memoryToggleLabel.textContent = memoryEnabled ? 'Mem ON' : 'Mem OFF';
+    }
+    if (els.domainSelect) {
+      els.domainSelect.value = selectedDomain || 'general';
+    }
+  }
+
+  async function loadTelemetry() {
+    if (!els.telemetryStrip) return;
+    try {
+      const res = await fetch(`${API_BASE}/api/v1/telemetry`, {
+        headers: buildAuthHeaders(),
+      });
+      if (!res.ok) {
+        els.telemetryStrip.textContent = 'Telemetry unavailable';
+        return;
+      }
+      const t = await res.json();
+      const total = t.totalMemories ?? t.total_memories ?? 0;
+      const active = t.activeMemories ?? t.active_memories ?? 0;
+      const quar = t.deprecatedMemories ?? t.quarantinedMemories ?? t.deprecated_memories ?? 0;
+      const avgTrust = typeof t.avgTrustScore === 'number'
+        ? `${Math.round(t.avgTrustScore * 100)}%`
+        : (typeof t.avg_trust_score === 'number' ? `${Math.round(t.avg_trust_score * 100)}%` : 'N/A');
+      els.telemetryStrip.innerHTML = `
+        <div class="telemetry-stat"><span class="telemetry-stat-val">${total}</span><span class="telemetry-stat-lbl">Total</span></div>
+        <div class="telemetry-stat"><span class="telemetry-stat-val" style="color:var(--accent-emerald);">${active}</span><span class="telemetry-stat-lbl">Verified</span></div>
+        <div class="telemetry-stat"><span class="telemetry-stat-val" style="color:var(--accent-crimson);">${quar}</span><span class="telemetry-stat-lbl">Quarantined</span></div>
+        <div class="telemetry-stat"><span class="telemetry-stat-val">${avgTrust}</span><span class="telemetry-stat-lbl">Avg Trust</span></div>
+      `;
+    } catch {
+      els.telemetryStrip.textContent = 'Offline';
+    }
+  }
+
+  async function loadMemories(searchQuery = '') {
+    if (!els.memoriesList) return;
+    els.memoriesList.innerHTML = '<div style="text-align:center;color:var(--text-faint);padding:20px;font-size:11px;">Loading memories...</div>';
+    try {
+      let memories = [];
+      const q = searchQuery.trim();
+      if (q) {
+        const res = await fetch(`${API_BASE}/api/v1/memories/retrieve`, {
+          method: 'POST',
+          headers: buildAuthHeaders({ 'Content-Type': 'application/json' }),
+          body: JSON.stringify({
+            query: q,
+            domain: selectedDomain === 'general' ? null : selectedDomain,
+            min_trust: 0.0,
+            limit: 30,
+          }),
+        });
+        if (res.ok) {
+          const matches = await res.json();
+          memories = matches.map((m) => m.experience || m);
+        }
+      } else {
+        const params = new URLSearchParams({ limit: '50' });
+        if (activeMemoryFilter && activeMemoryFilter !== 'all') {
+          params.set('status', activeMemoryFilter);
+        }
+        const res = await fetch(`${API_BASE}/api/v1/memories?${params.toString()}`, {
+          headers: buildAuthHeaders(),
+        });
+        if (res.ok) {
+          memories = await res.json();
+        } else if (res.status === 401) {
+          els.memoriesList.innerHTML = '<div style="text-align:center;color:var(--accent-amber);padding:20px;font-size:11px;">Authentication required. Add your AEMA API Key in Settings.</div>';
+          return;
+        }
+      }
+
+      if (!Array.isArray(memories) || memories.length === 0) {
+        els.memoriesList.innerHTML = '<div style="text-align:center;color:var(--text-faint);padding:24px;font-size:11px;">No memories found for this filter.</div>';
+        return;
+      }
+
+      els.memoriesList.innerHTML = '';
+      memories.forEach((m) => {
+        const id = m.id || '';
+        const status = (m.status || 'candidate').toLowerCase();
+        const trust = typeof m.trustScore === 'number' ? m.trustScore : (typeof m.trust_score === 'number' ? m.trust_score : 0.5);
+        const domain = m.taskDomain || m.task_domain || 'general';
+        const strategy = m.strategyLesson || m.strategy_lesson || '';
+        const pitfall = m.negativePitfall || m.negative_pitfall || '';
+        const uses = m.usageCount ?? m.usage_count ?? 0;
+
+        const card = document.createElement('div');
+        card.className = 'memory-card';
+        card.innerHTML = `
+          <div class="memory-card-head">
+            <span class="status-badge ${escapeHtml(status)}">${escapeHtml(status)}</span>
+            <span style="font-size:10px;font-family:var(--font-mono);color:var(--text-muted);">${escapeHtml(domain)} · ${uses} uses</span>
+          </div>
+          <div class="trust-bar-wrap">
+            <span>S=${trust.toFixed(2)}</span>
+            <div class="trust-bar-track"><div class="trust-bar-fill" style="width:${Math.round(trust * 100)}%;background:${trust < 0.35 ? 'var(--accent-crimson)' : 'var(--accent-emerald)'};"></div></div>
+          </div>
+          <div class="memory-lesson"><span class="tag-sigma">+σ</span>${escapeHtml(strategy || 'No strategy text')}</div>
+          ${pitfall ? `<div class="memory-pitfall"><span class="tag-pi">-π</span>${escapeHtml(pitfall)}</div>` : ''}
+          <div class="memory-card-foot">
+            <span>#${escapeHtml(String(id).slice(0, 8))}</span>
+            <div class="memory-card-actions">
+              <button class="btn-mini" data-use="${escapeHtml(id)}" title="Insert strategy into chat">Use</button>
+              ${status === 'deprecated' ? `<button class="btn-mini recover" data-recover="${escapeHtml(id)}">Recover</button>` : ''}
+              <button class="btn-mini danger" data-del="${escapeHtml(id)}">Quarantine</button>
+            </div>
+          </div>
+        `;
+
+        const useBtn = card.querySelector('[data-use]');
+        if (useBtn) {
+          useBtn.addEventListener('click', () => {
+            if (els.taskInput) {
+              els.taskInput.value = `Apply strategy: ${strategy}\n\n`;
+              adjustTextareaHeight();
+              els.taskInput.focus();
+            }
+            if (els.memoriesDrawer) els.memoriesDrawer.classList.remove('open');
+          });
+        }
+
+        const recoverBtn = card.querySelector('[data-recover]');
+        if (recoverBtn) {
+          recoverBtn.addEventListener('click', () => recoverMemoryById(id));
+        }
+        const delBtn = card.querySelector('[data-del]');
+        if (delBtn) {
+          delBtn.addEventListener('click', () => deleteMemoryById(id));
+        }
+        els.memoriesList.appendChild(card);
+      });
+    } catch (e) {
+      els.memoriesList.innerHTML = `<div style="text-align:center;color:var(--accent-crimson);padding:20px;font-size:11px;">Failed to load memories: ${escapeHtml(e.message || 'Network error')}</div>`;
+    }
+  }
+
+  async function saveNewMemory() {
+    const trigger = (els.newMemTrigger?.value || '').trim();
+    const strategy = (els.newMemStrategy?.value || '').trim();
+    const pitfall = (els.newMemPitfall?.value || '').trim();
+    const domain = els.newMemDomain?.value || 'general';
+    if (!trigger || !strategy) {
+      alert('Trigger condition and +σ Strategy lesson are required.');
+      return;
+    }
+    try {
+      const res = await fetch(`${API_BASE}/api/v1/memories`, {
+        method: 'POST',
+        headers: buildAuthHeaders({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify({
+          task_domain: domain,
+          trigger_condition: trigger,
+          strategy_lesson: strategy,
+          negative_pitfall: pitfall || null,
+          trust_score: 0.5,
+        }),
+      });
+      if (res.ok) {
+        if (els.newMemTrigger) els.newMemTrigger.value = '';
+        if (els.newMemStrategy) els.newMemStrategy.value = '';
+        if (els.newMemPitfall) els.newMemPitfall.value = '';
+        if (els.saveMemoryForm) els.saveMemoryForm.classList.remove('open');
+        await Promise.all([loadMemories(els.memoriesSearchInput?.value || ''), loadTelemetry()]);
+      } else {
+        const errText = await res.text();
+        alert(`Save failed (${res.status}): ${errText}`);
+      }
+    } catch (e) {
+      alert(`Save failed: ${e.message}`);
+    }
+  }
+
+  async function recoverMemoryById(id) {
+    try {
+      const res = await fetch(`${API_BASE}/api/v1/memories/${encodeURIComponent(id)}/recover`, {
+        method: 'POST',
+        headers: buildAuthHeaders({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify({ reason: 'Manual recovery from Chrome extension' }),
+      });
+      if (res.ok) {
+        await Promise.all([loadMemories(els.memoriesSearchInput?.value || ''), loadTelemetry()]);
+      } else if (res.status === 401 || res.status === 403) {
+        alert('Admin permission required to recover quarantined memories.');
+      }
+    } catch (e) {
+      console.warn('[AEMA Copilot] Recover error:', e);
+    }
+  }
+
+  async function deleteMemoryById(id) {
+    if (!confirm('Quarantine this memory?')) return;
+    try {
+      const res = await fetch(`${API_BASE}/api/v1/memories/${encodeURIComponent(id)}`, {
+        method: 'DELETE',
+        headers: buildAuthHeaders(),
+      });
+      if (res.ok) {
+        await Promise.all([loadMemories(els.memoriesSearchInput?.value || ''), loadTelemetry()]);
+      } else if (res.status === 401 || res.status === 403) {
+        alert('Admin permission required to quarantine/delete memories.');
+      }
+    } catch (e) {
+      console.warn('[AEMA Copilot] Delete error:', e);
+    }
+  }
+
   // --- Event Listeners ---
   function setupEventListeners() {
+    // Memory ON/OFF & Domain Selector
+    if (els.memoryToggleBtn) {
+      els.memoryToggleBtn.addEventListener('click', async () => {
+        memoryEnabled = !memoryEnabled;
+        syncMemoryAndDomainUI();
+        await chrome.storage.local.set({ memoryEnabled });
+      });
+    }
+    if (els.domainSelect) {
+      els.domainSelect.addEventListener('change', async (e) => {
+        selectedDomain = e.target.value || 'general';
+        await chrome.storage.local.set({ selectedDomain });
+      });
+    }
+
+    // Memories Drawer
+    if (els.memoriesDrawerBtn && els.memoriesDrawer) {
+      els.memoriesDrawerBtn.addEventListener('click', () => {
+        if (els.historyDrawer) els.historyDrawer.classList.remove('open');
+        els.memoriesDrawer.classList.toggle('open');
+        if (els.memoriesDrawer.classList.contains('open')) {
+          loadTelemetry();
+          loadMemories(els.memoriesSearchInput ? els.memoriesSearchInput.value : '');
+        }
+      });
+    }
+    if (els.closeMemoriesBtn && els.memoriesDrawer) {
+      els.closeMemoriesBtn.addEventListener('click', () => {
+        els.memoriesDrawer.classList.remove('open');
+      });
+    }
+    if (els.refreshMemoriesBtn) {
+      els.refreshMemoriesBtn.addEventListener('click', () => {
+        loadTelemetry();
+        loadMemories(els.memoriesSearchInput ? els.memoriesSearchInput.value : '');
+      });
+    }
+    if (els.toggleSaveMemFormBtn && els.saveMemoryForm) {
+      els.toggleSaveMemFormBtn.addEventListener('click', () => {
+        els.saveMemoryForm.classList.toggle('open');
+      });
+    }
+    if (els.cancelSaveMemBtn && els.saveMemoryForm) {
+      els.cancelSaveMemBtn.addEventListener('click', () => {
+        els.saveMemoryForm.classList.remove('open');
+      });
+    }
+    if (els.submitSaveMemBtn) {
+      els.submitSaveMemBtn.addEventListener('click', saveNewMemory);
+    }
+    if (els.memoriesSearchInput) {
+      let searchDebounce = null;
+      els.memoriesSearchInput.addEventListener('input', (e) => {
+        clearTimeout(searchDebounce);
+        searchDebounce = setTimeout(() => loadMemories(e.target.value), 260);
+      });
+    }
+    if (els.memoryFilterPills) {
+      els.memoryFilterPills.querySelectorAll('.filter-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          els.memoryFilterPills.querySelectorAll('.filter-pill').forEach((p) => p.classList.remove('active'));
+          pill.classList.add('active');
+          activeMemoryFilter = pill.getAttribute('data-status') || 'all';
+          loadMemories(els.memoriesSearchInput ? els.memoriesSearchInput.value : '');
+        });
+      });
+    }
     // Mode Popover
     if (els.modeSelectBtn && els.modePopover) {
       els.modeSelectBtn.addEventListener('click', (e) => {
@@ -979,6 +1429,7 @@
     // History Drawer Open / Close / Clear
     if (els.historyDrawerBtn && els.historyDrawer) {
       els.historyDrawerBtn.addEventListener('click', () => {
+        if (els.memoriesDrawer) els.memoriesDrawer.classList.remove('open');
         els.historyDrawer.classList.toggle('open');
         renderHistoryDrawer(els.historySearchInput ? els.historySearchInput.value : '');
       });
@@ -1054,7 +1505,9 @@
         chrome.tabs.query({ active: true, currentWindow: true }).then(([tab]) => {
           if (!tab || !tab.id) return;
           chrome.tabs.sendMessage(tab.id, { type: 'EXTRACT_PAGE_CONTEXT' }, (res) => {
-            if (res && res.selection && els.taskInput) {
+            if (chrome.runtime.lastError || !res) {
+              if (els.taskInput) els.taskInput.value = `Analyze: ${tab.title || tab.url}\n`;
+            } else if (res.selection && els.taskInput) {
               els.taskInput.value = `"${res.selection}"\n\n`;
             } else if (els.taskInput) {
               els.taskInput.value = `Analyze: ${tab.title || tab.url}\n`;
@@ -1091,6 +1544,16 @@
         }
       });
     }
+
+    // Escape closes open drawers / settings modal
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (els.settingsModal) els.settingsModal.classList.remove('open');
+        if (els.historyDrawer) els.historyDrawer.classList.remove('open');
+        if (els.memoriesDrawer) els.memoriesDrawer.classList.remove('open');
+        if (els.modePopover) els.modePopover.classList.remove('open');
+      }
+    });
 
     // Listen for tab changes broadcasted by background.js
     chrome.runtime.onMessage.addListener((msg) => {
